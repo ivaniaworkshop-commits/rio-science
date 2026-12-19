@@ -1,0 +1,40 @@
+flowchart TD
+ A[Recuperar contexto y fuentes] --> B[Definir alcance, etapa, destino, hipótesis y presupuesto previos]
+ B --> PF[Seleccionar perfiles orientativos si procede; justificar alcance]
+ PF --> C[150 criterios / 141 unidades: aplicabilidad, criticidad, atomizar afirmaciones y prerrequisitos obligatorios]
+ C --> D[Antes de ejecutar: G01 autorización y G05 diseño]
+ D --> E{Acción autorizada y diseño adecuado al alcance?}
+ E -- Sí --> F[Ejecutar acción o analizar evidencia existente]
+ E -- No o UNKNOWN --> H[Aislar acción dependiente; registrar brecha]
+ F --> RF[Registrar contraste: objeción, prueba, resultado y evidencia]
+ RF --> I[Conciliar fuentes, genealogía, datos, hipótesis y resultados]
+ H --> I
+ I --> J{Brecha o conflicto material? Comparabilidad, admisibilidad, incompatibilidad y relevancia}
+ J -- Sí --> K[Registrar GAP, localizar dependencias y reconciliar dentro del presupuesto]
+ K --> L{Delta material verificable?}
+ L -- Sí --> M[Conservar genealogía, revalidar y actualizar cola]
+ L -- No --> N[Delimitar incertidumbre y restricciones; no subir E por gestión]
+ M --> O[G02 y G03 por afirmación; considerar contraste pendiente y heredar restricciones]
+ N --> O
+ J -- No --> O
+ O --> P{Puertas pertinentes PASS?}
+ P -- Sí --> Q[Acreditar solo el alcance sustentado]
+ P -- No o UNKNOWN --> R[Restringir acreditación; emitir hipótesis, resultado negativo o incertidumbre fiel]
+ Q --> S[Procesar rutas independientes autorizadas; D, E, R y resolución por separado]
+ R --> S
+ S --> T[Auditar 15 dimensiones, mínimos críticos y alcance de correcciones]
+ T --> U{Ruta viable nueva y presupuesto disponible?}
+ U -- Sí --> PR[Priorizar acciones viables por C I U F K; no libera puertas]
+ PR --> C
+ U -- No --> V{Se solicita preparación editorial?}
+ V -- Sí --> W[G04 por requisito localizado y salida]
+ W --> X{G04 PASS?}
+ X -- Sí --> Y[Candidato editorial, no aceptación]
+ X -- No o UNKNOWN --> Z[Informe parcial o limitado; sin PUBLISH_READY]
+ V -- No --> AA[Salida fiel al alcance evaluado]
+ Y --> AB[Persistir versión, evidencia, deuda, disparador y readback]
+ Z --> AB
+ AA --> AB
+ AB --> CAL[Opcional: capturar y comparar revisiones del mismo material]
+ CAL --> LES[Adjudicar diferencias y registrar lecciones con evidencia; sin cambiar puertas automáticamente]
+ LES --> AC[STOP; reentrada solo con cambio material o presupuesto autorizado]

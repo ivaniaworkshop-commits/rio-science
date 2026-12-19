@@ -1,0 +1,135 @@
+{
+  "format": "rio-science-assessment/1",
+  "article": {
+    "title": "",
+    "authors": "",
+    "type": "",
+    "scope": "",
+    "mode": "CREATE",
+    "target": "",
+    "protocol": "",
+    "reviewer": ""
+  },
+  "components": {},
+  "claims": [
+    {
+      "id": "A-1",
+      "statement": "Proposición de prueba",
+      "reason": "Justificación",
+      "support": "INSUFFICIENT",
+      "e": 2,
+      "evidenceIds": "EV-1",
+      "deps": "PASS",
+      "conflict": "CLEAR",
+      "gates": {}
+    },
+    {
+      "id": "A-2",
+      "statement": "Otra afirmación",
+      "support": "UNKNOWN",
+      "e": null
+    }
+  ],
+  "evidence": [
+    {
+      "id": "EV-1",
+      "source": "Fuente sintética",
+      "locator": "p1",
+      "access": "DIRECT",
+      "verification": "PASS",
+      "notes": "Simulación de prueba"
+    }
+  ],
+  "gaps": [],
+  "challenges": [],
+  "reviews": [
+    {
+      "id": "R1",
+      "reviewer": "R1",
+      "basis": "D1",
+      "date": "2026-12-17",
+      "rows": [
+        {
+          "id": "A-1",
+          "statement": "Proposición de prueba",
+          "context": "",
+          "support": "SUPPORTED",
+          "e": 3,
+          "reason": "Justificación",
+          "gates": {
+            "G01": "UNKNOWN",
+            "G05": "UNKNOWN",
+            "G03": "UNKNOWN",
+            "G04": "UNKNOWN",
+            "G02": "PASS"
+          },
+          "evidenceIds": "EV-1",
+          "counterIds": ""
+        },
+        {
+          "id": "A-2",
+          "statement": "Otra afirmación",
+          "context": "",
+          "support": "UNKNOWN",
+          "e": null,
+          "reason": "",
+          "gates": {
+            "G01": "UNKNOWN",
+            "G05": "UNKNOWN",
+            "G03": "UNKNOWN",
+            "G04": "UNKNOWN",
+            "G02": "UNKNOWN"
+          },
+          "evidenceIds": "",
+          "counterIds": ""
+        }
+      ]
+    },
+    {
+      "id": "R2",
+      "reviewer": "R2",
+      "basis": "D1",
+      "date": "2026-12-17",
+      "rows": [
+        {
+          "id": "A-1",
+          "statement": "Proposición de prueba",
+          "context": "",
+          "support": "INSUFFICIENT",
+          "e": 2,
+          "reason": "Justificación",
+          "gates": {
+            "G01": "UNKNOWN",
+            "G05": "UNKNOWN",
+            "G03": "UNKNOWN",
+            "G04": "UNKNOWN",
+            "G02": "BLOQUEA"
+          },
+          "evidenceIds": "EV-1",
+          "counterIds": ""
+        },
+        {
+          "id": "A-2",
+          "statement": "Otra afirmación",
+          "context": "",
+          "support": "UNKNOWN",
+          "e": null,
+          "reason": "",
+          "gates": {
+            "G01": "UNKNOWN",
+            "G05": "UNKNOWN",
+            "G03": "UNKNOWN",
+            "G04": "UNKNOWN",
+            "G02": "UNKNOWN"
+          },
+          "evidenceIds": "",
+          "counterIds": ""
+        }
+      ]
+    }
+  ],
+  "lessons": [],
+  "dimensions": {},
+  "journal": "",
+  "sequence": 0
+}

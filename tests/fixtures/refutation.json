@@ -1,0 +1,207 @@
+{
+  "format": "rio-science-assessment/1",
+  "article": {
+    "title": "Caso sintético de propagación",
+    "mode": "AUDIT"
+  },
+  "components": {},
+  "claims": [
+    {
+      "id": "A-1",
+      "statement": "Afirmación sintética A-1",
+      "reason": "Prueba funcional, no evidencia científica",
+      "requiresClaims": "",
+      "evidenceIds": "EV-3",
+      "support": "SUPPORTED",
+      "e": 3,
+      "deps": "PASS",
+      "conflict": "CLEAR",
+      "priority": "IMPORTANT",
+      "gates": {
+        "G01": {
+          "status": "NOT_APPLICABLE",
+          "reason": "Ejemplo sintético"
+        },
+        "G05": {
+          "status": "PASS",
+          "reason": "Ejemplo sintético",
+          "scope": "A-1",
+          "decider": "Evaluador sintético",
+          "evidenceIds": "EV-3"
+        },
+        "G03": {
+          "status": "PASS",
+          "reason": "Ejemplo sintético",
+          "scope": "A-1",
+          "decider": "Evaluador sintético",
+          "evidenceIds": "EV-3"
+        }
+      }
+    },
+    {
+      "id": "A-2",
+      "statement": "Afirmación sintética A-2",
+      "reason": "Prueba funcional, no evidencia científica",
+      "requiresClaims": "A-1",
+      "evidenceIds": "EV-4",
+      "support": "SUPPORTED",
+      "e": 3,
+      "deps": "PASS",
+      "conflict": "CLEAR",
+      "priority": "IMPORTANT",
+      "gates": {
+        "G01": {
+          "status": "NOT_APPLICABLE",
+          "reason": "Ejemplo sintético"
+        },
+        "G05": {
+          "status": "PASS",
+          "reason": "Ejemplo sintético",
+          "scope": "A-2",
+          "decider": "Evaluador sintético",
+          "evidenceIds": "EV-4"
+        },
+        "G03": {
+          "status": "PASS",
+          "reason": "Ejemplo sintético",
+          "scope": "A-2",
+          "decider": "Evaluador sintético",
+          "evidenceIds": "EV-4"
+        }
+      }
+    },
+    {
+      "id": "A-3",
+      "statement": "Afirmación sintética A-3",
+      "reason": "Prueba funcional, no evidencia científica",
+      "requiresClaims": "A-2",
+      "evidenceIds": "EV-4",
+      "support": "SUPPORTED",
+      "e": 3,
+      "deps": "PASS",
+      "conflict": "CLEAR",
+      "priority": "IMPORTANT",
+      "gates": {
+        "G01": {
+          "status": "NOT_APPLICABLE",
+          "reason": "Ejemplo sintético"
+        },
+        "G05": {
+          "status": "PASS",
+          "reason": "Ejemplo sintético",
+          "scope": "A-3",
+          "decider": "Evaluador sintético",
+          "evidenceIds": "EV-4"
+        },
+        "G03": {
+          "status": "PASS",
+          "reason": "Ejemplo sintético",
+          "scope": "A-3",
+          "decider": "Evaluador sintético",
+          "evidenceIds": "EV-4"
+        }
+      }
+    },
+    {
+      "id": "A-4",
+      "statement": "Afirmación sintética A-4",
+      "reason": "Prueba funcional, no evidencia científica",
+      "requiresClaims": "",
+      "evidenceIds": "EV-4",
+      "support": "SUPPORTED",
+      "e": 3,
+      "deps": "PASS",
+      "conflict": "CLEAR",
+      "priority": "IMPORTANT",
+      "gates": {
+        "G01": {
+          "status": "NOT_APPLICABLE",
+          "reason": "Ejemplo sintético"
+        },
+        "G05": {
+          "status": "PASS",
+          "reason": "Ejemplo sintético",
+          "scope": "A-4",
+          "decider": "Evaluador sintético",
+          "evidenceIds": "EV-4"
+        },
+        "G03": {
+          "status": "PASS",
+          "reason": "Ejemplo sintético",
+          "scope": "A-4",
+          "decider": "Evaluador sintético",
+          "evidenceIds": "EV-4"
+        }
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "EV-1",
+      "source": "Datos originales A",
+      "locator": "local:EV-1",
+      "access": "DIRECT",
+      "verification": "PASS",
+      "notes": "Registro sintético de verificación",
+      "parentIds": "",
+      "originKey": "DATA-A",
+      "lineageNote": "Procedencia sintética"
+    },
+    {
+      "id": "EV-2",
+      "source": "Datos originales B",
+      "locator": "local:EV-2",
+      "access": "DIRECT",
+      "verification": "PASS",
+      "notes": "Registro sintético de verificación",
+      "parentIds": "",
+      "originKey": "DATA-B",
+      "lineageNote": "Procedencia sintética"
+    },
+    {
+      "id": "EV-3",
+      "source": "Análisis A",
+      "locator": "local:EV-3",
+      "access": "DIRECT",
+      "verification": "PASS",
+      "notes": "Registro sintético de verificación",
+      "parentIds": "EV-1",
+      "originKey": "",
+      "lineageNote": "Procedencia sintética"
+    },
+    {
+      "id": "EV-4",
+      "source": "Análisis B",
+      "locator": "local:EV-4",
+      "access": "DIRECT",
+      "verification": "PASS",
+      "notes": "Registro sintético de verificación",
+      "parentIds": "EV-2",
+      "originKey": "",
+      "lineageNote": "Procedencia sintética"
+    }
+  ],
+  "gaps": [],
+  "dimensions": {},
+  "journal": "",
+  "sequence": 9,
+  "challenges": [
+    {
+      "id": "CH-DEMO",
+      "claimId": "A-1",
+      "kind": "COUNTEREVIDENCE",
+      "state": "OPEN",
+      "description": "Caso sintético: objeción material para comprobar propagación.",
+      "test": "Cambiar reconciliación y verificar G02 de las cuatro afirmaciones.",
+      "outcome": "Datos sintéticos, sin inferencia científica real.",
+      "evidenceIds": "EV-1",
+      "comparable": "YES",
+      "admissible": "YES",
+      "incompatible": "YES",
+      "relevant": "YES",
+      "reason": "Caso de prueba de coherencia, no evidencia científica.",
+      "reviewer": "Fixture sintético",
+      "date": "2026-12-17"
+    }
+  ]
+}

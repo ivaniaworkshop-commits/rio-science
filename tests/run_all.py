@@ -1,0 +1,12 @@
+"""Run local release checks; browser suite needs Playwright and Chromium."""
+from pathlib import Path
+import subprocess, sys, hashlib
+root=Path(__file__).resolve().parents[1]
+commands=[[sys.executable,'build.py'],['node','tests/core.test.cjs']]
+if '--core-only' not in sys.argv:
+    commands += [[sys.executable,str(p.relative_to(root))] for p in sorted((root/'tests').glob('*browser.py'))]
+for command in commands:
+    print('\n=== '+' '.join(command)+' ===',flush=True)
+    subprocess.run(command,cwd=root,check=True)
+print('\nSHA-256 index.html:',hashlib.sha256((root/'index.html').read_bytes()).hexdigest(),flush=True)
+print('PASS suite completa seleccionada',flush=True)

@@ -1,0 +1,132 @@
+
+=== /opt/pyvenv/bin/python build.py ===
+
+=== node tests/core.test.cjs ===
+PASS catálogo: 150 IDs únicos, 141 unidades y criticidad
+PASS expediente nuevo: incertidumbre y denominador conservador
+PASS documentar carencias no suma D
+PASS exclusiones exigen motivo
+PASS UNKNOWN no es cero
+PASS 99 perfectas no compensan afirmación central sin sustento
+PASS 20 brechas bien gestionadas no son resueltas
+PASS evidencia inaccesible no libera G02
+PASS E4 requiere independencia registrada
+PASS dependencia crítica bloqueada impide G02
+PASS G01 declaración sin verificación no pasa
+PASS G03 y G04 no pasan por promedio
+PASS refutación exige contraevidencia comprobada
+PASS JSON exportado se puede importar y rechaza IDs repetidos
+PASS duplicado normalizado: no suma crédito ni denominador
+PASS misma redacción con contextos diferentes se conserva
+PASS borradores vacíos no son duplicados
+PASS referencias inexistentes: afirmación, contraevidencia, puerta, componente y brecha
+PASS referencia inexistente de afirmación en componente
+PASS estados inválidos rechazados en todos los registros
+PASS D, E y contraevidencia: rechaza fuera de rango, decimales y cadenas
+PASS NULL y extremos válidos se preservan sin coerción
+PASS propagación transitiva de BLOQUEA conserva rama independiente
+PASS UNKNOWN transitivo y recuperación al restaurar evidencia
+PASS autorización previa bloqueada restringe dependientes
+PASS rechaza ciclos y autorreferencias de afirmaciones y genealogía
+PASS referencias de grafo ausentes no se importan
+PASS reanálisis derivados del mismo dato no acreditan E4
+PASS raíces compartidas con IDs distintos no acreditan E4
+PASS raíz repetida con otra clave no acredita E4 si fuente coincide
+PASS origen desconocido no equivale a independencia
+PASS invalidez de evidencia ancestral propaga a descendiente y puertas
+PASS derivado no puede declararse raíz propia
+PASS reordenar registros preserva decisiones del grafo
+PASS sin contraste no equivale a refutación superada y conserva compatibilidad
+PASS objeción material registrada propaga bloqueo y preserva rama independiente
+PASS objeción no evaluada restringe localmente sin afirmar refutación
+PASS cierre declarado sin evidencia o justificación no libera
+PASS reconciliación favorable registrada libera; invalidez de fuente vuelve a restringir
+PASS objeción no material exige criterio negativo y cierre comprobado
+PASS reconciliación contraria no modifica proposición ni concede apoyo
+PASS objeciones simultáneas no se compensan por número de cierres
+PASS contrastes inválidos: referencias, duplicado y valores fuera de catálogo
+PASS impacto y exportación incluyen evidencias del contraste
+PASS reordenar contrastes preserva decisiones
+PASS prioridad exacta y alcance transitivo sin contar dos veces
+PASS sin estimaciones o justificación no se inventa prioridad
+PASS excluye acciones bloqueadas, diferidas y resueltas; admite recuperación local
+PASS impacto se recalcula tras cambio de relaciones
+PASS empates deterministas y prioridad no cambia puertas ni puntuaciones
+PASS importación rechaza factores inválidos y referencias inexistentes
+PASS compatibilidad y readback de planificación
+PASS perfiles: cinco perfiles, referencias válidas y catálogo intacto
+PASS sin perfil conserva catálogo general y compatibilidad
+PASS perfiles mixtos unen criterios sin doble conteo y conservan orientaciones
+PASS selección no altera decisiones ni puntuaciones ni expediente científico
+PASS perfil advierte exclusión justificada y mantiene pendiente lo desconocido
+PASS perfiles inválidos rechazados; selección válida conserva readback
+PASS captura conserva estados, puntuaciones efectivas y puertas tras editar original
+PASS concordancia, kappa, abstenciones y diferencia de G02
+PASS no compara versiones distintas ni misma revisión
+PASS emparejamiento por proposición y contexto, no ID ni orden
+PASS kappa indefinido sin variación y no hay acuerdo inventado sin pares
+PASS calibración y lecciones no modifican puertas ni métricas
+PASS lección sin prueba o sin discrepancia no se acredita
+PASS importación valida revisiones, pares históricos y reglas de puntuación
+PASS captura exige identidad declarada, versión y proposiciones completas
+PASS importación de los seis expedientes de versiones previas
+PASS tipos de texto y booleanos inválidos se rechazan antes de importar
+PASS integración: perfil, objeción, dependencias, prioridad y rama intacta
+PASS integración: reconciliación, captura histórica y readback con invalidación
+PASS integración: prioridad, calibración y perfiles no liberan evidencia bloqueada
+72 pruebas superadas
+
+=== /opt/pyvenv/bin/python tests/browser.py ===
+PASS Chromium offline: formulario, filtro, cálculo, puertas, exportación, importación, informe, ancho móvil y ausencia de errores JS
+
+=== /opt/pyvenv/bin/python tests/calibration_browser.py ===
+PASS Chromium: comparación, kappa y métricas invariantes
+PASS Chromium: captura de revisión sin modificar evaluación
+PASS Chromium: cierre de lección exige evidencia
+PASS Chromium: exportación, informe y readback
+PASS Chromium: importación inválida conserva expediente
+PASS Chromium: vista móvil y ausencia de errores JS
+
+=== /opt/pyvenv/bin/python tests/integrity_browser.py ===
+PASS Chromium: importación rechazada sin sobrescribir expediente: duplicado
+PASS Chromium: importación rechazada sin sobrescribir expediente: referencia
+PASS Chromium: importación rechazada sin sobrescribir expediente: estado
+PASS Chromium: importación rechazada sin sobrescribir expediente: puntuación
+PASS Chromium: Iris, 150 fichas, 8 decisiones G02 conservadas, JSON equivalente, Markdown completo
+PASS Chromium: duplicado editado suspende métricas y exportación; recuperación tras corregir
+
+=== /opt/pyvenv/bin/python tests/priority_browser.py ===
+PASS Chromium: cola, impacto transitivo y brecha sin estimar
+PASS Chromium: recalcula cola sin perder edición
+PASS Chromium: exportación, informe y readback
+PASS Chromium: importación inválida no sobrescribe cola
+PASS Chromium: vista móvil y ausencia de errores JS
+
+=== /opt/pyvenv/bin/python tests/profiles_browser.py ===
+PASS Chromium: perfiles mixtos, deduplicación y métricas invariantes
+PASS Chromium: exportación de selección, justificación y orientaciones
+PASS Chromium: readback de perfiles sobre expediente Iris
+PASS Chromium: rechazo de perfil inválido sin sobrescribir expediente
+PASS Chromium: vista móvil y ausencia de errores JS
+
+=== /opt/pyvenv/bin/python tests/refutation_browser.py ===
+PASS Chromium: contraste nuevo UNKNOWN y rama independiente intacta
+PASS Chromium: objeción material propaga bloqueo
+PASS Chromium: reconciliación documentada recupera puertas
+PASS Chromium: exportación JSON, informe y readback del contraste
+PASS Chromium: referencia inválida no sobrescribe expediente
+PASS Chromium: vista móvil y ausencia de errores JS
+
+=== /opt/pyvenv/bin/python tests/relations_browser.py ===
+PASS Chromium: invalidar raíz restringe descendientes y conserva rama independiente
+PASS Chromium: ciclo editado suspende exportación y se recupera al corregirlo
+PASS Chromium: exportación de relaciones, igualdad JSON, rechazo de ciclo genealógico sin sobrescribir
+PASS Chromium: vista de relaciones móvil sin errores JS
+
+=== /opt/pyvenv/bin/python tests/release_browser.py ===
+PASS Chromium: HTML generado offline, 12 pestañas, módulos combinados, sin solicitudes HTTP(S) observadas
+PASS Chromium: objeto no textual rechazado, expediente activo conservado
+PASS Chromium: informe estructurado y roundtrip del expediente integrado
+
+SHA-256 index.html: 5df2aefd1daaf7ddcc764b59860e5fb73932fbbaabb7ddbcc3dcf5d55b32ed74
+PASS suite completa seleccionada
