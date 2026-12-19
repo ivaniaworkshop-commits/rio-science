@@ -1,3 +1,20 @@
+# Auditoría de experiencia guiada v2.6
+
+## Resultado local de esta actualización
+
+- 72/72 pruebas deterministas del núcleo; 44/44 grupos de controles en Chromium offline (36 heredados y 8 de guía). Se ejecutó `python tests/run_all.py`.
+- Los blobs de `src/core.js` (`a514dd10475c65d0ba6366d0cc4de4d2f7fb8807`) y `src/catalog.json` (`a9477b1f203b03c559bd3c47f7f379c579dff0d4`) coinciden con la publicación v2.0.
+- 150/150 ejemplos didácticos asociados por ID, 10 pasos, 10 ejercicios, 12 módulos preservados. Los fixtures y el formato de expediente permanecen intactos.
+- 3,299 instancias de elementos con ayuda inspeccionadas en módulos con fixtures poblados; no es conteo de controles únicos ni cobertura semántica universal.
+- Teclado (apertura de ayuda, cierre con Escape), ancho de 390 px y ausencia de errores JS en el recorrido probado; no se afirma conformidad WCAG ni prueba completa de lectores de pantalla.
+- Historial, copia válida, recuperación, borrado y concurrencia probados con API Storage simulada dentro de Chromium. El entorno impide navegar a localhost y file://, por lo que la persistencia real del origen web no está acreditada.
+- Ruta e instrucciones bilingües; formularios, catálogo, ayudas detalladas, ejercicios y manual en español. No se declara internacionalización completa.
+- No hubo participantes humanos; `USABILIDAD.md` es el protocolo propuesto. v3.0 no se declara validada. La evaluación científica externa y licencia continúan pendientes.
+
+El expediente de ejemplo permanece sin modificación; no se añadieron credenciales ni dependencias externas de ejecución. La capa de guía no ejecuta acciones científicas ni concede autorización. Evidencia de pruebas: `tests/results.txt`.
+
+## Evidencia histórica v2.0 (no describe el estado actual)
+
 # Auditoría de distribución v2.0
 
 ## Alcance y resultados observados

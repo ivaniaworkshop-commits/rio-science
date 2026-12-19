@@ -1,4 +1,4 @@
-# RÍO Science v2.0 — Scientific Assessment Workspace
+# RÍO Science v2.6 — Aprende, investiga y audita
 
 **Herramienta web autónoma para estructurar investigaciones, evaluar afirmaciones y documentar evidencia, incertidumbre y decisiones científicas.**
 
@@ -6,13 +6,15 @@ No necesita una cuenta, una API, un modelo de IA, un servidor de aplicación ni 
 
 ## Uso inmediato
 
-1. Abre `index.html` en un navegador moderno. También puedes servirlo como sitio estático.
-2. Define el alcance de la investigación y registra los criterios aplicables en **Catálogo**.
-3. Registra fuentes en **Evidencias** y vincula sus IDs a las **Afirmaciones**.
-4. Documenta las decisiones de las puertas, brechas y limitaciones. Consulta el **Manual** integrado si necesitas las reglas.
-5. Exporta el expediente JSON para guardar y recuperar el trabajo, o el informe Markdown para compartirlo.
+Abre `index.html` o la [aplicación pública](https://ivaniaworkshop-commits.github.io/rio-science/). La ruta por defecto es **Investigar**, nivel principiante. No se necesitan cuentas ni servicios externos.
 
-Los datos permanecen en memoria durante la sesión: **exporta antes de cerrar o recargar**. No hay telemetría, solicitudes externas, persistencia remota ni credenciales incluidas. No compartas expedientes con información sensible sin autorización.
+1. Sigue los diez pasos numerados: Explorar → Preguntar → Formular → Diseñar → Recopilar → Analizar → Contrastar → Reconciliar → Validar → Comunicar. Puedes regresar sin pérdida del expediente.
+2. Abre la pequeña `i` al lado de una acción, campo o indicador. Cada paso muestra instrucciones, entradas, ejemplos y resultados esperados. Las marcas de revisión indican recorrido, no acreditación.
+3. En **Aprender**, practica los diez ejercicios, busca conceptos y criterios, o carga Iris después de confirmar el reemplazo del expediente activo. Los 150 ejemplos del catálogo son ilustrativos, no evidencia del estudio activo.
+4. En **Auditar**, tienes los doce módulos científicos originales. Cambiar de nivel no cambia las reglas. El inglés está disponible para la ruta guiada y navegación; formularios, ayudas científicas detalladas y manual permanecen en español.
+5. Abre **Archivos, guardado y recuperación** para importar/exportar, deshacer/rehacer hasta 25 ediciones recientes y, si lo decides, conservar la última copia local válida. Exporta JSON para una copia independiente. El guardado local no sincroniza datos y se suspende al detectar cambios de otra pestaña.
+
+No se envían datos a un servidor. El guardado local es voluntario; evita usarlo con información sensible o dispositivos compartidos. Las copias guardadas persisten en el navegador hasta que se borran. La memoria de deshacer no persiste al recargar. Las marcas de revisión posteriores se reabren ante ediciones en la ruta; editar desde Auditar invalida las marcas didácticas, no las decisiones científicas.
 
 ## Qué incorpora
 
@@ -29,6 +31,8 @@ Los datos permanecen en memoria durante la sesión: **exporta antes de cerrar o 
 | Archivo | Uso |
 |---|---|
 | `index.html` | Aplicación autocontenida; es el punto de entrada. |
+| `src/guide.js` y `src/examples.es.json` | Capa de orientación, ayuda, ejemplos y recuperación local. |
+| `USABILIDAD.md` | Protocolo de evaluación externa, aún no ejecutado. |
 | `PLANTILLA.md` | Plantilla completa y rellenable, independiente de software. |
 | `MANUAL.md` | Definiciones y reglas normativas. |
 | `flow.mmd` | Diagrama de flujo Mermaid editable. |
@@ -101,4 +105,4 @@ Prueba adicional: `python tests/calibration_browser.py` (Playwright y Chromium l
 - `AUDITORIA.md` documenta resultados y límites. `SHA256SUMS.txt` permite verificar los bytes distribuidos.
 - Para portafolio, sirve la raíz del paquete como sitio estático. No publiques expedientes personales. Selecciona una licencia si deseas otorgar permisos de reutilización.
 
-La versión es una consolidación funcional, no una certificación científica. La concordancia interevaluador y las pruebas internas no acreditan la utilidad en otros dominios. No hay despliegue remoto ejecutado.
+La versión es una consolidación funcional, no una certificación científica. La concordancia interevaluador y las pruebas internas no acreditan la utilidad en otros dominios. La publicación de v2.0 está documentada en GitHub; el despliegue de esta actualización debe verificarse por separado.

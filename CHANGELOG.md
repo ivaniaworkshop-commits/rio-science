@@ -1,3 +1,7 @@
+# v2.6 — Integración de experiencia guiada (roadmap v2.1–v2.6)
+
+Tres espacios, diez pasos, 150 ejemplos, ayuda contextual, diez ejercicios, glosario, historial y guardado local. Ruta y navegación ES/EN; validación científica sin cambios. Traducción científica integral y pruebas de usabilidad humana pendientes.
+
 # v1.4 — Priorización de incertidumbre
 
 - Cola heurística determinista con impacto transitivo, factores explícitos y exclusiones justificadas.

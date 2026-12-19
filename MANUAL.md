@@ -1,5 +1,16 @@
 # Manual de evaluación científica
 
+## Inicio guiado — v2.6
+
+**Aprender** ofrece diez ejercicios de comprensión, un glosario con búsqueda de criterios y módulos, y el expediente de práctica Iris. **Investigar** propone diez pasos con controles de presencia, ejemplos y acciones. **Auditar** conserva los doce módulos científicos completos. La pequeña `i` abre ayuda sin modificar la investigación; se puede abrir con teclado y cerrar con Escape. Principiante reduce los campos iniciales, intermedio ofrece orientación compacta, experto conserva todos los campos. Los controles de recorrido no son puertas científicas.
+
+Los diez pasos son reversibles y no autorizan actividades: Explorar, Preguntar, Formular, Diseñar, Recopilar, Analizar, Contrastar, Reconciliar, Validar y Comunicar. Antes de ejecutar actividades que requieren autorización o diseño comprobado, revisa G01 y G05. Una marca de revisión no elimina incertidumbre. Si editas el expediente desde la ruta, se reabren las marcas de ese paso y posteriores; desde Auditar, todas las marcas didácticas se reabren.
+
+**Archivos, guardado y recuperación:** conserva copias JSON independientes. El guardado local voluntario mantiene la última copia estructuralmente válida; una edición inválida no debe reemplazarla. Las 25 ediciones recientes se conservan en memoria y no sobreviven a la recarga. Otra pestaña que modifica la copia suspende el guardado automático hasta una reactivación consciente. Puedes borrar la copia sin modificar el expediente abierto. No guardes información sensible en dispositivos compartidos. El comportamiento de almacenamiento se comprobó con una API Storage simulada en Chromium; la persistencia real en el origen público debe comprobarse aparte.
+
+**Idioma:** la ruta y navegación ofrecen inglés; el catálogo, los formularios, la ayuda detallada y este manual se conservan en español. El manual científico integrado y el motor mantienen las reglas de v2.0.
+
+
 Esta herramienta ayuda a organizar y auditar una investigación. No verifica fuentes automáticamente ni certifica la verdad científica. El usuario registra evidencia y decisiones; los cálculos y restricciones son deterministas. No requiere otros documentos.
 
 ## Ficha del artículo

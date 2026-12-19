@@ -87,6 +87,16 @@ PASS Chromium: exportación, informe y readback
 PASS Chromium: importación inválida conserva expediente
 PASS Chromium: vista móvil y ausencia de errores JS
 
+=== /opt/pyvenv/bin/python tests/guide_browser.py ===
+PASS guía: ruta inicial, divulgación progresiva, siguiente/anterior, marcas independientes y conservación de datos
+PASS guía: 10 pasos, todas sus herramientas, ayudas en botones y campos renderizados
+PASS guía: 150 ejemplos, búsqueda, diálogo de ayuda por teclado y Escape
+PASS guía: aprendizaje, ejercicio, glosario, ejemplo Iris idéntico al original
+PASS guía: deshacer/rehacer, guardado voluntario, recuperación en nueva página con Storage simulado, borrado local sin perder expediente activo
+PASS guía: niveles, navegación e instrucciones bilingües, ancho móvil, cero errores JS observados
+PASS guía: cobertura estructural en 12 módulos con fixtures poblados; 3299 controles/indicadores inspeccionados (instancias, no únicos)
+PASS guía: evento de concurrencia simulado suspende guardado y conserva la copia anterior
+
 === /opt/pyvenv/bin/python tests/integrity_browser.py ===
 PASS Chromium: importación rechazada sin sobrescribir expediente: duplicado
 PASS Chromium: importación rechazada sin sobrescribir expediente: referencia
@@ -128,5 +138,5 @@ PASS Chromium: HTML generado offline, 12 pestañas, módulos combinados, sin sol
 PASS Chromium: objeto no textual rechazado, expediente activo conservado
 PASS Chromium: informe estructurado y roundtrip del expediente integrado
 
-SHA-256 index.html: 5df2aefd1daaf7ddcc764b59860e5fb73932fbbaabb7ddbcc3dcf5d55b32ed74
+SHA-256 index.html: dca0e204dbe200935999d48b0fa80539c6f8c2638aaafc4a8de43efcc2ab7931
 PASS suite completa seleccionada
