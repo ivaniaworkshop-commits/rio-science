@@ -1,0 +1,104 @@
+# RÍO Science v2.0 — Scientific Assessment Workspace
+
+**Herramienta web autónoma para estructurar investigaciones, evaluar afirmaciones y documentar evidencia, incertidumbre y decisiones científicas.**
+
+No necesita una cuenta, una API, un modelo de IA, un servidor de aplicación ni acceso a un historial de conversación. Toda la interfaz, el catálogo y las reglas están incorporados en `index.html`.
+
+## Uso inmediato
+
+1. Abre `index.html` en un navegador moderno. También puedes servirlo como sitio estático.
+2. Define el alcance de la investigación y registra los criterios aplicables en **Catálogo**.
+3. Registra fuentes en **Evidencias** y vincula sus IDs a las **Afirmaciones**.
+4. Documenta las decisiones de las puertas, brechas y limitaciones. Consulta el **Manual** integrado si necesitas las reglas.
+5. Exporta el expediente JSON para guardar y recuperar el trabajo, o el informe Markdown para compartirlo.
+
+Los datos permanecen en memoria durante la sesión: **exporta antes de cerrar o recargar**. No hay telemetría, solicitudes externas, persistencia remota ni credenciales incluidas. No compartas expedientes con información sensible sin autorización.
+
+## Qué incorpora
+
+- 15 familias, 150 IDs y 141 unidades puntuables (54 críticas, 71 importantes, 16 opcionales como valores iniciales).
+- Evaluación por afirmación y registro de fuentes y contraevidencias.
+- Presencia, acceso y sustento separados; UNKNOWN no equivale a ausencia ni a refutación.
+- Puntuaciones D, E y R separadas, intervalos conservadores, cobertura y mínimo crítico.
+- Cinco puertas de control y restricciones locales; las puntuaciones no sustituyen decisiones materiales.
+- Gestión de brechas, quince dimensiones de calidad, bitácora y exportación.
+- Plantilla textual y manual completos para uso humano o asistido por IA; no requieren ejecutar la aplicación.
+
+## Archivos
+
+| Archivo | Uso |
+|---|---|
+| `index.html` | Aplicación autocontenida; es el punto de entrada. |
+| `PLANTILLA.md` | Plantilla completa y rellenable, independiente de software. |
+| `MANUAL.md` | Definiciones y reglas normativas. |
+| `flow.mmd` | Diagrama de flujo Mermaid editable. |
+| `src/` | Catálogo, motor de cálculo, interfaz y estilos. |
+| `build.py` | Reconstrucción local del HTML con Python estándar. |
+| `tests/` | Pruebas deterministas y de navegador, con resultados observados. |
+
+## Desarrollo y publicación
+
+```sh
+python build.py
+node tests/core.test.cjs
+```
+
+Para las pruebas de navegador se requiere Python con Playwright y Chromium instalado. `python tests/browser.py` usa Chromium local y carga el HTML en un contexto offline. Ajusta el ejecutable según tu sistema. La ejecución de navegador verifica el HTML generado, no un despliegue público.
+
+Para publicar el sitio, sube este paquete a un repositorio y configura un servicio estático (por ejemplo, GitHub Pages) para servir `index.html` desde la raíz. No se necesita un paso de compilación en el servidor. Este paquete no incluye una publicación remota realizada ni un dominio configurado. Antes de distribuir el código con permisos de reutilización, el titular debe elegir una licencia; no se asignó ninguna sin autorización.
+
+## Alcance y limitaciones
+
+La aplicación es un sistema de registro y cálculo determinista, **no un verificador autónomo de la verdad científica**. Los usuarios evalúan fuentes, aplicabilidad, criticidad, suficiencia, pertinencia e independencia; el programa comprueba coherencia de registros y deriva indicadores y algunas restricciones. No comprueba automáticamente la autenticidad de un DOI, la aprobación de un comité, el diseño de un experimento, el contenido de una fuente, las declaraciones del evaluador ni la calidad de una replicación. Las puertas G01, G05, G03 y G04 registran decisiones del evaluador con justificación y referencias; G02 deriva su estado de los registros y las dependencias. La deduplicación semántica, la autoridad y la reconciliación científica requieren juicio. No genera una aprobación editorial global ni certificación externa. El protocolo de detención es una regla de trabajo humana, no un agente automático.
+
+Las pruebas incluidas son sintéticas y funcionales. No constituyen calibración de la escala, certificación científica, auditoría de seguridad completa ni validación externa de utilidad.
+
+**Descripción para portafolio:** aplicación estática de apoyo a la evaluación de investigaciones, con taxonomía científica de 150 criterios, trazabilidad por afirmación, puntuación multidimensional y puertas de control no compensatorias. Diseñada para funcionar offline y exportar expedientes reproducibles sin dependencias de servicios externos.
+
+
+## Integridad de expedientes (v1.1)
+
+- La importación se valida antes de sustituir el expediente en memoria. Si un registro es inválido, se rechaza el archivo completo y se identifica el primer error, sin modificar el expediente activo.
+- Las afirmaciones con igual proposición y contexto normalizados (Unicode NFKC, mayúsculas/minúsculas, espacios y puntuación terminal) deben conciliarse antes de contabilizarlas. Las paráfrasis y las diferencias semánticas requieren revisión humana. Contextos distintos no se fusionan automáticamente.
+- Los vínculos estructurados a evidencias, contraevidencias y afirmaciones deben resolver a IDs existentes; los campos de dependencias narrativas siguen siendo texto libre.
+- Se rechazan estados fuera del catálogo y puntuaciones D/E/contraevidencia que no sean enteros de 0 a 4 o NULL. R se calcula, no se importa como decisión. Los campos opcionales ausentes siguen permitidos en borradores.
+- Durante la edición se suspenden los indicadores globales y la exportación si se detecta un defecto de integridad. Corrige los registros; no se eliminan ni se modifican automáticamente. El formato `rio-science-assessment/1` se conserva.
+
+## Relaciones científicas y genealogía
+
+La sección **Relaciones** muestra dependencias obligatorias entre afirmaciones, ancestros de fuentes y alcance potencial de una corrección. Los ciclos y referencias inexistentes se rechazan. Las ramas dependientes heredan restricciones; las independientes permanecen intactas. E=4 exige al menos dos cadenas probatorias registradas, verificadas, completas y disjuntas, además del juicio explícito de independencia. No es un detector de fuentes falsas, de contaminación no declarada ni de equivalencia semántica. El formato JSON se conserva; los expedientes antiguos pueden abrirse sin migración, pero E=4 sin genealogía se reevalúa a NULL. Consulta el manual para la regla completa.
+
+Prueba adicional: `python tests/relations_browser.py`.
+
+## Refutación estructurada (v1.3)
+
+La pestaña Refutación registra y concilia objeciones por afirmación, con cuatro criterios de materialidad, evidencia, resultado y responsable. Las objeciones materiales no resueltas restringen G02 y las dependencias; las no evaluadas quedan explícitas. Los expedientes previos siguen siendo importables. No se generan ni verifican automáticamente objeciones. Consulta el manual para las reglas exactas.
+
+
+## Priorización de incertidumbre (orden de trabajo)
+
+Para cada brecha única, registra la próxima acción, su viabilidad/autorización (READY, BLOCKED, UNKNOWN) y la justificación. No confundir permiso de recuperar evidencia con permiso de ejecutar un experimento. Las acciones con brechas verificadamente resueltas, diferidas, bloqueadas en viabilidad o no evaluadas quedan fuera de la cola; un bloqueo de una conclusión no impide priorizar una acción de recuperación autorizada. Un cierre declarado sin evidencia vigente no equivale a resolución.
+
+P = C × I × U × F / K. C = 5/3/1 para crítica/importante/opcional. I = número de afirmaciones distintas afectadas por vínculos explícitos y sus descendientes obligatorios, acotado a 1–5; para un alcance estrictamente local I=1. U, F y K son estimaciones ordinales justificadas de 1 a 5 (reducción esperada de incertidumbre, factibilidad y coste relativo común al expediente). Sin valores o justificación, no hay ranking. Empates: ID lexicográfico estable, no una preferencia científica. Los factores y vínculos permanecen editables, exportables y auditables. No se interpreta P como probabilidad, valor esperado calibrado ni prueba científica. No se cambia D/E/R, G01–G05 ni se ejecuta una acción por alcanzar un P alto. Reevalúa los factores cuando cambien los datos; reentrada y presupuesto siguen las reglas de cierre.
+
+Campos opcionales JSON bajo `gaps[].planning`: readiness, readinessReason, scope (LOCAL/CLAIMS/UNKNOWN), claimIds (IDs separados por espacios o comas), uncertainty, feasibility, cost (entero 1–5 o null), rationale. Los expedientes previos son compatibles: sin estos campos las brechas no resueltas quedan sin estimación (o fuera de cola por estado).
+
+## v1.5 — Perfiles por diseño
+
+Cinco perfiles combinables: matemática, experimental, computacional/IA, observacional y revisión sistemática. Guías sobre IDs existentes; selección y justificación exportables, unión sin duplicar criterios y avisos de exclusión. No alteran automáticamente D/E/R, criticidad, aplicabilidad ni puertas. No equivalen a certificación ni cobertura completa de una disciplina.
+
+## Calibración de evaluaciones
+
+La pestaña **Calibración** captura evaluaciones fechadas, compara pares de la misma versión declarada del material y presenta acuerdo, kappa nominal de Cohen, cobertura de pares y discrepancias G02. Permite conservar lecciones adjudicadas con evidencia. El expediente sintético `tests/fixtures/calibration.json` demuestra una comparación; no representa validación científica real. No se acredita independencia por nombre de evaluador ni se entrena un modelo automáticamente. Consulta el manual para el procedimiento ciego externo.
+
+Prueba adicional: `python tests/calibration_browser.py` (Playwright y Chromium locales para desarrollo; la aplicación final no tiene dependencias externas).
+
+## Distribución consolidada v2.0
+
+- Caso Iris: `examples/iris/README.md`, artículo, protocolo, script, resultados y expediente importable. Las dependencias científicas solo se necesitan para reproducir el ejemplo.
+- Ejecuta `python tests/run_all.py` para reconstruir y probar el producto; `python tests/run_all.py --core-only` ejecuta el núcleo sin navegador.
+- Las pruebas cruzadas verifican genealogía, dependencias, refutación, prioridades, perfiles y capturas históricas, además de rechazar tipos JSON incompatibles.
+- `AUDITORIA.md` documenta resultados y límites. `SHA256SUMS.txt` permite verificar los bytes distribuidos.
+- Para portafolio, sirve la raíz del paquete como sitio estático. No publiques expedientes personales. Selecciona una licencia si deseas otorgar permisos de reutilización.
+
+La versión es una consolidación funcional, no una certificación científica. La concordancia interevaluador y las pruebas internas no acreditan la utilidad en otros dominios. No hay despliegue remoto ejecutado.
