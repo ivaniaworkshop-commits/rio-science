@@ -421,3 +421,6 @@ En Aprender, abre Práctica adaptativa por competencias. Incluye 30 casos biling
 ## Misiones ejecutables
 
 Abre Aprender y el panel de misiones. Elige una, calcula el resultado y escribe los campos. Para conjuntos usa comas sin duplicados; para kappa usa una fracción reducida. Comprueba el entregable para ver las referencias y corregirlo. El resultado representa el último intento evaluado; los cambios posteriores del borrador requieren otra comprobación. Exporta los intentos antes de recargar. Reiniciar misiones no modifica el expediente científico ni la práctica adaptativa.
+
+### Misión colaborativa por contratos (R012)
+En Aprender, abre la misión colaborativa. Lee las fuentes ficticias, entrega T01 y después T02 y T03 en cualquier orden. T04 requiere ambas ramas; T05 requiere T04. `ACCEPTED` significa entregable actual comprobado contra el caso sintético; `READY` disponible, `STALE` aceptación no vigente y `BLOCKED` entrada obligatoria no vigente. Un rechazo no borra una aceptación vigente. Simula una revisión de fuente, reentrega y exporta la traza. Los borradores dependientes de entradas modificadas no se reutilizan automáticamente. Los resultados se mantienen en memoria hasta exportarlos; no son acreditaciones ni firmas de identidad.

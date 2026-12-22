@@ -1,0 +1,20 @@
+const assert=require('node:assert/strict'), {create}=require('../src/collaboration.js');
+const c=create(), task=id=>c.report().tasks.find(t=>t.id===id), submit=(id,a,t=task(id).token)=>c.submit(id,a,t), pass=(id,a)=>assert.equal(submit(id,a).accepted,true);
+let n=0;function check(name,f){f();n++;console.log('PASS '+name)}
+check('dependency blocks premature work',()=>assert.equal(submit('T02','1,2').reason,'DEPENDENCY_BLOCKED'));
+check('duplicate root rejected',()=>assert.equal(submit('T01','A,B,C').reason,'INCORRECT'));
+check('accept sources',()=>pass('T01','A,C'));
+check('fan-out ready',()=>{assert.equal(task('T02').status,'READY');assert.equal(task('T03').status,'READY');});
+check('wrong calculation rejected',()=>assert.equal(submit('T02','2,3').reason,'INCORRECT'));
+check('join blocked until both inputs',()=>{pass('T02','1,2');assert.equal(task('T04').status,'BLOCKED')});
+check('counterexample and finite result',()=>{pass('T03','C');pass('T04','REFUTED');pass('T05','REFUTED_IN_CORPUS');assert(c.report().tasks.every(x=>x.status==='ACCEPTED'))});
+check('rejected retry retains current accepted work',()=>{assert.equal(submit('T01','A,B').accepted,false);assert(c.report().tasks.every(x=>x.status==='ACCEPTED'))});
+check('idempotent resubmission',()=>{assert.equal(submit('T01','A,C').idempotent,true);assert(c.report().tasks.every(x=>x.status==='ACCEPTED'))});
+const old=task('T01').token;
+check('source revision invalidates entire graph without erasure',()=>{c.revise();assert.equal(task('T01').status,'STALE');assert(c.report().tasks.slice(1).every(x=>x.status==='BLOCKED'));assert(c.report().tasks.every(x=>x.last))});
+check('old contract rejected',()=>assert.equal(submit('T01','A,C',old).reason,'STALE_INPUT'));
+check('new source accepted and stale branches',()=>{pass('T01','A,C');assert.equal(task('T02').status,'STALE');assert.equal(task('T03').status,'STALE');});
+check('old calculation rejected',()=>assert.equal(submit('T02','1,2').accepted,false));
+check('new finite conclusion',()=>{pass('T02','2,2');pass('T03','NONE');assert.equal(submit('T04','REFUTED').accepted,false);pass('T04','SUPPORTED_FINITE');pass('T05','SUPPORTED_IN_CORPUS');assert(c.report().tasks.every(x=>x.status==='ACCEPTED'))});
+check('report detached',()=>{const r=c.report();r.tasks[0].last.answer='X';assert.equal(task('T01').last.answer,'A,C')});
+console.log(`${n}/${n} collaboration checks`);

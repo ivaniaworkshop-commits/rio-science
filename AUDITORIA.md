@@ -80,3 +80,6 @@ En Aprender, abre Práctica adaptativa por competencias. Incluye 30 casos biling
 ## R011
 
 Base remota R010: `62a79902c2e0c47e607e6d306f8074262f4689f6`. 51 hashes de origen verificados; motor y catálogo intactos. 76 pruebas de núcleo, 17 de práctica adaptativa, 14 de misiones. 78 grupos de navegador heredados más cuatro nuevos (82 grupos); ejecución segmentada. Después de incorporar el aviso de borrador se repitieron guía, distribución y misiones y las 107 pruebas Node; otras pruebas heredadas corresponden al HTML inmediatamente anterior que sólo difiere en el estado de borrador de misiones. Los entregables son sintéticos, referencia local visible, sin evaluación ciega.
+
+### R012
+Base R011 verificada por manifiesto y blob de HTML. Pruebas locales: 76 núcleo, 17 entrenador, 14 misiones, 15 colaboración; 82 grupos históricos Chromium más 4 nuevos, todos aprobados sobre el HTML final. Ejecución segmentada. El recorrido de colaboración exporta 12 eventos, diez aceptaciones, un rechazo y una revisión de fuente. No se ha comprobado autonomía ni independencia humana. El despliegue R011 se confirmó; R012 requiere publicación/readback separados.

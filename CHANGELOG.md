@@ -92,3 +92,8 @@ En Aprender, abre Práctica adaptativa por competencias. Incluye 30 casos biling
 - Seis misiones científicas bilingües con entregables estructurados y retroalimentación por campo.
 - Trazas exportables de intentos, separación de borrador y último intento evaluado.
 - 14 pruebas deterministas nuevas y cuatro grupos de navegador.
+
+### R012 — Misiones colaborativas
+- Nueva misión bilingüe con cinco entregables, dependencias, control de revisión, rechazo, invalidación y reconciliación.
+- El borrador sólo se conserva cuando el contrato de entrada sigue vigente; la traza de intentos se mantiene.
+- 15 comprobaciones deterministas y 4 grupos de navegador nuevos; 82 grupos históricos repetidos.

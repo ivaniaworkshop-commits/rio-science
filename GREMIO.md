@@ -30,3 +30,7 @@ En Aprender, abre Práctica adaptativa por competencias. Incluye 30 casos biling
 ## R011 · Misiones científicas ejecutables
 
 Seis tareas bilingües producen entregables estructurados: raíces/pares admisibles, contraejemplo y cuadrado, conteos agregados y estado causal, concordancia y kappa, límites de incertidumbre, y brechas resueltas/pendientes. Las referencias se calculan a partir de datos sintéticos. La traza conserva intentos erróneos y correcciones; un borrador modificado no es un nuevo resultado validado. Sesión separada del expediente y práctica adaptativa; exportación JSON voluntaria. No acredita competencia humana ni valida demostraciones libres. La rúbrica y las referencias son visibles en el código offline.
+
+### R012 — Contratos de colaboración
+
+Caso ficticio de paridad con cinco roles secuenciales: T01→T02/T03→T04→T05. Cada entrega aceptada registra revisión de fuente, revisiones de entradas y revisión propia. El cambio de fuente invalida transitivamente los resultados; una entrega rechazada no elimina la última aceptación; repetir una entrega vigente es idempotente. El export conserva intentos y revisiones. No constituye runtime multiagente ni prueba independiente.

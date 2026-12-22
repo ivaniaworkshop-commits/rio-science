@@ -130,3 +130,5 @@ En Aprender, abre Práctica adaptativa por competencias. Incluye 30 casos biling
 ## Misiones científicas (R011)
 
 En **Aprender → Misiones científicas ejecutables**, produce seis entregables numéricos o estructurados, comprueba sus campos y exporta la traza JSON. Los casos son sintéticos; no constituyen investigación real ni evaluación ciega.
+
+**Mantenimiento R012:** Aprender incorpora una misión colaborativa por contratos de cinco roles, con trazas exportables, revisión de fuentes e invalidación transitiva. Caso sintético; no ejecuta agentes autónomos.
