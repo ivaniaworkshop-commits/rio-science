@@ -424,3 +424,7 @@ Abre Aprender y el panel de misiones. Elige una, calcula el resultado y escribe 
 
 ### Misión colaborativa por contratos (R012)
 En Aprender, abre la misión colaborativa. Lee las fuentes ficticias, entrega T01 y después T02 y T03 en cualquier orden. T04 requiere ambas ramas; T05 requiere T04. `ACCEPTED` significa entregable actual comprobado contra el caso sintético; `READY` disponible, `STALE` aceptación no vigente y `BLOCKED` entrada obligatoria no vigente. Un rechazo no borra una aceptación vigente. Simula una revisión de fuente, reentrega y exporta la traza. Los borradores dependientes de entradas modificadas no se reutilizan automáticamente. Los resultados se mantienen en memoria hasta exportarlos; no son acreditaciones ni firmas de identidad.
+
+## R013 · Elegir misión y revisar fuentes
+
+En Aprender → Misión colaborativa por contratos, selecciona Paridad y refutación o Comparación de dos fuentes. Cada misión tiene sus propios entregables, borradores e historial en memoria. En la segunda misión suma A y B por separado, calcula la suma conjunta, compara A con B y entrega la conclusión combinada. Simula una revisión de B: la aceptación de A conserva su vigencia, mientras que los resultados dependientes de B se deben recalcular. Exporta la traza de la misión seleccionada. Cambiar de misión no modifica tu expediente científico. El estado de los contratos es local y no es certificación científica.

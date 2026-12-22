@@ -97,3 +97,11 @@ En Aprender, abre Práctica adaptativa por competencias. Incluye 30 casos biling
 - Nueva misión bilingüe con cinco entregables, dependencias, control de revisión, rechazo, invalidación y reconciliación.
 - El borrador sólo se conserva cuando el contrato de entrada sigue vigente; la traza de intentos se mantiene.
 - 15 comprobaciones deterministas y 4 grupos de navegador nuevos; 82 grupos históricos repetidos.
+
+### R013 · Motor colaborativo reutilizable
+
+- DAG de tareas y fuentes versionadas; invalidación selectiva transitiva.
+- Misión de comparación de dos fuentes junto al caso de paridad.
+- Contratos vigentes por dependencias y versiones; rechazo de ciclos y referencias inexistentes.
+- Sesiones y borradores separados; elección de misión bilingüe.
+- 16 controles deterministas y cuatro grupos Chromium nuevos.

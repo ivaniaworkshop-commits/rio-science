@@ -83,3 +83,9 @@ Base remota R010: `62a79902c2e0c47e607e6d306f8074262f4689f6`. 51 hashes de orige
 
 ### R012
 Base R011 verificada por manifiesto y blob de HTML. Pruebas locales: 76 núcleo, 17 entrenador, 14 misiones, 15 colaboración; 82 grupos históricos Chromium más 4 nuevos, todos aprobados sobre el HTML final. Ejecución segmentada. El recorrido de colaboración exporta 12 eventos, diez aceptaciones, un rechazo y una revisión de fuente. No se ha comprobado autonomía ni independencia humana. El despliegue R011 se confirmó; R012 requiere publicación/readback separados.
+
+## R013 — Generalización de contratos
+
+Base remota: `11c993cbcc073a18b26192bff3690c0346d592f9` (despliegue R012 SUCCESS). Motor de contratos por DAG con fuentes versionadas por clave, evaluación topológica, rechazo de dependencias inexistentes y ciclos, rechazo de revisiones de fuente obsoletas y de contratos obsoletos. Dos misiones seleccionables con sesiones y borradores separados. Cambio de B: U01 permanece vigente; U02–U05 se invalidan; se acepta después una suma total de 24 y relación EQUAL. Las 138 pruebas Node y 90 marcadores de grupos de navegador fueron contados directamente en la regresión segmentada de 20 scripts con código de salida 0 (incluyendo los seis marcadores `PASS:` de transfer_browser). Catálogo y núcleo científico sin cambios.
+
+Límites: las definiciones y callbacks son código local de confianza, no se importan programas arbitrarios; los tokens son controles locales de vigencia, no firmas ni credenciales. No garantizan aislamiento entre instancias distintas del mismo grafo. La interfaz ofrece dos misiones, no un editor genérico de grafos. Sesiones y trazas sin firma ni persistencia automática; exportación voluntaria. No hay agentes autónomos verificados, evaluación humana ni independencia de investigadores.

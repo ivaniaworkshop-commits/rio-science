@@ -34,3 +34,7 @@ Seis tareas bilingües producen entregables estructurados: raíces/pares admisib
 ### R012 — Contratos de colaboración
 
 Caso ficticio de paridad con cinco roles secuenciales: T01→T02/T03→T04→T05. Cada entrega aceptada registra revisión de fuente, revisiones de entradas y revisión propia. El cambio de fuente invalida transitivamente los resultados; una entrega rechazada no elimina la última aceptación; repetir una entrega vigente es idempotente. El export conserva intentos y revisiones. No constituye runtime multiagente ni prueba independiente.
+
+### R013 — Generalización e invalidación selectiva
+
+El motor `RioCollaboration.createGraph` acepta definiciones locales de confianza (fuentes, tareas, dependencias y funciones de referencia), valida el DAG y evalúa vigencia en orden topológico. El segundo grafo conserva una rama cuando cambia otra: U01 vigente, U02–U05 invalidados; 4/5 entregables requieren revalidación, no 5/5. La revisión de B pasa de suma 9 a 12; la suma combinada pasa de 21 a 24 y la relación de A_GT a EQUAL. El aprendizaje reutilizable es conservar resultados cuya procedencia y dependencias no cambiaron. La interfaz no es todavía un editor arbitrario de grafos y las trazas son simulaciones sin firma.

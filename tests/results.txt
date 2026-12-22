@@ -1,5 +1,8 @@
-R012 — final HTML
-SHA-256 index.html: 0179cbda98eb38b980d8a64af9452f9d9df724c3af96f549a5140c99fa100171
+R013 — final HTML; segmented execution, 138 Node tests and 90 browser group markers, all 20 browser scripts rc=0.
+
+=== /opt/pyvenv/bin/python build.py ===
+
+=== node tests/core.test.cjs ===
 PASS catálogo: 150 IDs únicos, 141 unidades y criticidad
 PASS expediente nuevo: incertidumbre y denominador conservador
 PASS documentar carencias no suma D
@@ -77,6 +80,8 @@ PASS origen declarado: referencias inexistentes, autorreferencia, ciclo y tipos 
 PASS origen declarado: no permite duplicar la misma proposición por cambiar de tipo
 PASS historial de corrección: readback, tipos y justificación obligatorios
 76 pruebas superadas
+
+=== node tests/training.test.cjs ===
 PASS training: 6 domains, 30 unique bilingual cases and disjoint splits
 PASS training: diagnosis covers all domains before remediation
 PASS training: perfect policy reaches 6 thresholds in 12 attempts
@@ -95,6 +100,8 @@ PASS training: declared disjoint pair differs from shared lineage and duplicate 
 PASS training: critical dependency unknown prevents G02 despite E3
 PASS training: arithmetic of observed agreement and conservative uncertainty interval
 17 training checks passed
+
+=== node tests/missions.test.cjs ===
 PASS mission: six unique bilingual missions
 PASS mission: M01 independent reference example
 PASS mission: M02 independent reference example
@@ -110,6 +117,8 @@ PASS mission: missed closure stays pending
 PASS mission: wrong attempt preserved and recovery does not erase trace
 PASS mission: session and returned values isolated
 14 mission checks passed
+
+=== node tests/collaboration.test.cjs ===
 PASS dependency blocks premature work
 PASS duplicate root rejected
 PASS accept sources
@@ -126,27 +135,66 @@ PASS old calculation rejected
 PASS new finite conclusion
 PASS report detached
 15/15 collaboration checks
-=== accessibility_browser.txt ===
+
+=== node tests/graph.test.cjs ===
+PASS independent ready roots and blocked join
+PASS first graph complete
+PASS source B change only affects its dependency closure
+PASS stale B token rejected
+PASS unchanged A token remains valid and idempotent
+PASS second graph complete with one preserved acceptance
+PASS unknown dependency rejected
+PASS cycle rejected
+PASS duplicate task rejected
+PASS unknown source rejected
+PASS cyclic source rejected
+PASS graph token separates graphs
+PASS source stale lease rejected, no mutation
+PASS source no-op idempotent
+PASS contract gets detached source and only declared dependencies
+PASS topological order independent of declaration order
+16/16 graph checks
+
+SHA-256 index.html: af5d19007b83a6d8cbab91792241a6714d6d1005b70b159e4b6cc01006b9d766
+PASS suite completa seleccionada
+
+=== accessibility_browser.py rc=0 ===
 PASS accessibility: skip link, stable keyboard focus for area and module, pressed state, modal and focus return
 PASS localization: 10 exercises and feedback in English, English glossary search, Spanish canonical criteria language boundary
 PASS localization: language roundtrip preserves original scientific dossier, zero observed JS errors
-=== browser.txt ===
+
+=== browser.py rc=0 ===
 PASS Chromium offline: formulario, filtro, cálculo, puertas, exportación, importación, informe, ancho móvil y ausencia de errores JS
-=== calibration_browser.txt ===
+
+=== calibration_browser.py rc=0 ===
 PASS Chromium: comparación, kappa y métricas invariantes
 PASS Chromium: captura de revisión sin modificar evaluación
 PASS Chromium: cierre de lección exige evidencia
 PASS Chromium: exportación, informe y readback
 PASS Chromium: importación inválida conserva expediente
 PASS Chromium: vista móvil y ausencia de errores JS
-=== context_reuse_browser.txt ===
+
+=== collaboration_browser.py rc=0 ===
+PASS collaboration UI: rejection, source order, dependencies
+PASS collaboration UI: complete first workflow, bilingual draft preservation
+PASS collaboration UI: revision, invalidation, reconciliation
+PASS collaboration UI: export readback, isolation, mobile width and no JS errors
+
+=== context_reuse_browser.py rc=0 ===
 PASS no copy if source absent
 PASS explicit keyboard copy only changes destination, literal characters preserved, focus restored
 PASS undo redo
 PASS nonempty destination protected, no silent synchronization
 PASS deliberate new copy from current source, no support change
 PASS source removal preserves destination; no JS errors
-=== guide_browser.txt ===
+
+=== graph_browser.py rc=0 ===
+PASS graph UI: alternative graph, independent branches, complete contract chain
+PASS graph UI: selective invalidation, retained acceptance, corrected conclusion
+PASS graph UI: isolated missions, bilingual navigation, draft preservation
+PASS graph UI: export readback, dossier isolation, mobile and no JS errors
+
+=== guide_browser.py rc=0 ===
 PASS guía: ruta inicial, divulgación progresiva, siguiente/anterior, marcas independientes y conservación de datos
 PASS guía: 10 pasos, todas sus herramientas, ayudas en botones y campos renderizados
 PASS guía: 150 ejemplos, búsqueda, diálogo de ayuda por teclado y Escape
@@ -155,55 +203,65 @@ PASS guía: deshacer/rehacer, guardado voluntario, recuperación en nueva págin
 PASS guía: niveles, navegación e instrucciones bilingües, ancho móvil, cero errores JS observados
 PASS guía: cobertura estructural en 12 módulos con fixtures poblados; 3521 controles/indicadores inspeccionados (instancias, no únicos)
 PASS guía: evento de concurrencia simulado suspende guardado y conserva la copia anterior
-=== integrity_browser.txt ===
+
+=== integrity_browser.py rc=0 ===
 PASS Chromium: importación rechazada sin sobrescribir expediente: duplicado
 PASS Chromium: importación rechazada sin sobrescribir expediente: referencia
 PASS Chromium: importación rechazada sin sobrescribir expediente: estado
 PASS Chromium: importación rechazada sin sobrescribir expediente: puntuación
 PASS Chromium: Iris, 150 fichas, 8 decisiones G02 conservadas, JSON equivalente, Markdown completo
 PASS Chromium: duplicado editado suspende métricas y exportación; recuperación tras corregir
-=== missions_browser.txt ===
+
+=== missions_browser.py rc=0 ===
 PASS missions UI: incorrect submission, focus, bilingual continuity
 PASS missions UI: six produced deliverables, no multiple choice
 PASS missions UI: draft changes distinguished from last evaluated submission
 PASS missions UI: JSON readback, isolation, reset, mobile width and no JS errors
-=== origin_browser.txt ===
+
+=== origin_browser.py rc=0 ===
 PASS origen: hipótesis preservada, resultado distinto, vínculo explícito sin herencia de evidencia ni puertas
 PASS origen: borrado de origen impedido, corrección explícita con histórico, deshacer y rehacer
 PASS origen: readback JSON, informe, ausencia de errores JavaScript
-=== picker_browser.txt ===
+
+=== picker_browser.py rc=0 ===
 PASS selector: búsqueda por título, ningún cambio al buscar, estados sincronizados y ayuda contextual
 PASS selector: teclado, altas y bajas explícitas, referencias desconocidas conservadas y corregibles
 PASS selector: evita proponer autorreferencia, deshacer/rehacer y exportación sin cambios colaterales
-=== priority_browser.txt ===
+
+=== priority_browser.py rc=0 ===
 PASS Chromium: cola, impacto transitivo y brecha sin estimar
 PASS Chromium: recalcula cola sin perder edición
 PASS Chromium: exportación, informe y readback
 PASS Chromium: importación inválida no sobrescribe cola
 PASS Chromium: vista móvil y ausencia de errores JS
-=== profiles_browser.txt ===
+
+=== profiles_browser.py rc=0 ===
 PASS Chromium: perfiles mixtos, deduplicación y métricas invariantes
 PASS Chromium: exportación de selección, justificación y orientaciones
 PASS Chromium: readback de perfiles sobre expediente Iris
 PASS Chromium: rechazo de perfil inválido sin sobrescribir expediente
 PASS Chromium: vista móvil y ausencia de errores JS
-=== refutation_browser.txt ===
+
+=== refutation_browser.py rc=0 ===
 PASS Chromium: contraste nuevo UNKNOWN y rama independiente intacta
 PASS Chromium: objeción material propaga bloqueo
 PASS Chromium: reconciliación documentada recupera puertas
 PASS Chromium: exportación JSON, informe y readback del contraste
 PASS Chromium: referencia inválida no sobrescribe expediente
 PASS Chromium: vista móvil y ausencia de errores JS
-=== relations_browser.txt ===
+
+=== relations_browser.py rc=0 ===
 PASS Chromium: invalidar raíz restringe descendientes y conserva rama independiente
 PASS Chromium: ciclo editado suspende exportación y se recupera al corregirlo
 PASS Chromium: exportación de relaciones, igualdad JSON, rechazo de ciclo genealógico sin sobrescribir
 PASS Chromium: vista de relaciones móvil sin errores JS
-=== release_browser.txt ===
+
+=== release_browser.py rc=0 ===
 PASS Chromium: HTML generado offline, 12 pestañas, módulos combinados, sin solicitudes HTTP(S) observadas
 PASS Chromium: objeto no textual rechazado, expediente activo conservado
 PASS Chromium: informe estructurado y roundtrip del expediente integrado
-=== review_continue_browser.txt ===
+
+=== review_continue_browser.py rc=0 ===
 PASS advance without marking remains available
 PASS explicit keyboard action marks only current step, advances and focuses workspace
 PASS undo/redo preserves scientific data
@@ -211,23 +269,21 @@ PASS repeated reviewed step is idempotent
 PASS editing reopens review; explicit action can mark again
 PASS final step does not wrap or implicitly mark other steps
 PASS English label, contextual help binding, mobile width and no JS errors
-=== shortcut_browser.txt ===
+
+=== shortcut_browser.py rc=0 ===
 PASS atajo: ausencia inicial, fuente no verificada, acción explícita, teclado y ayuda; no cambia sustento
 PASS atajo: preserva referencias desconocidas y sincroniza deshacer/rehacer
 PASS atajo: múltiples fuentes conservan selector general y vínculo anterior, sin errores JS
-=== training_browser.txt ===
+
+=== training_browser.py rc=0 ===
 PASS adaptive UI: wrong answer, keyboard focus, help, bilingual state continuity
 PASS adaptive UI: all six competencies, distinct transfer cases, delayed reference feedback
 PASS adaptive UI: JSON readback, dossier byte identity, navigation, reset, mobile width and no JS errors
-=== transfer_browser.txt ===
+
+=== transfer_browser.py rc=0 ===
 PASS: copia no satisface E4; dos raíces declaradas distintas y aviso no demuestra independencia
 PASS: contradicción material bloquea sólo rama afectada
 PASS: cierre contra hipótesis preserva refutación
 PASS: invalidación y restauración de B
 PASS: ruta mixta en cuatro etapas
 PASS: exportación y lectura JSON; acciones 53
-=== collaboration_browser.py ===
-PASS collaboration UI: rejection, source order, dependencies
-PASS collaboration UI: complete first workflow, bilingual draft preservation
-PASS collaboration UI: revision, invalidation, reconciliation
-PASS collaboration UI: export readback, isolation, mobile width and no JS errors

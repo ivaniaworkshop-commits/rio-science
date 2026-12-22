@@ -1,0 +1,23 @@
+const assert=require('node:assert/strict');const {createGraph,createComparison}=require('../src/collaboration.js');
+let n=0;function check(name,f){f();console.log('PASS '+name);n++;}
+const g=createComparison(), t=id=>g.report().tasks.find(t=>t.id===id), put=(id,a,token=t(id).token)=>g.submit(id,a,token), ok=(id,a)=>assert.equal(put(id,a).accepted,true);
+check('independent ready roots and blocked join',()=>{assert.equal(t('U01').status,'READY');assert.equal(t('U02').status,'READY');assert.equal(t('U03').status,'BLOCKED');});
+check('first graph complete',()=>{ok('U01','12');ok('U02','9');ok('U03','21');ok('U04','A_GT');ok('U05','21,A_GT');assert(g.report().tasks.every(x=>x.status==='ACCEPTED'));});
+let a=t('U01'),old=t('U02').token;
+check('source B change only affects its dependency closure',()=>{g.revise();assert.deepEqual(t('U01'),a);assert.equal(t('U02').status,'STALE');assert(g.report().tasks.slice(2).every(x=>x.status==='BLOCKED'));assert.deepEqual(g.report().trace.at(-1).invalidated,['U02','U03','U04','U05']);});
+check('stale B token rejected',()=>assert.equal(put('U02','12',old).reason,'STALE_INPUT'));
+check('unchanged A token remains valid and idempotent',()=>assert.equal(put('U01','12',a.token).idempotent,true));
+check('second graph complete with one preserved acceptance',()=>{ok('U02','12');ok('U03','24');ok('U04','EQUAL');ok('U05','24,EQUAL');assert(g.report().tasks.every(x=>x.status==='ACCEPTED'));assert.equal(t('U01').last.revision,a.last.revision);});
+const task=(id,deps=[],sources=[],reference=()=> 'OK')=>({id,deps,sources,reference,role:['rol','role'],label:['respuesta','answer']});
+check('unknown dependency rejected',()=>assert.throws(()=>createGraph({id:'test',sources:{},tasks:[task('A',['B'])]}),/Unknown dependency/));
+check('cycle rejected',()=>assert.throws(()=>createGraph({id:'test',sources:{},tasks:[task('A',['B']),task('B',['A'])]}),/cycle/));
+check('duplicate task rejected',()=>assert.throws(()=>createGraph({id:'test',sources:{},tasks:[task('A'),task('A')]}),/Invalid task/));
+check('unknown source rejected',()=>assert.throws(()=>createGraph({id:'test',sources:{},tasks:[task('A',[],['X'])]}),/Invalid task/));
+check('cyclic source rejected',()=>{const x={};x.x=x;assert.throws(()=>createGraph({id:'test',sources:{X:x},tasks:[task('A')]}),/Invalid source/);});
+const x=createGraph({id:'newGraph',sources:{X:{v:1}},tasks:[task('A',[],['X'],({sources})=>String(sources.X.v)),task('B',['A'],[],({inputs})=>inputs.A)]});const get=id=>x.report().tasks.find(t=>t.id===id);
+check('graph token separates graphs',()=>assert.equal(x.submit('A','1',t('U01').token).reason,'STALE_INPUT'));
+check('source stale lease rejected, no mutation',()=>{const old=x.report();assert.equal(x.reviseSource('X',{v:2},0).reason,'STALE_SOURCE');assert.deepEqual(x.report(),old);});
+check('source no-op idempotent',()=>{const old=x.report();assert.equal(x.reviseSource('X',{v:1},1).idempotent,true);assert.deepEqual(x.report(),old);});
+check('contract gets detached source and only declared dependencies',()=>{assert(x.submit('A','1',get('A').token).accepted);assert(x.submit('B','1',get('B').token).accepted);let r=x.report();r.sources.X.value.v=99;r.tasks[0].last.answer='99';assert.equal(x.report().sources.X.value.v,1);assert.equal(get('A').last.answer,'1');});
+check('topological order independent of declaration order',()=>{const z=createGraph({id:'reorder',sources:{},tasks:[task('B',['A']),task('A')]});let r=z.report();assert.equal(r.tasks[0].status,'BLOCKED');assert(z.submit('A','OK',r.tasks[1].token).accepted);assert.equal(z.report().tasks[0].status,'READY');});
+console.log(`${n}/${n} graph checks`);

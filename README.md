@@ -132,3 +132,7 @@ En Aprender, abre Práctica adaptativa por competencias. Incluye 30 casos biling
 En **Aprender → Misiones científicas ejecutables**, produce seis entregables numéricos o estructurados, comprueba sus campos y exporta la traza JSON. Los casos son sintéticos; no constituyen investigación real ni evaluación ciega.
 
 **Mantenimiento R012:** Aprender incorpora una misión colaborativa por contratos de cinco roles, con trazas exportables, revisión de fuentes e invalidación transitiva. Caso sintético; no ejecuta agentes autónomos.
+
+### R013 · Colaboración generalizada
+
+Dos misiones colaborativas seleccionables en Aprender, motor DAG reutilizable por código local de confianza y revalidación selectiva por fuente. El ejemplo de comparación preserva una de cinco aceptaciones cuando cambia una fuente independiente. Las sesiones son locales y separadas; exporta sus trazas para conservarlas.
