@@ -1,4 +1,3 @@
-R013 — final HTML; segmented execution, 138 Node tests and 90 browser group markers, all 20 browser scripts rc=0.
 
 === /opt/pyvenv/bin/python build.py ===
 
@@ -155,7 +154,21 @@ PASS contract gets detached source and only declared dependencies
 PASS topological order independent of declaration order
 16/16 graph checks
 
-SHA-256 index.html: af5d19007b83a6d8cbab91792241a6714d6d1005b70b159e4b6cc01006b9d766
+=== node tests/planner.test.cjs ===
+PASS read-only plan and full closure
+PASS partial target excludes independent work
+PASS multiple targets deduplicate shared ancestors
+PASS reject invalid targets
+PASS valid acceptance reusable
+PASS reject incorrect result without changing plan
+PASS full completion reuses every result
+PASS revision preserves unrelated target and replans descendants
+PASS old plan token rejected after source revision
+PASS priority uses distinct pending descendants
+PASS parity original facade supports plan
+11/11 planner checks
+
+SHA-256 index.html: cfd0d5b42ec71cb617ad2ca10a4692e2781f59938cd3fe0d9fee817caa797a9c
 PASS suite completa seleccionada
 
 === accessibility_browser.py rc=0 ===
@@ -227,6 +240,12 @@ PASS origen: readback JSON, informe, ausencia de errores JavaScript
 PASS selector: búsqueda por título, ningún cambio al buscar, estados sincronizados y ayuda contextual
 PASS selector: teclado, altas y bajas explícitas, referencias desconocidas conservadas y corregibles
 PASS selector: evita proponer autorreferencia, deshacer/rehacer y exportación sin cambios colaterales
+
+=== planner_browser.py rc=0 ===
+PASS planner UI: scoped objective, recommendation and keyboard focus
+PASS planner UI: reuse and replan after explicit acceptance
+PASS planner UI: selective revision and preserved independent target
+PASS planner UI: language, independent sessions, scientific state unchanged and mobile
 
 === priority_browser.py rc=0 ===
 PASS Chromium: cola, impacto transitivo y brecha sin estimar

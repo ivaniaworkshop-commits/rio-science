@@ -38,3 +38,7 @@ Caso ficticio de paridad con cinco roles secuenciales: T01→T02/T03→T04→T05
 ### R013 — Generalización e invalidación selectiva
 
 El motor `RioCollaboration.createGraph` acepta definiciones locales de confianza (fuentes, tareas, dependencias y funciones de referencia), valida el DAG y evalúa vigencia en orden topológico. El segundo grafo conserva una rama cuando cambia otra: U01 vigente, U02–U05 invalidados; 4/5 entregables requieren revalidación, no 5/5. La revisión de B pasa de suma 9 a 12; la suma combinada pasa de 21 a 24 y la relación de A_GT a EQUAL. El aprendizaje reutilizable es conservar resultados cuya procedencia y dependencias no cambiaron. La interfaz no es todavía un editor arbitrario de grafos y las trazas son simulaciones sin firma.
+
+### R014 — Planificador adaptativo por objetivo
+
+`plan(targets)` calcula el cierre transitivo de tareas necesarias, distingue vigentes reutilizables, listas, bloqueadas y fuera de alcance. Prioriza tareas listas por número de descendientes pendientes distintos, con desempate por orden topológico. La recomendación no ejecuta ni acredita resultados. Una revisión de B conserva U01 y replantea U02–U05. Se permite elegir un objetivo en la interfaz y saltar a la tarea sugerida. No es una estimación de tiempo ni un planificador de agentes autónomos.

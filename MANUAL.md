@@ -428,3 +428,7 @@ En Aprender, abre la misión colaborativa. Lee las fuentes ficticias, entrega T0
 ## R013 · Elegir misión y revisar fuentes
 
 En Aprender → Misión colaborativa por contratos, selecciona Paridad y refutación o Comparación de dos fuentes. Cada misión tiene sus propios entregables, borradores e historial en memoria. En la segunda misión suma A y B por separado, calcula la suma conjunta, compara A con B y entrega la conclusión combinada. Simula una revisión de B: la aceptación de A conserva su vigencia, mientras que los resultados dependientes de B se deben recalcular. Exporta la traza de la misión seleccionada. Cambiar de misión no modifica tu expediente científico. El estado de los contratos es local y no es certificación científica.
+
+### Planificador de colaboración (R014)
+
+En Aprender, abre la misión colaborativa. Selecciona el entregable objetivo: el plan distingue resultados reutilizables, tareas listas, bloqueadas y fuera de alcance. «Ir a la tarea sugerida» mueve el foco al formulario; no entrega respuestas. El orden se basa en descendientes pendientes, no en duración ni coste. Al cambiar una fuente o aceptar un resultado se recalcula el plan. El trabajo fuera del objetivo sigue accesible voluntariamente.

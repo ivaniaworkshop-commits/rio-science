@@ -22,7 +22,17 @@ function createGraph(def){
  function reviseSource(id,value,expectedRevision){const old=sources.get(id);if(!old||!jsonValue(value))throw Error('Invalid source revision');if(old.revision!==expectedRevision)return {accepted:false,reason:'STALE_SOURCE'};if(JSON.stringify(old.value)===JSON.stringify(value))return {accepted:true,idempotent:true,revision:old.revision};const before=states();sources.set(id,{value:clone(value),revision:old.revision+1});sourceRevision++;const after=states();const event={event:'SOURCE_REVISION',id,sourceRevision,revision:old.revision+1,value:clone(value),invalidated:order.filter(k=>before.get(k)&&!after.get(k))};trace.push(event);return {accepted:true,...clone(event)};}
  function submit(id,answer,expectedToken){const t=tasks.get(id);if(!t||typeof answer!=='string'||answer.length>128)throw Error('Invalid submission');const current=states(),v=t.normalize(answer);if(typeof v!=='string'||v.length>128)throw Error('Invalid normalized submission');let reason=t.deps.some(d=>!current.get(d))?'DEPENDENCY_BLOCKED':expectedToken!==token(t,current)?'STALE_INPUT':null;if(!reason){const ctx={sources:Object.fromEntries(t.sources.map(s=>[s,clone(sources.get(s).value)])),inputs:Object.fromEntries(t.deps.map(d=>[d,rows.get(d).answer]))};try{if(v!==t.reference(ctx))reason='INCORRECT';}catch{reason='CONTRACT_ERROR';}}
  const previous=rows.get(id),event={event:'SUBMISSION',id,sourceRevision,sourceVersions:sourceVersions(t),inputs:inputs(t,current),answer:v,reason,accepted:!reason};if(!reason){if(current.get(id)&&previous.answer===v){event.revision=previous.revision;event.idempotent=true;}else{event.revision=++sequence;rows.set(id,{id,answer:v,sourceRevision,sourceVersions:sourceVersions(t),inputs:inputs(t,current),revision:sequence});}}trace.push(event);return clone(event);}
- return {report,reviseSource,submit};
+ // Read-only plan for explicitly selected targets, using actual current contracts.
+ function plan(targets){
+  if(!Array.isArray(targets)||!targets.length||new Set(targets).size!==targets.length||!targets.every(id=>tasks.has(id)))throw Error('Invalid targets');
+  const required=new Set();function visit(id){if(required.has(id))return;required.add(id);for(const d of tasks.get(id).deps)visit(d);}targets.forEach(visit);
+  const current=states(),needed=order.filter(id=>required.has(id)&&!current.get(id));
+  const affected=new Map();for(const id of [...order].reverse()){const descendants=new Set();for(const child of tasks.values())if(required.has(child.id)&&child.deps.includes(id)){if(!current.get(child.id))descendants.add(child.id);for(const x of affected.get(child.id)||[])descendants.add(x);}affected.set(id,descendants);}
+  const ready=needed.filter(id=>tasks.get(id).deps.every(d=>current.get(d))).sort((a,b)=>affected.get(b).size-affected.get(a).size||order.indexOf(a)-order.indexOf(b));
+  const describe=id=>({id,role:[...tasks.get(id).role],token:token(tasks.get(id),current),pendingDescendants:affected.get(id).size});
+  return {graphId,targets:[...targets],required:order.filter(id=>required.has(id)),reuse:order.filter(id=>required.has(id)&&current.get(id)),ready:ready.map(describe),blocked:needed.filter(id=>!ready.includes(id)).map(id=>({id,role:[...tasks.get(id).role],waitingFor:tasks.get(id).deps.filter(d=>!current.get(d))})),outOfScope:order.filter(id=>!required.has(id)),complete:needed.length===0};
+ }
+ return {report,reviseSource,submit,plan};
 }
 const corpus=c=>[{id:'A',root:'R1',value:2},{id:'B',root:'R1',value:2,copyOf:'A'},{id:'C',root:'R2',value:c}];
 const sum=a=>a.reduce((x,y)=>x+y,0);
@@ -33,7 +43,7 @@ function create(){const engine=createGraph({id:'parity',sources:{corpus:corpus(7
  task('T03',['Refutador','Refuter'],['T01'],['corpus'],['ID del contraejemplo a «todos son pares», o NONE','Counterexample ID to “all are even”, or NONE'],({sources:s,inputs:i})=>s.corpus.find(x=>i.T01.split(',').includes(x.id)&&x.value%2!==0)?.id||'NONE'),
  task('T04',['Auditor','Auditor'],['T02','T03'],[],['REFUTED o SUPPORTED_FINITE','REFUTED or SUPPORTED_FINITE'],({inputs:i})=>{const [even,total]=i.T02.split(',').map(Number);if((even<total)!==(i.T03!=='NONE'))throw Error('Inconsistent accepted inputs');return i.T03==='NONE'?'SUPPORTED_FINITE':'REFUTED';}),
  task('T05',['Reconciliador','Reconciler'],['T04'],[],['REFUTED_IN_CORPUS o SUPPORTED_IN_CORPUS','REFUTED_IN_CORPUS or SUPPORTED_IN_CORPUS'],({inputs:i})=>i.T04==='REFUTED'?'REFUTED_IN_CORPUS':'SUPPORTED_IN_CORPUS') ]});
- return {report(){const r=engine.report();return {...r,sources:r.sources.corpus.value};},submit:engine.submit,revise(){const s=engine.report().sources.corpus;engine.reviseSource('corpus',corpus(s.value[2].value===7?8:7),s.revision);return this.report();}};
+ return {report(){const r=engine.report();return {...r,sources:r.sources.corpus.value};},submit:engine.submit,plan:engine.plan,revise(){const s=engine.report().sources.corpus;engine.reviseSource('corpus',corpus(s.value[2].value===7?8:7),s.revision);return this.report();}};
 }
 function createComparison(){const engine=createGraph({id:'comparison',sources:{A:[2,4,6],B:[1,3,5]},tasks:[
  task('U01',['Calculador A','Calculator A'],[],['A'],['Suma de A','Sum of A'],({sources:s})=>String(sum(s.A))),
@@ -41,7 +51,7 @@ function createComparison(){const engine=createGraph({id:'comparison',sources:{A
  task('U03',['Auditor','Auditor'],['U01','U02'],[],['Suma conjunta','Combined sum'],({inputs:i})=>String(Number(i.U01)+Number(i.U02))),
  task('U04',['Refutador','Refuter'],['U01','U02'],[],['A_GT, B_GT o EQUAL','A_GT, B_GT or EQUAL'],({inputs:i})=>Number(i.U01)>Number(i.U02)?'A_GT':Number(i.U01)<Number(i.U02)?'B_GT':'EQUAL'),
  task('U05',['Reconciliador','Reconciler'],['U03','U04'],[],['Total,relación (p. ej. 10,EQUAL)','Total,relation (e.g. 10,EQUAL)'],({inputs:i})=>i.U03+','+i.U04)]});
- return {report:engine.report,submit:engine.submit,revise(){const b=engine.report().sources.B;engine.reviseSource('B',b.value[2]===5?[1,3,8]:[1,3,5],b.revision);return engine.report();}};
+ return {report:engine.report,submit:engine.submit,plan:engine.plan,revise(){const b=engine.report().sources.B;engine.reviseSource('B',b.value[2]===5?[1,3,8]:[1,3,5],b.revision);return engine.report();}};
 }
 return {create,createGraph,createComparison};})();
 if(typeof module!=='undefined'&&module.exports)module.exports=RioCollaboration;

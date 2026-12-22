@@ -105,3 +105,9 @@ En Aprender, abre Práctica adaptativa por competencias. Incluye 30 casos biling
 - Contratos vigentes por dependencias y versiones; rechazo de ciclos y referencias inexistentes.
 - Sesiones y borradores separados; elección de misión bilingüe.
 - 16 controles deterministas y cuatro grupos Chromium nuevos.
+
+### R014 · Orquestación por objetivo
+
+- Cierre de dependencias, reutilización vigente y exclusión de tareas fuera de alcance.
+- Recomendación de tarea lista y acceso directo accesible; selección por misión, bilingüe.
+- 11 pruebas deterministas y 4 grupos Chromium nuevos; 149 pruebas y 94 grupos totales en 21 scripts.

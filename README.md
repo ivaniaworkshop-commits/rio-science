@@ -136,3 +136,7 @@ En **Aprender → Misiones científicas ejecutables**, produce seis entregables 
 ### R013 · Colaboración generalizada
 
 Dos misiones colaborativas seleccionables en Aprender, motor DAG reutilizable por código local de confianza y revalidación selectiva por fuente. El ejemplo de comparación preserva una de cinco aceptaciones cuando cambia una fuente independiente. Las sesiones son locales y separadas; exporta sus trazas para conservarlas.
+
+### Orquestación por objetivo (R014)
+
+En la misión colaborativa, elige un entregable objetivo. El planificador identifica el cierre de dependencias y recomienda una tarea lista sin ejecutar ni certificar resultados. Reutiliza sólo aceptaciones vigentes y recalcula tras revisiones.
