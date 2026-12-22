@@ -125,3 +125,8 @@ Conserva el tipo original de la hipótesis al evaluar su sustento. Para una prop
 ## R010 · Práctica adaptativa por competencias
 
 En Aprender, abre Práctica adaptativa por competencias. Incluye 30 casos bilingües ficticios: 18 de práctica (hasta tres por dominio) y 12 de transferencia (dos por dominio). Diagnostica los seis dominios antes de repetir, exige dos aciertos consecutivos en casos distintos y difiere la retroalimentación de transferencia hasta terminar. Los dominios son genealogía, refutación, causalidad, calibración, incertidumbre y reconciliación. Exporta la sesión en JSON al concluir; el expediente científico, sus marcas y su historial no cambian. La sesión sólo vive en memoria; recargar la pierde si no se ha exportado. El banco de respuestas es visible en el código offline, no es una prueba ciega. Las políticas emuladas no acreditan comprensión humana ni entrenamiento de pesos. El scheduler generaliza la estrategia de R009; no reutiliza su código Python ni sustituye su oráculo. El catálogo y motor científico no cambian.
+
+
+## Misiones científicas (R011)
+
+En **Aprender → Misiones científicas ejecutables**, produce seis entregables numéricos o estructurados, comprueba sus campos y exporta la traza JSON. Los casos son sintéticos; no constituyen investigación real ni evaluación ciega.

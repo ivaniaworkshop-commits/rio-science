@@ -75,3 +75,8 @@ La prueba del benchmark utiliza Python y las bibliotecas indicadas en `examples/
 ## R010 · Práctica adaptativa por competencias
 
 En Aprender, abre Práctica adaptativa por competencias. Incluye 30 casos bilingües ficticios: 18 de práctica (hasta tres por dominio) y 12 de transferencia (dos por dominio). Diagnostica los seis dominios antes de repetir, exige dos aciertos consecutivos en casos distintos y difiere la retroalimentación de transferencia hasta terminar. Los dominios son genealogía, refutación, causalidad, calibración, incertidumbre y reconciliación. Exporta la sesión en JSON al concluir; el expediente científico, sus marcas y su historial no cambian. La sesión sólo vive en memoria; recargar la pierde si no se ha exportado. El banco de respuestas es visible en el código offline, no es una prueba ciega. Las políticas emuladas no acreditan comprensión humana ni entrenamiento de pesos. El scheduler generaliza la estrategia de R009; no reutiliza su código Python ni sustituye su oráculo. El catálogo y motor científico no cambian.
+
+
+## R011
+
+Base remota R010: `62a79902c2e0c47e607e6d306f8074262f4689f6`. 51 hashes de origen verificados; motor y catálogo intactos. 76 pruebas de núcleo, 17 de práctica adaptativa, 14 de misiones. 78 grupos de navegador heredados más cuatro nuevos (82 grupos); ejecución segmentada. Después de incorporar el aviso de borrador se repitieron guía, distribución y misiones y las 107 pruebas Node; otras pruebas heredadas corresponden al HTML inmediatamente anterior que sólo difiere en el estado de borrador de misiones. Los entregables son sintéticos, referencia local visible, sin evaluación ciega.
