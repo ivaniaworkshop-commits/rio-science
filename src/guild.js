@@ -16,8 +16,16 @@ const bindings=[
  ['comparison','U02','mathematician','sum-B','Sumar fuente B','Sum source B','tests/planner.test.cjs'],
  ['comparison','U03','auditor','combined-sum','Verificar suma conjunta','Verify combined sum','tests/planner.test.cjs'],
  ['comparison','U04','refuter','sum-relation','Contrastar relación de sumas','Contrast relation of sums','tests/planner.test.cjs'],
- ['comparison','U05','reconciler','combined-conclusion','Reconciliar total y relación','Reconcile total and relation','tests/planner.test.cjs']
-].map(([graphId,taskId,roleId,capabilityId,es,en,path])=>({graphId,taskId,roleId,capabilityId,label:[es,en],evidence:{kind:'SYNTHETIC_CONTRACT_TEST',commit:'265b30762fd8d74c37b4700036cfdd15522d2cc5',path}}));
+ ['comparison','U05','reconciler','combined-conclusion','Reconciliar total y relación','Reconcile total and relation','tests/planner.test.cjs'],
+ ['observational','V01','researcher','finite-question','Identificar objetivo descriptivo','Identify descriptive objective','tests/observational.test.cjs'],
+ ['observational','V02','methodologist','study-design','Clasificar diseño observacional','Classify observational design','tests/observational.test.cjs'],
+ ['observational','V03','librarian','original-records','Excluir registros copiados','Exclude copied records','tests/observational.test.cjs'],
+ ['observational','V04','experimenter','record-counts','Contabilizar registros sintéticos','Count synthetic records','tests/observational.test.cjs'],
+ ['observational','V05','replicator','alternative-count','Replicar conteo por otro algoritmo','Replicate count by another algorithm','tests/observational.test.cjs'],
+ ['observational','V06','auditor','missing-bounds','Contrastar conteos y límites','Check counts and bounds','tests/observational.test.cjs'],
+ ['observational','V07','epistemologist','causal-limit','Delimitar inferencia descriptiva','Bound descriptive inference','tests/observational.test.cjs'],
+ ['observational','V08','reconciler','bounded-conclusion','Reconciliar límites y conclusión','Reconcile bounds and conclusion','tests/observational.test.cjs']
+].map(([graphId,taskId,roleId,capabilityId,es,en,path])=>({graphId,taskId,roleId,capabilityId,label:[es,en],evidence:{kind:'SYNTHETIC_CONTRACT_TEST',commit:graphId==='observational'?null:'265b30762fd8d74c37b4700036cfdd15522d2cc5',...(graphId==='observational'?{release:'R016'}:{}),path}}));
 function catalog(){return clone({roles,bindings,limitation:'Local synthetic contract mappings; no measured individual qualification or autonomous agent availability.'});}
 function staffing(plan){
  if(!plan||typeof plan.graphId!=='string'||!Array.isArray(plan.required)||!Array.isArray(plan.reuse)||!Array.isArray(plan.ready)||!Array.isArray(plan.blocked)||!Array.isArray(plan.outOfScope))throw Error('Invalid plan');

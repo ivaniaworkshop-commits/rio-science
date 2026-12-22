@@ -53,5 +53,24 @@ function createComparison(){const engine=createGraph({id:'comparison',sources:{A
  task('U05',['Reconciliador','Reconciler'],['U03','U04'],[],['Total,relación (p. ej. 10,EQUAL)','Total,relation (e.g. 10,EQUAL)'],({inputs:i})=>i.U03+','+i.U04)]});
  return {report:engine.report,submit:engine.submit,plan:engine.plan,revise(){const b=engine.report().sources.B;engine.reviseSource('B',b.value[2]===5?[1,3,8]:[1,3,5],b.revision);return engine.report();}};
 }
-return {create,createGraph,createComparison};})();
+// R016: finite observational case. Counts include missing outcomes in denominators.
+function createObservational(){
+ const protocol={question:'COMPARE_RATES',design:'OBSERVATIONAL',allocation:'NOT_RANDOMIZED',outcome:'BINARY_OR_MISSING'};
+ const records=b2=>[{id:'A1',group:'A',outcome:1},{id:'A2',group:'A',outcome:1},{id:'A3',group:'A',outcome:null},{id:'B1',group:'B',outcome:0},{id:'B2',group:'B',outcome:b2},{id:'B3',group:'B',outcome:null},{id:'COPY_B1',group:'B',outcome:0,copyOf:'B1'}];
+ const selected=(s,i)=>s.records.filter(x=>i.V03.split(',').includes(x.id));
+ function countRows(s,i){const counts={A:[0,0,0],B:[0,0,0]};for(const x of selected(s,i)){const g=counts[x.group];g[2]++;if(x.outcome===1)g[0]++;if(x.outcome===null)g[1]++;}return [...counts.A,...counts.B].join(',');}
+ function replicateRows(s,i){const rows=selected(s,i);return ['A','B'].flatMap(g=>{const r=rows.filter(x=>x.group===g);return [r.filter(x=>x.outcome===1).length,r.filter(x=>x.outcome===null).length,r.length];}).join(',');}
+ const graph=createGraph({id:'observational',sources:{protocol,records:records(0)},tasks:[
+ task('V01',['Investigador','Researcher'],[],['protocol'],['Objetivo: COMPARE_RATES','Objective: COMPARE_RATES'],({sources:s})=>s.protocol.question),
+ task('V02',['Metodólogo','Methodologist'],['V01'],['protocol'],['Diseño: OBSERVATIONAL o RANDOMIZED','Design: OBSERVATIONAL or RANDOMIZED'],({sources:s})=>s.protocol.design),
+ task('V03',['Bibliotecario','Librarian'],[],['records'],['IDs originales, separados por comas (excluye copias)','Original IDs, comma-separated (exclude copies)'],({sources:s})=>s.records.filter(r=>!r.copyOf).map(r=>r.id).sort().join(','),x=>normalize(x).split(',').sort().join(',')),
+ task('V04',['Experimentador','Experimenter'],['V01','V03'],['records'],['A: positivos,faltantes,total; B: positivos,faltantes,total (6 enteros separados por comas)','A: positive,missing,total; B: positive,missing,total (6 comma-separated integers)'],({sources:s,inputs:i})=>countRows(s,i)),
+ task('V05',['Replicador','Replicator'],['V01','V03'],['records'],['Recalcula A y B por separado: positivos,faltantes,total (6 enteros separados por comas)','Recalculate A and B separately: positive,missing,total (6 comma-separated integers)'],({sources:s,inputs:i})=>replicateRows(s,i)),
+ task('V06',['Auditor','Auditor'],['V04','V05'],[],['Límites de positivos A mín,máx; B mín,máx (4 enteros separados por comas)','Positive count bounds A min,max; B min,max (4 comma-separated integers)'],({inputs:i})=>{if(i.V04!==i.V05)throw Error('Replication discrepancy');const [a,am,an,b,bm,bn]=i.V04.split(',').map(Number);if(an!==bn||an===0||a+am>an||b+bm>bn)throw Error('Invalid equal-denominator case');return [a,a+am,b,b+bm].join(',');}),
+ task('V07',['Epistemólogo','Epistemologist'],['V02'],['protocol'],['DESCRIPTIVE_ONLY o CAUSAL_PROVEN','DESCRIPTIVE_ONLY or CAUSAL_PROVEN'],({sources:s,inputs:i})=>{if(i.V02!=='OBSERVATIONAL'||s.protocol.allocation!=='NOT_RANDOMIZED')throw Error('Outside finite observational contract');return 'DESCRIPTIVE_ONLY';}),
+ task('V08',['Reconciliador','Reconciler'],['V06','V07'],[],['A_STRICT_GT o STRICT_A_GT_NOT_GUARANTEED,DESCRIPTIVE_ONLY','A_STRICT_GT or STRICT_A_GT_NOT_GUARANTEED,DESCRIPTIVE_ONLY'],({inputs:i})=>{const [al,au,bl,bu]=i.V06.split(',').map(Number);return (al>bu?'A_STRICT_GT':'STRICT_A_GT_NOT_GUARANTEED')+','+i.V07;})
+ ]});
+ return {report:graph.report,submit:graph.submit,plan:graph.plan,revise(){const r=graph.report().sources.records;graph.reviseSource('records',records(r.value.find(x=>x.id==='B2').outcome===0?1:0),r.revision);return graph.report();}};
+}
+return {create,createGraph,createComparison,createObservational};})();
 if(typeof module!=='undefined'&&module.exports)module.exports=RioCollaboration;
