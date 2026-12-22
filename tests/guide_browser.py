@@ -28,9 +28,9 @@ with sync_playwright() as p, TemporaryDirectory() as td:
    page.locator('button[data-guide-tab]').nth(idx).click();covered()
  print('PASS guía: 10 pasos, todas sus herramientas, ayudas en botones y campos renderizados')
  page.get_by_role('button',name='Auditar',exact=True).click();page.get_by_role('button',name='Catálogo',exact=True).click()
- assert page.locator('#component-list details').count()==150
+ assert page.locator('#component-list > details[data-record]').count()==150
  assert page.locator('#component-list .guide-example').count()==150
- assert page.locator('#component-list summary .guide-info').count()==150
+ assert page.locator('#component-list > details[data-record] > summary .guide-info').count()==150
  covered();page.locator('#filter').fill('C055');assert page.locator('#count').inner_text()=='1 criterios';covered()
  h=page.get_by_role('button',name='Ayuda: C055 · Muestra',exact=True);h.focus();page.keyboard.press('Enter');assert page.locator('#guide-dialog').is_visible();assert '20 unidades por grupo' in page.locator('#guide-dialog-body').inner_text();page.keyboard.press('Escape');assert not page.locator('#guide-dialog').is_visible()
  print('PASS guía: 150 ejemplos, búsqueda, diálogo de ayuda por teclado y Escape')

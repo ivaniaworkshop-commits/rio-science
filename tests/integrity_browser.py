@@ -19,7 +19,7 @@ with sync_playwright() as p, TemporaryDirectory() as tmp:
     for name,mutate,msg in cases:
         bad=copy.deepcopy(original);mutate(bad);f=Path(tmp)/'bad.json';f.write_text(json.dumps(bad));n=len(dialogs);page.locator('#file').set_input_files(f);page.wait_for_function("document.querySelector('#file').value === ''");assert len(dialogs)==n+1 and msg in dialogs[-1],dialogs;assert page.locator('#metrics').inner_text()==initial
         print('PASS Chromium: importación rechazada sin sobrescribir expediente: '+name)
-    page.get_by_role('button',name='Catálogo',exact=True).click();assert page.locator('#component-list details').count()==150
+    page.get_by_role('button',name='Catálogo',exact=True).click();assert page.locator('#component-list > details[data-record]').count()==150
     page.get_by_role('button',name='Afirmaciones',exact=True).click();assert page.locator('[data-decision$=":G02"]').all_text_contents()==['PASS']*4+['BLOQUEA']*3+['UNKNOWN']
     with page.expect_download() as dl:page.get_by_role('button',name='Exportar expediente JSON',exact=True).click()
     f=Path(tmp)/'roundtrip.json';dl.value.save_as(f);assert json.loads(f.read_text())==original

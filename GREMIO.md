@@ -1,0 +1,19 @@
+# Gremio científico — consolidación de aprendizaje operativo
+
+Estado: 20 roles funcionales emulados, 18 ejercitados y 2 parciales (Pedagogo y Replicador). No son agentes autónomos, ni entrenamiento de pesos ni validación independiente.
+
+| Método reutilizable | Evidencia de origen | Guarda |
+|---|---|---|
+| Recorrer la UI desde expediente vacío y exportar | LAB R001–R003; paridad y Simpson | No sustituir observación por JSON fabricado; no confundir paso revisado y acreditación. |
+| Explicar requisitos de contraste | LAB R001 | No cerrar automáticamente ni cambiar reglas de G02. |
+| Seleccionar fuentes por nombre | LAB R002 | Referencia no equivale a verificación. |
+| Registrar proposición derivada por separado | LAB R003 | Genealogía no equivale a dependencia ni transferencia de sustento. |
+| Comparar algoritmos con oráculo y casos fuera de dominio | Gremio R001/R002 | Sondas no equivalen a tiempo; réplica local no equivale a independencia. |
+| Medir fricción en tareas equivalentes | Gremio R002 | 88→82 acciones, 6/88=6.82%; JSON e informe idénticos en ese caso. No extrapolar. |
+| Calibrar discrepancias sobre rúbrica | Gremio R002 | 12 casos sintéticos; no inferir concordancia humana. |
+| Separar raíces de fuentes y reconciliar contraejemplos | Gremio R003 | Orígenes declarados disjuntos no demuestran independencia real; un resultado refutado no se convierte en acreditado por cerrar objeción. |
+| Transferir método a otra disciplina | Gremio R004 | Corpus ficticio, no revisión bibliográfica real; contar documentos no equivale a estimar efecto. |
+
+Procedimiento: recuperar → verificar manifiesto → diseñar dominio y oráculo → ejecutar → registrar trazas → contrastar → reconciliar → exportar y leer → comprobar equivalencia → documentar límites. Reusar antes de inventar otra capacidad.
+
+Deuda: prueba humana de comprensión, evaluación independiente, guardado en origen real, traducción técnica completa y lector de pantalla. No declarar v3.0 certificada.

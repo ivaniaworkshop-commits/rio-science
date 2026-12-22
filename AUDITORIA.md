@@ -1,3 +1,23 @@
+# Auditoría de consolidación v2.8 — R005
+
+- 76 pruebas de núcleo y 62 grupos de navegador en 14 scripts, según logs segmentados. En la recuperación de R005 se reconstruyó `index.html` con SHA-256 `cf260c99052b07c7d93356a42b5bee033c46c455af3e181e439ec5a4802999ce` y se ejecutaron de nuevo `release_browser.py`, `shortcut_browser.py` y `transfer_browser.py` (12 grupos; los tres códigos de salida 0). Los demás resultados se recuperaron de los logs de R005; no se repitió innecesariamente la batería entera.
+- La discrepancia de expectativa de versión de la prueba de distribución ya estaba corregida al recuperar R005. La prueba de distribución pasó con v2.8. No se modificaron las reglas científicas para satisfacer pruebas.
+- Se consolidan las mejoras de LAB y Gremio, incluida la ampliación de integridad de genealogía. Catálogo idéntico al de v2.6 (SHA-256 `5f59852c293fefb6ade4ee2e56b79431b02806dda9b4c781a255ac38f4b3ea62`). La genealogía añade validación estructural y no concede sustento por origen.
+- Evidencia: `tests/results.txt`; reconstrucción reproducible con `build.py`; manifiesto de los archivos distribuidos.
+- Pendientes: publicación y verificación del despliegue (al corte de esta auditoría local), pruebas humanas e independientes, guardado en origen web real, traducción técnica integral y lectores de pantalla. Los roles del gremio son emulados, no agentes autónomos.
+
+## Evidencia histórica
+
+# Auditoría v2.7 — Formación bilingüe y teclado
+
+- Regresión local: 72 pruebas del núcleo y 47 grupos de navegador con resultados PASS; el log llegó a su línea final de éxito. El wrapper de ejecución agotó el tiempo de respuesta al finalizar la última ejecución, por lo que no se conserva un código de salida terminal de ese wrapper. El script específico de accesibilidad terminó por separado con código 0.
+- Se verificaron 10 ejercicios bilingües y retroalimentación, búsqueda en glosario y roundtrip JSON Iris sin cambios científicos. El catálogo y núcleo conservan identidad de bytes de v2.6.
+- Se verificaron salto al área de trabajo, foco en navegación por teclado y cierre de modal con Escape y retorno al activador.
+- No se declara conformidad WCAG completa ni auditoría con lector de pantalla. El idioma inglés sigue siendo parcial; no se han traducido los formularios científicos, catálogo, ayudas detalladas ni manual.
+- La prueba de navegación a un origen sintético servido mediante interceptación local fue bloqueada por Chromium (ERR_BLOCKED_BY_ADMINISTRATOR); almacenamiento real sigue NOT_OBSERVED. Las pruebas Storage anteriores son simuladas. No hay evaluación humana de usabilidad.
+
+## Evidencia anterior
+
 # Auditoría de experiencia guiada v2.6
 
 ## Resultado local de esta actualización

@@ -1,4 +1,4 @@
-# RÍO Science v2.6 — Aprende, investiga y audita
+# RÍO Science v2.8 — Aprende, investiga y audita
 
 **Herramienta web autónoma para estructurar investigaciones, evaluar afirmaciones y documentar evidencia, incertidumbre y decisiones científicas.**
 
@@ -11,10 +11,18 @@ Abre `index.html` o la [aplicación pública](https://ivaniaworkshop-commits.git
 1. Sigue los diez pasos numerados: Explorar → Preguntar → Formular → Diseñar → Recopilar → Analizar → Contrastar → Reconciliar → Validar → Comunicar. Puedes regresar sin pérdida del expediente.
 2. Abre la pequeña `i` al lado de una acción, campo o indicador. Cada paso muestra instrucciones, entradas, ejemplos y resultados esperados. Las marcas de revisión indican recorrido, no acreditación.
 3. En **Aprender**, practica los diez ejercicios, busca conceptos y criterios, o carga Iris después de confirmar el reemplazo del expediente activo. Los 150 ejemplos del catálogo son ilustrativos, no evidencia del estudio activo.
-4. En **Auditar**, tienes los doce módulos científicos originales. Cambiar de nivel no cambia las reglas. El inglés está disponible para la ruta guiada y navegación; formularios, ayudas científicas detalladas y manual permanecen en español.
+4. En **Auditar**, tienes los doce módulos científicos originales. Cambiar de nivel no cambia las reglas. El inglés está disponible para la ruta guiada, navegación, diez ejercicios, retroalimentación y 24 conceptos del glosario. Los formularios científicos, el catálogo, las ayudas detalladas y el manual permanecen en español, con límites de idioma identificados.
 5. Abre **Archivos, guardado y recuperación** para importar/exportar, deshacer/rehacer hasta 25 ediciones recientes y, si lo decides, conservar la última copia local válida. Exporta JSON para una copia independiente. El guardado local no sincroniza datos y se suspende al detectar cambios de otra pestaña.
 
 No se envían datos a un servidor. El guardado local es voluntario; evita usarlo con información sensible o dispositivos compartidos. Las copias guardadas persisten en el navegador hasta que se borran. La memoria de deshacer no persiste al recargar. Las marcas de revisión posteriores se reabren ante ediciones en la ruta; editar desde Auditar invalida las marcas didácticas, no las decisiones científicas.
+
+## Mejoras consolidadas (v2.8)
+
+- Asistencia de cierre de contrastes y selección de evidencias por nombre, con atajo explícito para una única fuente.
+- Genealogía entre hipótesis y resultados; historial de reclasificación justificada.
+- Orientación en cuatro etapas para cinco perfiles, combinables; avisos de raíces compartidas o incompletas.
+- `GREMIO.md`: procedimientos adquiridos, evidencia y límites de los veinte roles funcionales.
+- Los tests `shortcut_browser.py` y `transfer_browser.py` forman parte de `tests/run_all.py`.
 
 ## Qué incorpora
 
@@ -106,3 +114,7 @@ Prueba adicional: `python tests/calibration_browser.py` (Playwright y Chromium l
 - Para portafolio, sirve la raíz del paquete como sitio estático. No publiques expedientes personales. Selecciona una licencia si deseas otorgar permisos de reutilización.
 
 La versión es una consolidación funcional, no una certificación científica. La concordancia interevaluador y las pruebas internas no acreditan la utilidad en otros dominios. La publicación de v2.0 está documentada en GitHub; el despliegue de esta actualización debe verificarse por separado.
+
+
+## Candidato local de laboratorio R003 — trayectorias epistemológicas
+Conserva el tipo original de la hipótesis al evaluar su sustento. Para una proposición distinta, usa **+ Registrar proposición relacionada**, elige tipo y relación con el origen y registra sus propias evidencias. El nuevo registro no hereda fuentes, puntuaciones, puertas ni dependencias obligatorias. Un cambio deliberado del tipo de una hipótesis exige un motivo y conserva el texto/contexto anterior en `typeHistory`. El origen declarado se registra en `originClaimId` y no es una acreditación. Los vínculos de origen inválidos o circulares se rechazan al validar. No elimines un origen mientras existan derivados. Esto no constituye un historial inmutable ni impide editar otros campos.

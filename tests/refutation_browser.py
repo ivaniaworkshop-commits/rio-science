@@ -12,12 +12,12 @@ with sync_playwright() as p, TemporaryDirectory() as td:
  page.locator('[data-challenge="A-1"]').click();ch=page.locator('details[data-record^="CH-"]');assert ch.count()==1
  def states(): return page.locator('[data-decision$=":G02"]').all_text_contents()
  page.get_by_role('button',name='Afirmaciones',exact=True).click();assert states()==['UNKNOWN','UNKNOWN','UNKNOWN','PASS'];print('PASS Chromium: contraste nuevo UNKNOWN y rama independiente intacta')
- page.get_by_role('button',name='Refutación',exact=True).click();ch.locator('summary').click()
+ page.get_by_role('button',name='Refutación',exact=True).click();ch.locator(':scope > summary').click()
  for label in ['Comparable','Admisible','Incompatible','Relevante para la conclusión']:ch.get_by_label(label,exact=True).select_option('YES')
  for label,val in [('Objeción, contraejemplo o explicación alternativa','Objeción registrada'),('Prueba discriminante / criterio de rechazo','Prueba'),('Resultado observado y límites','Resultado'),('IDs de evidencia del contraste','EV-1'),('Justificación de decisión y alcance','Explicación'),('Evaluador responsable','Auditor de prueba'),('Fecha de revisión','2026-12-17')]:ch.get_by_label(label,exact=True).fill(val)
  assert ch.locator('[data-challenge-status]').inner_text()=='BLOQUEA';assert page.locator('[data-refutation-claim="A-1"]').inner_text()=='BLOQUEA'
  page.get_by_role('button',name='Afirmaciones',exact=True).click();assert states()==['BLOQUEA','BLOQUEA','BLOQUEA','PASS'];print('PASS Chromium: objeción material propaga bloqueo')
- page.get_by_role('button',name='Refutación',exact=True).click();ch.locator('summary').click();ch.get_by_label('Estado de reconciliación',exact=True).select_option('RECONCILED_VERIFIED');ch.get_by_label('Decisión de contraste',exact=True).select_option('RECONCILED_SUPPORT');assert ch.locator('[data-challenge-status]').inner_text()=='PASS'
+ page.get_by_role('button',name='Refutación',exact=True).click();ch.locator(':scope > summary').click();ch.get_by_label('Estado de reconciliación',exact=True).select_option('RECONCILED_VERIFIED');ch.get_by_label('Decisión de contraste',exact=True).select_option('RECONCILED_SUPPORT');assert ch.locator('[data-challenge-status]').inner_text()=='PASS'
  page.get_by_role('button',name='Afirmaciones',exact=True).click();assert states()==['PASS']*4;print('PASS Chromium: reconciliación documentada recupera puertas')
  with page.expect_download() as d:page.get_by_role('button',name='Exportar expediente JSON',exact=True).click()
  f=Path(td)/'exp.json';d.value.save_as(f);data=json.loads(f.read_text());assert data['challenges'][0]['claimId']=='A-1'

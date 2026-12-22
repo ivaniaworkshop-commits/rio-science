@@ -1,3 +1,18 @@
+# v2.8 — Consolidación del laboratorio y gremio
+
+- Integra LAB R001–R003 y Gremio R001–R004 sobre v2.7: ayudas de contraste, selector, genealogía, atajo y orientación por perfil.
+- Integra las pruebas del atajo y transferencia multifuente en el ejecutor oficial.
+- Conserva 150 criterios y reglas de acreditación. La validación estructural incluye relaciones de origen.
+- Registro de aprendizaje y límites en `GREMIO.md`.
+
+# v2.7 — Formación bilingüe y teclado
+
+- Diez ejercicios con preguntas, opciones y retroalimentación en inglés y español; 24 conceptos del glosario con definición y ejemplo traducidos.
+- Cabecera, acciones principales de archivos y navegación de aprendizaje bilingües. Se preservan los formularios científicos y catálogo originales en español y se indican las fronteras de idioma.
+- Enlace para saltar al espacio de trabajo, foco visible, conservación del foco al reconstruir controles, retorno del foco al cerrar ayudas y estados accesibles en los módulos.
+- Pruebas nuevas de teclado, traducción y roundtrip de expediente. Sin cambio en núcleo, catálogo o formato de datos.
+- Pendiente: traducción científica integral, lectura asistida humana, validación de almacenamiento en un origen real y evaluación de usabilidad con principiantes.
+
 # v2.6 — Integración de experiencia guiada (roadmap v2.1–v2.6)
 
 Tres espacios, diez pasos, 150 ejemplos, ayuda contextual, diez ejercicios, glosario, historial y guardado local. Ruta y navegación ES/EN; validación científica sin cambios. Traducción científica integral y pruebas de usabilidad humana pendientes.
@@ -51,3 +66,10 @@ Cinco perfiles combinables: matemática, experimental, computacional/IA, observa
 - Pruebas cruzadas, regresión de expedientes anteriores y ejecutor de pruebas único.
 - Caso Iris y documentación de distribución autónoma.
 - Catálogo, puntuaciones, perfiles y puertas preservados.
+
+
+## Laboratorio R003 (candidato no publicado)
+- Registro de proposición relacionada con origen separado de dependencias obligatorias.
+- Cambio de tipo de hipótesis con justificación y captura histórica; cancelación conserva el tipo.
+- Validación de referencias de origen y ciclos; no altera el algoritmo de puntuaciones o puertas.
+- Cuatro pruebas deterministas y tres grupos Chromium adicionales.

@@ -22,10 +22,10 @@ with sync_playwright() as p, TemporaryDirectory() as tmp:
     def states(): return page.locator('[data-decision$=":G02"]').all_text_contents()
     assert states()==['PASS']*4
     page.get_by_role('button',name='Evidencias',exact=True).click()
-    ev=page.locator('details[data-record="EV-1"]');ev.locator('summary').click();ev.get_by_label('Verificación registrada',exact=True).select_option('FAIL')
+    ev=page.locator('details[data-record="EV-1"]');ev.locator(':scope > summary').click();ev.get_by_label('Verificación registrada',exact=True).select_option('FAIL')
     page.get_by_role('button',name='Afirmaciones',exact=True).click();assert states()==['UNKNOWN','UNKNOWN','UNKNOWN','PASS'],states()
     print('PASS Chromium: invalidar raíz restringe descendientes y conserva rama independiente')
-    page.get_by_role('button',name='Evidencias',exact=True).click();ev=page.locator('details[data-record="EV-1"]');ev.locator('summary').click();ev.get_by_label('Verificación registrada',exact=True).select_option('PASS')
+    page.get_by_role('button',name='Evidencias',exact=True).click();ev=page.locator('details[data-record="EV-1"]');ev.locator(':scope > summary').click();ev.get_by_label('Verificación registrada',exact=True).select_option('PASS')
     page.get_by_role('button',name='Afirmaciones',exact=True).click();assert states()==['PASS']*4
     a=page.locator('details[data-record="A-1"]');a.locator('summary').first.click();a.get_by_label('Afirmaciones previas obligatorias (IDs)',exact=True).fill('A-3');assert 'ciclo' in page.locator('#metrics').inner_text()
     n=len(dialogs);page.get_by_role('button',name='Exportar expediente JSON',exact=True).click();assert len(dialogs)==n+1 and 'No se exportó' in dialogs[-1]

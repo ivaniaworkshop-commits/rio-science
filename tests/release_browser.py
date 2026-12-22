@@ -13,7 +13,7 @@ with sync_playwright() as p, TemporaryDirectory() as td:
     def dialog(d): dialogs.append(d.message);d.accept()
     page.on('dialog',dialog)
     page.set_content((root/'index.html').read_text());page.get_by_role('button',name='Auditar',exact=True).click()
-    assert 'v2.6' in page.locator('header .eyebrow').text_content(),repr(page.locator('header').inner_text())
+    assert 'v2.8' in page.locator('header .eyebrow').text_content(),repr(page.locator('header').inner_text())
     src=root/'tests/fixtures'; s=json.loads((src/'refutation.json').read_text());s['gaps']=json.loads((src/'priority.json').read_text())['gaps'];s['article'].update(profiles={'COMPUTATIONAL':True,'EXPERIMENTAL':True},profileReason='Caso sintético de integración');s['reviews']=[];s['lessons']=[]
     path=Path(td)/'integrated.json';path.write_text(json.dumps(s))
     page.locator('#file').set_input_files(path);page.wait_for_function("document.querySelector('#status').textContent === 'Expediente importado.'")

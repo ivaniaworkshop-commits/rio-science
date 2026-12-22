@@ -1,6 +1,5 @@
-
-=== /opt/pyvenv/bin/python build.py ===
-
+RÍO Science v2.8 · consolidación R005
+Ejecución segmentada; logs recuperados de la ronda previa y revalidación de distribución, atajo y transferencia en esta sesión.
 === node tests/core.test.cjs ===
 PASS catálogo: 150 IDs únicos, 141 unidades y criticidad
 PASS expediente nuevo: incertidumbre y denominador conservador
@@ -74,12 +73,21 @@ PASS tipos de texto y booleanos inválidos se rechazan antes de importar
 PASS integración: perfil, objeción, dependencias, prioridad y rama intacta
 PASS integración: reconciliación, captura histórica y readback con invalidación
 PASS integración: prioridad, calibración y perfiles no liberan evidencia bloqueada
-72 pruebas superadas
+PASS origen declarado: no transfiere acreditación ni exige la puerta del origen
+PASS origen declarado: referencias inexistentes, autorreferencia, ciclo y tipos inválidos
+PASS origen declarado: no permite duplicar la misma proposición por cambiar de tipo
+PASS historial de corrección: readback, tipos y justificación obligatorios
+76 pruebas superadas
 
-=== /opt/pyvenv/bin/python tests/browser.py ===
+=== python tests/accessibility_browser.py (3 grupos) ===
+PASS accessibility: skip link, stable keyboard focus for area and module, pressed state, modal and focus return
+PASS localization: 10 exercises and feedback in English, English glossary search, Spanish canonical criteria language boundary
+PASS localization: language roundtrip preserves original scientific dossier, zero observed JS errors
+
+=== python tests/browser.py (1 grupos) ===
 PASS Chromium offline: formulario, filtro, cálculo, puertas, exportación, importación, informe, ancho móvil y ausencia de errores JS
 
-=== /opt/pyvenv/bin/python tests/calibration_browser.py ===
+=== python tests/calibration_browser.py (6 grupos) ===
 PASS Chromium: comparación, kappa y métricas invariantes
 PASS Chromium: captura de revisión sin modificar evaluación
 PASS Chromium: cierre de lección exige evidencia
@@ -87,17 +95,17 @@ PASS Chromium: exportación, informe y readback
 PASS Chromium: importación inválida conserva expediente
 PASS Chromium: vista móvil y ausencia de errores JS
 
-=== /opt/pyvenv/bin/python tests/guide_browser.py ===
+=== python tests/guide_browser.py (8 grupos) ===
 PASS guía: ruta inicial, divulgación progresiva, siguiente/anterior, marcas independientes y conservación de datos
 PASS guía: 10 pasos, todas sus herramientas, ayudas en botones y campos renderizados
 PASS guía: 150 ejemplos, búsqueda, diálogo de ayuda por teclado y Escape
 PASS guía: aprendizaje, ejercicio, glosario, ejemplo Iris idéntico al original
 PASS guía: deshacer/rehacer, guardado voluntario, recuperación en nueva página con Storage simulado, borrado local sin perder expediente activo
 PASS guía: niveles, navegación e instrucciones bilingües, ancho móvil, cero errores JS observados
-PASS guía: cobertura estructural en 12 módulos con fixtures poblados; 3299 controles/indicadores inspeccionados (instancias, no únicos)
+PASS guía: cobertura estructural en 12 módulos con fixtures poblados; 3513 controles/indicadores inspeccionados (instancias, no únicos)
 PASS guía: evento de concurrencia simulado suspende guardado y conserva la copia anterior
 
-=== /opt/pyvenv/bin/python tests/integrity_browser.py ===
+=== python tests/integrity_browser.py (6 grupos) ===
 PASS Chromium: importación rechazada sin sobrescribir expediente: duplicado
 PASS Chromium: importación rechazada sin sobrescribir expediente: referencia
 PASS Chromium: importación rechazada sin sobrescribir expediente: estado
@@ -105,21 +113,31 @@ PASS Chromium: importación rechazada sin sobrescribir expediente: puntuación
 PASS Chromium: Iris, 150 fichas, 8 decisiones G02 conservadas, JSON equivalente, Markdown completo
 PASS Chromium: duplicado editado suspende métricas y exportación; recuperación tras corregir
 
-=== /opt/pyvenv/bin/python tests/priority_browser.py ===
+=== python tests/origin_browser.py (3 grupos) ===
+PASS origen: hipótesis preservada, resultado distinto, vínculo explícito sin herencia de evidencia ni puertas
+PASS origen: borrado de origen impedido, corrección explícita con histórico, deshacer y rehacer
+PASS origen: readback JSON, informe, ausencia de errores JavaScript
+
+=== python tests/picker_browser.py (3 grupos) ===
+PASS selector: búsqueda por título, ningún cambio al buscar, estados sincronizados y ayuda contextual
+PASS selector: teclado, altas y bajas explícitas, referencias desconocidas conservadas y corregibles
+PASS selector: evita proponer autorreferencia, deshacer/rehacer y exportación sin cambios colaterales
+
+=== python tests/priority_browser.py (5 grupos) ===
 PASS Chromium: cola, impacto transitivo y brecha sin estimar
 PASS Chromium: recalcula cola sin perder edición
 PASS Chromium: exportación, informe y readback
 PASS Chromium: importación inválida no sobrescribe cola
 PASS Chromium: vista móvil y ausencia de errores JS
 
-=== /opt/pyvenv/bin/python tests/profiles_browser.py ===
+=== python tests/profiles_browser.py (5 grupos) ===
 PASS Chromium: perfiles mixtos, deduplicación y métricas invariantes
 PASS Chromium: exportación de selección, justificación y orientaciones
 PASS Chromium: readback de perfiles sobre expediente Iris
 PASS Chromium: rechazo de perfil inválido sin sobrescribir expediente
 PASS Chromium: vista móvil y ausencia de errores JS
 
-=== /opt/pyvenv/bin/python tests/refutation_browser.py ===
+=== python tests/refutation_browser.py (6 grupos) ===
 PASS Chromium: contraste nuevo UNKNOWN y rama independiente intacta
 PASS Chromium: objeción material propaga bloqueo
 PASS Chromium: reconciliación documentada recupera puertas
@@ -127,16 +145,29 @@ PASS Chromium: exportación JSON, informe y readback del contraste
 PASS Chromium: referencia inválida no sobrescribe expediente
 PASS Chromium: vista móvil y ausencia de errores JS
 
-=== /opt/pyvenv/bin/python tests/relations_browser.py ===
+=== python tests/relations_browser.py (4 grupos) ===
 PASS Chromium: invalidar raíz restringe descendientes y conserva rama independiente
 PASS Chromium: ciclo editado suspende exportación y se recupera al corregirlo
 PASS Chromium: exportación de relaciones, igualdad JSON, rechazo de ciclo genealógico sin sobrescribir
 PASS Chromium: vista de relaciones móvil sin errores JS
 
-=== /opt/pyvenv/bin/python tests/release_browser.py ===
+=== python tests/release_browser.py (3 grupos) ===
 PASS Chromium: HTML generado offline, 12 pestañas, módulos combinados, sin solicitudes HTTP(S) observadas
 PASS Chromium: objeto no textual rechazado, expediente activo conservado
 PASS Chromium: informe estructurado y roundtrip del expediente integrado
 
-SHA-256 index.html: dca0e204dbe200935999d48b0fa80539c6f8c2638aaafc4a8de43efcc2ab7931
-PASS suite completa seleccionada
+=== python tests/shortcut_browser.py (3 grupos) ===
+PASS atajo: ausencia inicial, fuente no verificada, acción explícita, teclado y ayuda; no cambia sustento
+PASS atajo: preserva referencias desconocidas y sincroniza deshacer/rehacer
+PASS atajo: múltiples fuentes conservan selector general y vínculo anterior, sin errores JS
+
+=== python tests/transfer_browser.py (6 grupos) ===
+PASS: copia no satisface E4; dos raíces declaradas distintas y aviso no demuestra independencia
+PASS: contradicción material bloquea sólo rama afectada
+PASS: cierre contra hipótesis preserva refutación
+PASS: invalidación y restauración de B
+PASS: ruta mixta en cuatro etapas
+PASS: exportación y lectura JSON; acciones 53
+
+Núcleo: 76; navegador: 62 grupos en 14 scripts.
+SHA-256 index.html: cf260c99052b07c7d93356a42b5bee033c46c455af3e181e439ec5a4802999ce
