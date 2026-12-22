@@ -1,0 +1,16 @@
+const assert=require('node:assert/strict');const {createComparison,parseComparison}=require('../src/collaboration.js');let n=0;const check=(name,f)=>{f();n++;console.log('PASS '+name)};
+const task=(g,id)=>g.report().tasks.find(t=>t.id===id);const put=(g,id,a)=>assert(g.submit(id,String(a),task(g,id).token).accepted);
+const solve=(g,a,b)=>{let x=a.reduce((s,v)=>s+BigInt(v),0n),y=b.reduce((s,v)=>s+BigInt(v),0n),rel=x>y?'A_GT':x<y?'B_GT':'EQUAL';for(const [id,v] of [['U01',x],['U02',y],['U03',x+y],['U04',rel],['U05',`${x+y},${rel}`]])put(g,id,v);assert(g.plan(['U05']).complete)};
+check('parse signed integers and normalize negative zero',()=>assert.deepEqual(parseComparison(' -3, +4, 0, -0 '),[-3,4,0,0]));
+check('reject empty, malformed, fractional, exponential, excessive and noninteger input',()=>{for(const s of ['', '1,','1,,2','1.0','1e3','NaN','Infinity','1000001','-1000001','0x1','1;2',Array(65).fill('1').join(',')])assert.throws(()=>parseComparison(s));});
+check('factory rejects bad typed data',()=>{for(const v of [[],[null],[true],[1.2],[Infinity],[1000001],Array(65).fill(1),Array(2),['1']])assert.throws(()=>createComparison(v,[1]));});
+check('bounded maximum totals exact',()=>solve(createComparison(Array(64).fill(1000000),Array(64).fill(-1000000)),Array(64).fill(1000000),Array(64).fill(-1000000)));
+check('input mutation cannot change graph',()=>{const a=[1,2],g=createComparison(a,[4]);a[0]=999;assert.deepEqual(g.report().sources.A.value,[1,2]);});
+const g=createComparison([-5,0,2],[1,3]);solve(g,[-5,0,2],[1,3]);const a=task(g,'U01'),b=task(g,'U02');
+check('invalid source revision is atomic',()=>{const before=g.report();assert.throws(()=>g.reviseValues('B',[1.1],1));assert.throws(()=>g.reviseValues('C',[1],1));assert.deepEqual(g.report(),before);});
+check('stale source revision rejected without mutation',()=>{const before=g.report();assert.equal(g.reviseValues('B',[1],0).reason,'STALE_SOURCE');assert.deepEqual(g.report(),before);});
+check('same source idempotent',()=>{const before=g.report();assert(g.reviseValues('B',[1,3],1).idempotent);assert.deepEqual(g.report(),before);});
+check('new B preserves A, rejects stale token, reconciles new data',()=>{assert.deepEqual(g.reviseValues('B',[-10],1).invalidated,['U02','U03','U04','U05']);assert.deepEqual(task(g,'U01'),a);assert.equal(g.submit('U02','-10',b.token).reason,'STALE_INPUT');solve(g,[-5,0,2],[-10]);});
+check('new A preserves B',()=>{const b=task(g,'U02');assert.deepEqual(g.reviseValues('A',[0],1).invalidated,['U01','U03','U04','U05']);assert.deepEqual(task(g,'U02'),b);solve(g,[0],[-10]);});
+check('exhaustive small signed arrays against BigInt oracle',()=>{const arrays=[];function gen(prefix){if(prefix.length)arrays.push(prefix);if(prefix.length<3)for(const v of [-1,0,1])gen([...prefix,v]);}gen([]);let cases=0;for(const a of arrays)for(const b of arrays){solve(createComparison(a,b),a,b);cases++;}assert.equal(cases,1521);console.log('INFO 1521 array pairs, 7605 accepted reference deliverables');});
+console.log(`${n}/${n} comparison input checks`);

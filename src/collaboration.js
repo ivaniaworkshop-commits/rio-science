@@ -45,13 +45,19 @@ function create(){const engine=createGraph({id:'parity',sources:{corpus:corpus(7
  task('T05',['Reconciliador','Reconciler'],['T04'],[],['REFUTED_IN_CORPUS o SUPPORTED_IN_CORPUS','REFUTED_IN_CORPUS or SUPPORTED_IN_CORPUS'],({inputs:i})=>i.T04==='REFUTED'?'REFUTED_IN_CORPUS':'SUPPORTED_IN_CORPUS') ]});
  return {report(){const r=engine.report();return {...r,sources:r.sources.corpus.value};},submit:engine.submit,plan:engine.plan,revise(){const s=engine.report().sources.corpus;engine.reviseSource('corpus',corpus(s.value[2].value===7?8:7),s.revision);return this.report();}};
 }
-function createComparison(){const engine=createGraph({id:'comparison',sources:{A:[2,4,6],B:[1,3,5]},tasks:[
+// R018: bounded integer inputs; reject invalid revisions before graph mutation.
+function comparisonValues(value){
+ if(!Array.isArray(value)||value.length<1||value.length>64||!Array.from(value).every(x=>Number.isSafeInteger(x)&&Math.abs(x)<=1000000))throw Error('Invalid comparison values');
+ return Array.from(value,x=>x===0?0:x);
+}
+function parseComparison(text){if(typeof text!=='string'||text.length>768)throw Error('Invalid comparison values');const parts=text.split(',').map(s=>s.trim());if(parts.some(s=>!/^[-+]?\d+$/.test(s)))throw Error('Invalid comparison values');return comparisonValues(parts.map(Number));}
+function createComparison(a=[2,4,6],b=[1,3,5]){const engine=createGraph({id:'comparison',sources:{A:comparisonValues(a),B:comparisonValues(b)},tasks:[
  task('U01',['Calculador A','Calculator A'],[],['A'],['Suma de A','Sum of A'],({sources:s})=>String(sum(s.A))),
  task('U02',['Calculador B','Calculator B'],[],['B'],['Suma de B','Sum of B'],({sources:s})=>String(sum(s.B))),
  task('U03',['Auditor','Auditor'],['U01','U02'],[],['Suma conjunta','Combined sum'],({inputs:i})=>String(Number(i.U01)+Number(i.U02))),
  task('U04',['Refutador','Refuter'],['U01','U02'],[],['A_GT, B_GT o EQUAL','A_GT, B_GT or EQUAL'],({inputs:i})=>Number(i.U01)>Number(i.U02)?'A_GT':Number(i.U01)<Number(i.U02)?'B_GT':'EQUAL'),
  task('U05',['Reconciliador','Reconciler'],['U03','U04'],[],['Total,relación (p. ej. 10,EQUAL)','Total,relation (e.g. 10,EQUAL)'],({inputs:i})=>i.U03+','+i.U04)]});
- return {report:engine.report,submit:engine.submit,plan:engine.plan,revise(){const b=engine.report().sources.B;engine.reviseSource('B',b.value[2]===5?[1,3,8]:[1,3,5],b.revision);return engine.report();}};
+ return {report:engine.report,submit:engine.submit,plan:engine.plan,reviseValues(id,values,expectedRevision){if(!['A','B'].includes(id))throw Error('Invalid comparison source');return engine.reviseSource(id,comparisonValues(values),expectedRevision);},revise(){const b=engine.report().sources.B;engine.reviseSource('B',b.value[2]===5?[1,3,8]:[1,3,5],b.revision);return engine.report();}};
 }
 // R016: finite observational case. Counts include missing outcomes in denominators.
 function createObservational(){
@@ -92,5 +98,5 @@ function createInstrument(){
  ]});
  return {report:graph.report,submit:graph.submit,plan:graph.plan,revise(){const c=graph.report().sources.cases;graph.reviseSource('cases',cases(c.value.transfer[2]===10?6:10),c.revision);return graph.report();}};
 }
-return {create,createGraph,createComparison,createObservational,createInstrument};})();
+return {create,createGraph,createComparison,createObservational,createInstrument,parseComparison};})();
 if(typeof module!=='undefined'&&module.exports)module.exports=RioCollaboration;
