@@ -42,3 +42,7 @@ El motor `RioCollaboration.createGraph` acepta definiciones locales de confianza
 ### R014 — Planificador adaptativo por objetivo
 
 `plan(targets)` calcula el cierre transitivo de tareas necesarias, distingue vigentes reutilizables, listas, bloqueadas y fuera de alcance. Prioriza tareas listas por número de descendientes pendientes distintos, con desempate por orden topológico. La recomendación no ejecuta ni acredita resultados. Una revisión de B conserva U01 y replantea U02–U05. Se permite elegir un objetivo en la interfaz y saltar a la tarea sugerida. No es una estimación de tiempo ni un planificador de agentes autónomos.
+
+### R015 — Matriz de capacidades y propuesta de roles por objetivo
+
+En Aprender → Misión colaborativa por contratos → Plan de trabajo por objetivo, abre Matriz de capacidades del gremio. Se conservan 20 roles históricos (18 ejercitados y 2 parciales según el registro previo); 10 vínculos explícitos entre contratos sintéticos y seis roles tienen referencias a pruebas de R014. La selección usa el grafo y tarea del catálogo local de confianza, no coincidencias de nombres. Un contrato listo propone un rol; uno bloqueado espera; un resultado vigente se reutiliza sin nueva asignación; un contrato sin mapeo queda sin propuesta. Dos tareas listas pueden requerir el mismo rol sin fusionar los entregables. El JSON exportado contiene el plan y la propuesta. No acredita personas, no infiere capacidades para grafos arbitrarios, no estima disponibilidad ni ejecuta agentes autónomos. El núcleo científico permanece intacto.

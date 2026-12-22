@@ -140,3 +140,7 @@ Dos misiones colaborativas seleccionables en Aprender, motor DAG reutilizable po
 ### Orquestación por objetivo (R014)
 
 En la misión colaborativa, elige un entregable objetivo. El planificador identifica el cierre de dependencias y recomienda una tarea lista sin ejecutar ni certificar resultados. Reutiliza sólo aceptaciones vigentes y recalcula tras revisiones.
+
+### R015 — Matriz de capacidades y propuesta de roles por objetivo
+
+En Aprender → Misión colaborativa por contratos → Plan de trabajo por objetivo, abre Matriz de capacidades del gremio. Se conservan 20 roles históricos (18 ejercitados y 2 parciales según el registro previo); 10 vínculos explícitos entre contratos sintéticos y seis roles tienen referencias a pruebas de R014. La selección usa el grafo y tarea del catálogo local de confianza, no coincidencias de nombres. Un contrato listo propone un rol; uno bloqueado espera; un resultado vigente se reutiliza sin nueva asignación; un contrato sin mapeo queda sin propuesta. Dos tareas listas pueden requerir el mismo rol sin fusionar los entregables. El JSON exportado contiene el plan y la propuesta. No acredita personas, no infiere capacidades para grafos arbitrarios, no estima disponibilidad ni ejecuta agentes autónomos. El núcleo científico permanece intacto.

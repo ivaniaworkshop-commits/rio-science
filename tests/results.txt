@@ -168,7 +168,20 @@ PASS priority uses distinct pending descendants
 PASS parity original facade supports plan
 11/11 planner checks
 
-SHA-256 index.html: cfd0d5b42ec71cb617ad2ca10a4692e2781f59938cd3fe0d9fee817caa797a9c
+=== node tests/guild.test.cjs ===
+PASS 20 unique roles, reported status separate from contract evidence
+PASS scope selects only necessary role
+PASS two ready tasks share one role proposal without collapsing tasks
+PASS parity selects archivist not mathematics
+PASS accepted work reused not reassigned
+PASS complete plan no new proposals
+PASS source change preserves A staffing reuse
+PASS unknown graph no cross-domain transfer even identical task ID
+PASS inconsistent input rejected
+PASS report and catalog unchanged by mutation of output
+10/10 guild checks
+
+SHA-256 index.html: cce3e917a4ba67275a0c8818b267f216721065eb2f138af867d1faff9f3fb62e
 PASS suite completa seleccionada
 
 === accessibility_browser.py rc=0 ===
@@ -216,6 +229,12 @@ PASS guía: deshacer/rehacer, guardado voluntario, recuperación en nueva págin
 PASS guía: niveles, navegación e instrucciones bilingües, ancho móvil, cero errores JS observados
 PASS guía: cobertura estructural en 12 módulos con fixtures poblados; 3521 controles/indicadores inspeccionados (instancias, no únicos)
 PASS guía: evento de concurrencia simulado suspende guardado y conserva la copia anterior
+
+=== guild_browser.py rc=0 ===
+PASS guild UI: evidence-scoped role proposal and catalog
+PASS guild UI: partial target, reuse, and blocked descendants
+PASS guild UI: JSON export readback
+PASS guild UI: bilingual continuity, mobile width, scientific state unchanged
 
 === integrity_browser.py rc=0 ===
 PASS Chromium: importación rechazada sin sobrescribir expediente: duplicado

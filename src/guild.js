@@ -1,0 +1,30 @@
+/* R015: scope-bound staffing proposals. Contract evidence is not human qualification. */
+const RioGuild=(()=>{
+'use strict';
+const clone=x=>JSON.parse(JSON.stringify(x));
+const roles=[
+ ['researcher','Investigador','Researcher'],['epistemologist','Epistemólogo','Epistemologist'],['methodologist','Metodólogo','Methodologist'],['mathematician','Matemático','Mathematician'],['experimenter','Experimentador','Experimenter'],['auditor','Auditor','Auditor'],['refuter','Refutador','Refuter'],['archivist','Archivista','Archivist'],['statistician','Estadístico','Statistician'],['librarian','Bibliotecario','Librarian'],['relator','Relacionador','Relator'],['reconciler','Reconciliador','Reconciler'],['programmer','Programador','Programmer'],['pedagogue','Pedagogo','Pedagogue'],['beginner','Principiante','Beginner'],['optimizer','Optimizador','Optimizer'],['calibrator','Calibrador','Calibrator'],['replicator','Replicador','Replicator'],['innovator','Innovador','Innovator'],['orchestrator','Orquestador','Orchestrator']
+].map(([id,es,en])=>({id,label:[es,en],historicalStatus:['pedagogue','replicator'].includes(id)?'PARTIAL_REPORTED':'EXERCISED_REPORTED'}));
+// Each binding is limited to a built-in tested contract, not a person's ability.
+const bindings=[
+ ['parity','T01','archivist','roots','Identificar originales','Identify originals','tests/collaboration.test.cjs'],
+ ['parity','T02','statistician','parity-count','Contar pares del corpus','Count even values in corpus','tests/collaboration.test.cjs'],
+ ['parity','T03','refuter','counterexample','Buscar contraejemplo finito','Find finite counterexample','tests/collaboration.test.cjs'],
+ ['parity','T04','auditor','parity-audit','Conciliar conteo y contraejemplo','Reconcile count and counterexample','tests/collaboration.test.cjs'],
+ ['parity','T05','reconciler','finite-conclusion','Limitar conclusión al corpus','Limit conclusion to corpus','tests/collaboration.test.cjs'],
+ ['comparison','U01','mathematician','sum-A','Sumar fuente A','Sum source A','tests/planner.test.cjs'],
+ ['comparison','U02','mathematician','sum-B','Sumar fuente B','Sum source B','tests/planner.test.cjs'],
+ ['comparison','U03','auditor','combined-sum','Verificar suma conjunta','Verify combined sum','tests/planner.test.cjs'],
+ ['comparison','U04','refuter','sum-relation','Contrastar relación de sumas','Contrast relation of sums','tests/planner.test.cjs'],
+ ['comparison','U05','reconciler','combined-conclusion','Reconciliar total y relación','Reconcile total and relation','tests/planner.test.cjs']
+].map(([graphId,taskId,roleId,capabilityId,es,en,path])=>({graphId,taskId,roleId,capabilityId,label:[es,en],evidence:{kind:'SYNTHETIC_CONTRACT_TEST',commit:'265b30762fd8d74c37b4700036cfdd15522d2cc5',path}}));
+function catalog(){return clone({roles,bindings,limitation:'Local synthetic contract mappings; no measured individual qualification or autonomous agent availability.'});}
+function staffing(plan){
+ if(!plan||typeof plan.graphId!=='string'||!Array.isArray(plan.required)||!Array.isArray(plan.reuse)||!Array.isArray(plan.ready)||!Array.isArray(plan.blocked)||!Array.isArray(plan.outOfScope))throw Error('Invalid plan');
+ const ready=plan.ready.map(x=>x.id),blocked=plan.blocked.map(x=>x.id),all=[...plan.reuse,...ready,...blocked];
+ if(new Set(all).size!==all.length||new Set(plan.required).size!==plan.required.length||all.length!==plan.required.length||!plan.required.every(x=>all.includes(x))||plan.outOfScope.some(x=>all.includes(x)))throw Error('Inconsistent plan');
+ const tasks=plan.required.map(id=>{const b=bindings.find(x=>x.graphId===plan.graphId&&x.taskId===id);const state=plan.reuse.includes(id)?'REUSE':ready.includes(id)?'READY':'BLOCKED';return {id,state,binding:b?clone(b):null,role:b?clone(roles.find(x=>x.id===b.roleId)):null,decision:state==='REUSE'?'REUSE_RESULT':!b?'UNMAPPED':state==='READY'?'PROPOSE_ROLE':'WAIT_DEPENDENCIES'};});
+ const proposed=tasks.filter(x=>x.decision==='PROPOSE_ROLE');return {schema:'rio-guild-staffing/1',graphId:plan.graphId,targets:clone(plan.targets||[]),tasks,proposedRoles:[...new Set(proposed.map(x=>x.role.id))],unmapped:tasks.filter(x=>!x.binding).map(x=>x.id),limitation:'Proposal from synthetic contract evidence; no execution, qualification, or transfer across domains.'};
+}
+return {catalog,staffing};})();
+if(typeof module!=='undefined'&&module.exports)module.exports=RioGuild;

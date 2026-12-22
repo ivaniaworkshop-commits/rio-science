@@ -432,3 +432,7 @@ En Aprender → Misión colaborativa por contratos, selecciona Paridad y refutac
 ### Planificador de colaboración (R014)
 
 En Aprender, abre la misión colaborativa. Selecciona el entregable objetivo: el plan distingue resultados reutilizables, tareas listas, bloqueadas y fuera de alcance. «Ir a la tarea sugerida» mueve el foco al formulario; no entrega respuestas. El orden se basa en descendientes pendientes, no en duración ni coste. Al cambiar una fuente o aceptar un resultado se recalcula el plan. El trabajo fuera del objetivo sigue accesible voluntariamente.
+
+### R015 — Matriz de capacidades y propuesta de roles por objetivo
+
+En Aprender → Misión colaborativa por contratos → Plan de trabajo por objetivo, abre Matriz de capacidades del gremio. Se conservan 20 roles históricos (18 ejercitados y 2 parciales según el registro previo); 10 vínculos explícitos entre contratos sintéticos y seis roles tienen referencias a pruebas de R014. La selección usa el grafo y tarea del catálogo local de confianza, no coincidencias de nombres. Un contrato listo propone un rol; uno bloqueado espera; un resultado vigente se reutiliza sin nueva asignación; un contrato sin mapeo queda sin propuesta. Dos tareas listas pueden requerir el mismo rol sin fusionar los entregables. El JSON exportado contiene el plan y la propuesta. No acredita personas, no infiere capacidades para grafos arbitrarios, no estima disponibilidad ni ejecuta agentes autónomos. El núcleo científico permanece intacto.

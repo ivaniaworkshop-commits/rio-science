@@ -93,3 +93,7 @@ Límites: las definiciones y callbacks son código local de confianza, no se imp
 ## R014 — Planificador por objetivo
 
 Base R013: a4417c7130210eea98acf305d82129a39e3d5e6e. Pruebas deterministas 149/149, 21 scripts Chromium con código 0 y 94 grupos PASS observados. El caso de comparación conserva U01 tras revisión de B y recomienda U02; el objetivo parcial U01 queda vigente y excluye cuatro tareas. Sin cambios en núcleo, catálogo ni expediente. La recomendación es heurística, no optimización temporal ni ejecución autónoma. Pruebas offline; almacenamiento real y validación humana independiente pendientes.
+
+### R015 — Matriz de capacidades y propuesta de roles por objetivo
+
+En Aprender → Misión colaborativa por contratos → Plan de trabajo por objetivo, abre Matriz de capacidades del gremio. Se conservan 20 roles históricos (18 ejercitados y 2 parciales según el registro previo); 10 vínculos explícitos entre contratos sintéticos y seis roles tienen referencias a pruebas de R014. La selección usa el grafo y tarea del catálogo local de confianza, no coincidencias de nombres. Un contrato listo propone un rol; uno bloqueado espera; un resultado vigente se reutiliza sin nueva asignación; un contrato sin mapeo queda sin propuesta. Dos tareas listas pueden requerir el mismo rol sin fusionar los entregables. El JSON exportado contiene el plan y la propuesta. No acredita personas, no infiere capacidades para grafos arbitrarios, no estima disponibilidad ni ejecuta agentes autónomos. El núcleo científico permanece intacto.
