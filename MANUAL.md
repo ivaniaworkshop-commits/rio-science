@@ -411,3 +411,8 @@ Revisiones sistemáticas y metaanálisis, cuando corresponda.
 ## Integridad de importación y distribución
 
 Los campos textuales conocidos deben ser cadenas y los indicadores booleanos conocidos deben ser booleanos JSON reales. No se convierten automáticamente objetos, listas, números o textos como "false" a tipos válidos. Los campos opcionales omitidos siguen admitidos; los valores explícitos incompatibles se rechazan antes de reemplazar el expediente. La referencia científica, la autoridad y la suficiencia siguen siendo juicios documentados, no verificados automáticamente por el programa. El informe Markdown representa los metadatos estructurados como JSON, y el expediente JSON conserva los datos originales. El expediente no es un registro firmado ni inmutable. Guarda copias antes de cerrar.
+
+
+## R010 · Práctica adaptativa por competencias
+
+En Aprender, abre Práctica adaptativa por competencias. Incluye 30 casos bilingües ficticios: 18 de práctica (hasta tres por dominio) y 12 de transferencia (dos por dominio). Diagnostica los seis dominios antes de repetir, exige dos aciertos consecutivos en casos distintos y difiere la retroalimentación de transferencia hasta terminar. Los dominios son genealogía, refutación, causalidad, calibración, incertidumbre y reconciliación. Exporta la sesión en JSON al concluir; el expediente científico, sus marcas y su historial no cambian. La sesión sólo vive en memoria; recargar la pierde si no se ha exportado. El banco de respuestas es visible en el código offline, no es una prueba ciega. Las políticas emuladas no acreditan comprensión humana ni entrenamiento de pesos. El scheduler generaliza la estrategia de R009; no reutiliza su código Python ni sustituye su oráculo. El catálogo y motor científico no cambian.

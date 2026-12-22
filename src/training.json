@@ -1,0 +1,830 @@
+{
+  "lineage": {
+    "label": [
+      "Genealogía de fuentes",
+      "Source lineage"
+    ],
+    "cases": [
+      {
+        "id": "lineage-1",
+        "phase": "practice",
+        "question": [
+          "Dos artículos reproducen la misma tabla original. ¿Son dos observaciones independientes?",
+          "Two papers reproduce the same original table. Are these two independent observations?"
+        ],
+        "choices": [
+          [
+            "No: comparten origen.",
+            "No: they share an origin."
+          ],
+          [
+            "Sí: tienen títulos distintos.",
+            "Yes: their titles differ."
+          ],
+          [
+            "Sí: ambos tienen DOI.",
+            "Yes: both have DOIs."
+          ]
+        ],
+        "explanation": [
+          "Los identificadores documentales no multiplican observaciones.",
+          "Document identifiers do not multiply observations."
+        ]
+      },
+      {
+        "id": "lineage-2",
+        "phase": "practice",
+        "question": [
+          "Hay dos fuentes con raíces declaradas distintas. Una no fue inspeccionada. ¿Puede proponerse E4 con ese par?",
+          "Two sources have distinct declared roots. One was not inspected. Can this pair justify E4?"
+        ],
+        "choices": [
+          [
+            "No: falta verificación.",
+            "No: verification is missing."
+          ],
+          [
+            "Sí: dos raíces bastan.",
+            "Yes: two roots are sufficient."
+          ],
+          [
+            "Sí: la fuente sin inspeccionar cuenta como refutada.",
+            "Yes: the uninspected source counts as refuted."
+          ]
+        ],
+        "explanation": [
+          "La inspección registrada es distinta de la procedencia; E4 requiere ambas.",
+          "Recorded inspection is distinct from provenance; E4 requires both."
+        ]
+      },
+      {
+        "id": "lineage-3",
+        "phase": "practice",
+        "question": [
+          "Una fuente verificada no tiene clave de origen ni padres registrados. ¿Se conoce su linaje completo?",
+          "A verified source has neither an origin key nor recorded parents. Is its lineage complete?"
+        ],
+        "choices": [
+          [
+            "No: falta genealogía.",
+            "No: lineage information is missing."
+          ],
+          [
+            "Sí: verificación equivale a genealogía.",
+            "Yes: verification equals lineage."
+          ],
+          [
+            "No: está demostrado que es falsa.",
+            "No: it is proven false."
+          ]
+        ],
+        "explanation": [
+          "Una genealogía incompleta no prueba falsedad ni independencia.",
+          "Incomplete lineage proves neither falsity nor independence."
+        ]
+      },
+      {
+        "id": "lineage-4",
+        "phase": "transfer",
+        "question": [
+          "Tres fuentes verificadas A, B, C. B deriva de A. A y C tienen linajes completos con raíces declaradas disjuntas. ¿Hay un par disjunto?",
+          "Three verified sources A, B, C. B derives from A. A and C have complete lineages with disjoint declared roots. Is there a disjoint pair?"
+        ],
+        "choices": [
+          [
+            "Sí, A y C, bajo las declaraciones del caso.",
+            "Yes, A and C, under the stated declarations."
+          ],
+          [
+            "No: cualquier duplicado impide todo par.",
+            "No: any duplicate rules out every pair."
+          ],
+          [
+            "Sí, A y B por ser registros distintos.",
+            "Yes, A and B because they are distinct records."
+          ]
+        ],
+        "explanation": [
+          "B comparte A; A y C satisfacen disjunción declarada, no independencia real demostrada.",
+          "B shares A; A and C satisfy declared disjointness, not proven real-world independence."
+        ]
+      },
+      {
+        "id": "lineage-5",
+        "phase": "transfer",
+        "question": [
+          "Dos raíces usan claves distintas, pero el mismo DOI global. ¿Qué debes investigar antes de E4?",
+          "Two roots use different keys but the same global DOI. What must you investigate before E4?"
+        ],
+        "choices": [
+          [
+            "La coincidencia de origen y su procedencia.",
+            "The origin overlap and provenance."
+          ],
+          [
+            "Sólo el número de autores.",
+            "Only the number of authors."
+          ],
+          [
+            "Nada: las claves siempre prevalecen.",
+            "Nothing: keys always take precedence."
+          ]
+        ],
+        "explanation": [
+          "En RÍO Science, coincidencias de localizadores globales pueden invalidar la disjunción declarada.",
+          "In RÍO Science, shared global locators can invalidate declared disjointness."
+        ]
+      }
+    ]
+  },
+  "refutation": {
+    "label": [
+      "Refutación",
+      "Refutation"
+    ],
+    "cases": [
+      {
+        "id": "refutation-1",
+        "phase": "practice",
+        "question": [
+          "Afirmación: todos los enteros positivos son pares. Se verifica el entero 3. ¿Qué ocurre?",
+          "Claim: all positive integers are even. Integer 3 is verified. What follows?"
+        ],
+        "choices": [
+          [
+            "La afirmación universal queda refutada.",
+            "The universal claim is refuted."
+          ],
+          [
+            "Sólo baja la media de la muestra.",
+            "Only the sample mean decreases."
+          ],
+          [
+            "Debe eliminarse la hipótesis original.",
+            "The original hypothesis must be deleted."
+          ]
+        ],
+        "explanation": [
+          "Un contraejemplo válido dentro del dominio refuta una proposición universal.",
+          "A valid counterexample inside the domain refutes a universal proposition."
+        ]
+      },
+      {
+        "id": "refutation-2",
+        "phase": "practice",
+        "question": [
+          "La hipótesis se limita a arreglos ordenados. El algoritmo falla en un arreglo no ordenado. ¿Es refutación directa?",
+          "The hypothesis is limited to sorted arrays. The algorithm fails on an unsorted array. Is this direct refutation?"
+        ],
+        "choices": [
+          [
+            "No: el caso queda fuera del dominio.",
+            "No: the case is outside the domain."
+          ],
+          [
+            "Sí: todo fallo refuta cualquier hipótesis.",
+            "Yes: every failure refutes every hypothesis."
+          ],
+          [
+            "No: debe ocultarse el fallo.",
+            "No: the failure must be hidden."
+          ]
+        ],
+        "explanation": [
+          "Conserva el contraejemplo como límite de generalización, no como refutación comparable.",
+          "Keep the counterexample as a generalization limit, not a comparable refutation."
+        ]
+      },
+      {
+        "id": "refutation-3",
+        "phase": "practice",
+        "question": [
+          "Una objeción es material, pero su fuente no está verificada. ¿Qué estado corresponde al contraste?",
+          "An objection is material, but its source is unverified. What is the challenge state?"
+        ],
+        "choices": [
+          [
+            "UNKNOWN: falta inspección.",
+            "UNKNOWN: inspection is missing."
+          ],
+          [
+            "PASS: no hay prueba contra la afirmación.",
+            "PASS: there is no proof against the claim."
+          ],
+          [
+            "BLOQUEA: cualquier objeción basta.",
+            "BLOQUEA: any objection is sufficient."
+          ]
+        ],
+        "explanation": [
+          "La falta de verificación no confirma ni descarta una objeción.",
+          "Missing verification neither confirms nor dismisses an objection."
+        ]
+      },
+      {
+        "id": "refutation-4",
+        "phase": "transfer",
+        "question": [
+          "Una objeción material verificada se cierra con decisión RECONCILED_AGAINST. ¿Qué ocurre con G02 de la afirmación sustentada?",
+          "A verified material challenge is closed as RECONCILED_AGAINST. What happens to G02 of the supported claim?"
+        ],
+        "choices": [
+          [
+            "BLOQUEA: cerrar el contraste no rescata la afirmación.",
+            "BLOQUEA: closing the challenge does not rescue the claim."
+          ],
+          [
+            "PASS: toda reconciliación acredita.",
+            "PASS: every reconciliation accredits."
+          ],
+          [
+            "Se borran evidencia y objeción.",
+            "Evidence and objection are deleted."
+          ]
+        ],
+        "explanation": [
+          "Una reconciliación desfavorable conserva y aplica la refutación.",
+          "An adverse reconciliation preserves and applies the refutation."
+        ]
+      },
+      {
+        "id": "refutation-5",
+        "phase": "transfer",
+        "question": [
+          "Un contraste verificado tiene comparabilidad NO, documentación completa y disposición NON_MATERIAL. ¿Qué se puede concluir?",
+          "A verified challenge has comparability NO, complete documentation and NON_MATERIAL disposition. What follows?"
+        ],
+        "choices": [
+          [
+            "El contraste puede quedar PASS; no acredita por sí solo la afirmación.",
+            "The challenge can be PASS; it does not substantiate the claim by itself."
+          ],
+          [
+            "La afirmación obtiene E4 automáticamente.",
+            "The claim automatically gets E4."
+          ],
+          [
+            "Toda contraevidencia debe bloquear.",
+            "All counterevidence must block."
+          ]
+        ],
+        "explanation": [
+          "Cerrar una objeción no material no libera las demás puertas.",
+          "Closing a non-material challenge does not clear the other gates."
+        ]
+      }
+    ]
+  },
+  "causality": {
+    "label": [
+      "Causalidad",
+      "Causality"
+    ],
+    "cases": [
+      {
+        "id": "causality-1",
+        "phase": "practice",
+        "question": [
+          "Dos variables aumentan juntas en un estudio observacional. ¿Se demuestra que una causa la otra?",
+          "Two variables rise together in an observational study. Does this prove one causes the other?"
+        ],
+        "choices": [
+          [
+            "No: asociación no identifica causalidad.",
+            "No: association does not identify causation."
+          ],
+          [
+            "Sí: una correlación positiva basta.",
+            "Yes: positive correlation is sufficient."
+          ],
+          [
+            "No: toda asociación es inexistente.",
+            "No: every association is nonexistent."
+          ]
+        ],
+        "explanation": [
+          "Confusión, selección y causalidad inversa pueden explicar la asociación.",
+          "Confounding, selection and reverse causation may explain the association."
+        ]
+      },
+      {
+        "id": "causality-2",
+        "phase": "practice",
+        "question": [
+          "Dos grupos reciben métodos distintos y también tienen edades distintas. ¿Qué debes comprobar?",
+          "Two groups receive different methods and also differ in age. What should you check?"
+        ],
+        "choices": [
+          [
+            "Si la edad confunde la comparación.",
+            "Whether age confounds the comparison."
+          ],
+          [
+            "Sólo qué grupo tiene más personas.",
+            "Only which group has more people."
+          ],
+          [
+            "Que el promedio global sea mayor.",
+            "Whether the overall average is higher."
+          ]
+        ],
+        "explanation": [
+          "Una variable asociada a exposición y resultado puede distorsionar la comparación.",
+          "A variable associated with exposure and outcome can distort the comparison."
+        ]
+      },
+      {
+        "id": "causality-3",
+        "phase": "practice",
+        "question": [
+          "Un experimento aleatorizado tiene gran pérdida desigual de participantes. ¿Qué haces?",
+          "A randomized experiment has large unequal participant loss. What do you do?"
+        ],
+        "choices": [
+          [
+            "Examinar sesgo de abandono y supuestos del análisis.",
+            "Examine attrition bias and analysis assumptions."
+          ],
+          [
+            "Declarar causalidad sin reservas.",
+            "Declare causation without reservations."
+          ],
+          [
+            "Eliminar los datos originales.",
+            "Delete the original data."
+          ]
+        ],
+        "explanation": [
+          "La aleatorización ayuda, pero no corrige automáticamente pérdidas posteriores.",
+          "Randomization helps but does not automatically correct later attrition."
+        ]
+      },
+      {
+        "id": "causality-4",
+        "phase": "transfer",
+        "question": [
+          "A supera B en cada estrato, pero pierde al agrupar. ¿Qué análisis procede?",
+          "A beats B in each stratum but loses after aggregation. What analysis is appropriate?"
+        ],
+        "choices": [
+          [
+            "Revisar composición de estratos y objetivo causal antes de concluir.",
+            "Review stratum composition and causal target before concluding."
+          ],
+          [
+            "El agregado siempre es causal.",
+            "The aggregate is always causal."
+          ],
+          [
+            "Cada estrato siempre identifica el efecto causal.",
+            "Each stratum always identifies the causal effect."
+          ]
+        ],
+        "explanation": [
+          "La inversión de Simpson exige analizar la estructura de datos; estratificar no garantiza causalidad.",
+          "Simpson reversal requires examining data structure; stratification does not guarantee causation."
+        ]
+      },
+      {
+        "id": "causality-5",
+        "phase": "transfer",
+        "question": [
+          "Una medición ocurre después del resultado y se asocia con él. ¿Puede ser causa demostrada de ese resultado anterior?",
+          "A measurement occurs after the outcome and is associated with it. Is it a proven cause of that earlier outcome?"
+        ],
+        "choices": [
+          [
+            "No: revisar temporalidad y posible causalidad inversa.",
+            "No: review timing and possible reverse causation."
+          ],
+          [
+            "Sí: la asociación sustituye temporalidad.",
+            "Yes: association substitutes for temporal order."
+          ],
+          [
+            "Sí: si la muestra es grande.",
+            "Yes: if the sample is large."
+          ]
+        ],
+        "explanation": [
+          "La secuencia temporal es necesaria para esta interpretación, pero por sí sola tampoco basta.",
+          "Temporal order is necessary for this interpretation, but alone is not sufficient."
+        ]
+      }
+    ]
+  },
+  "calibration": {
+    "label": [
+      "Calibración",
+      "Calibration"
+    ],
+    "cases": [
+      {
+        "id": "calibration-1",
+        "phase": "practice",
+        "question": [
+          "Dos evaluadores coinciden en todas sus etiquetas. ¿Eso prueba verdad científica?",
+          "Two reviewers agree on every label. Does that prove scientific truth?"
+        ],
+        "choices": [
+          [
+            "No: mide concordancia, no verdad.",
+            "No: it measures agreement, not truth."
+          ],
+          [
+            "Sí: acuerdo implica verdad.",
+            "Yes: agreement implies truth."
+          ],
+          [
+            "Sí: no se necesita evidencia.",
+            "Yes: evidence is unnecessary."
+          ]
+        ],
+        "explanation": [
+          "Ambos pueden compartir el mismo error o sesgo.",
+          "Both may share the same error or bias."
+        ]
+      },
+      {
+        "id": "calibration-2",
+        "phase": "practice",
+        "question": [
+          "Dos revisiones declaran versiones distintas del expediente. ¿Son comparables automáticamente?",
+          "Two reviews declare different dossier versions. Are they automatically comparable?"
+        ],
+        "choices": [
+          [
+            "No: primero establecer una base común.",
+            "No: establish a common basis first."
+          ],
+          [
+            "Sí: basta con los mismos nombres.",
+            "Yes: matching names suffice."
+          ],
+          [
+            "Sí: ignorar la versión.",
+            "Yes: ignore the version."
+          ]
+        ],
+        "explanation": [
+          "RÍO Science exige la misma base declarada para comparar revisiones.",
+          "RÍO Science requires the same declared basis to compare reviews."
+        ]
+      },
+      {
+        "id": "calibration-3",
+        "phase": "practice",
+        "question": [
+          "En 8 casos comparables, 6 etiquetas coinciden. ¿Cuál es el acuerdo observado?",
+          "In 8 comparable cases, 6 labels match. What is observed agreement?"
+        ],
+        "choices": [
+          [
+            "75%.",
+            "75%."
+          ],
+          [
+            "100%.",
+            "100%."
+          ],
+          [
+            "6%.",
+            "6%."
+          ]
+        ],
+        "explanation": [
+          "6/8 = 0.75; kappa requiere además las frecuencias marginales.",
+          "6/8 = 0.75; kappa also needs marginal frequencies."
+        ]
+      },
+      {
+        "id": "calibration-4",
+        "phase": "transfer",
+        "question": [
+          "Los dos evaluadores asignan una única categoría a todos los casos y coinciden. ¿Qué ocurre con kappa?",
+          "Both reviewers assign one category to every case and agree. What happens to kappa?"
+        ],
+        "choices": [
+          [
+            "No está definido: el acuerdo esperado es 1.",
+            "Undefined: expected agreement is 1."
+          ],
+          [
+            "Siempre es 1.",
+            "It is always 1."
+          ],
+          [
+            "Siempre es 0.",
+            "It is always 0."
+          ]
+        ],
+        "explanation": [
+          "Kappa = (acuerdo observado − esperado)/(1 − esperado); el denominador es cero.",
+          "Kappa = (observed − expected agreement)/(1 − expected); denominator is zero."
+        ]
+      },
+      {
+        "id": "calibration-5",
+        "phase": "transfer",
+        "question": [
+          "Una revisión contiene una afirmación ausente de la otra. ¿Cómo contabilizas el acuerdo?",
+          "One review includes a claim absent in the other. How do you count agreement?"
+        ],
+        "choices": [
+          [
+            "Separar no emparejadas y calcular acuerdo en pares comparables.",
+            "Separate unmatched claims and calculate agreement on comparable pairs."
+          ],
+          [
+            "Contar la ausente como desacuerdo sin avisar.",
+            "Silently count the missing claim as disagreement."
+          ],
+          [
+            "Eliminarla de ambos expedientes.",
+            "Delete it from both dossiers."
+          ]
+        ],
+        "explanation": [
+          "La cobertura de emparejamiento debe informarse junto con la concordancia.",
+          "Matching coverage must be reported alongside agreement."
+        ]
+      }
+    ]
+  },
+  "uncertainty": {
+    "label": [
+      "Incertidumbre",
+      "Uncertainty"
+    ],
+    "cases": [
+      {
+        "id": "uncertainty-1",
+        "phase": "practice",
+        "question": [
+          "No inspeccionaste todavía una fuente. ¿Qué estado de sustento es apropiado si nada más se sabe?",
+          "You have not inspected a source yet. What support state is appropriate if nothing else is known?"
+        ],
+        "choices": [
+          [
+            "UNKNOWN.",
+            "UNKNOWN."
+          ],
+          [
+            "REFUTED.",
+            "REFUTED."
+          ],
+          [
+            "SUPPORTED.",
+            "SUPPORTED."
+          ]
+        ],
+        "explanation": [
+          "No saber no equivale a refutar ni confirmar.",
+          "Not knowing is neither refutation nor confirmation."
+        ]
+      },
+      {
+        "id": "uncertainty-2",
+        "phase": "practice",
+        "question": [
+          "Un estudio verificó datos, pero éstos no bastan para la conclusión. ¿Es lo mismo que no tener datos?",
+          "A study verified data, but they are insufficient for the conclusion. Is that the same as having no data?"
+        ],
+        "choices": [
+          [
+            "No: sustento insuficiente y ausencia de evidencia son diferentes.",
+            "No: insufficient support differs from absent evidence."
+          ],
+          [
+            "Sí: todo lo insuficiente vale cero automáticamente.",
+            "Yes: all insufficient evidence is automatically zero."
+          ],
+          [
+            "Sí: equivale a una refutación.",
+            "Yes: it equals refutation."
+          ]
+        ],
+        "explanation": [
+          "Conservar la evidencia parcial permite distinguir qué falta realmente.",
+          "Preserving partial evidence distinguishes what is actually missing."
+        ]
+      },
+      {
+        "id": "uncertainty-3",
+        "phase": "practice",
+        "question": [
+          "Una puntuación alta en documentación, D, ¿garantiza E alto?",
+          "Does a high documentation score, D, guarantee high E?"
+        ],
+        "choices": [
+          [
+            "No: documentación y sustento se evalúan aparte.",
+            "No: documentation and support are evaluated separately."
+          ],
+          [
+            "Sí: D y E son intercambiables.",
+            "Yes: D and E are interchangeable."
+          ],
+          [
+            "Sí: escribir más eleva E automáticamente.",
+            "Yes: writing more automatically raises E."
+          ]
+        ],
+        "explanation": [
+          "Una descripción completa puede documentar un resultado sin evidencia suficiente.",
+          "A complete description can document an insufficiently supported result."
+        ]
+      },
+      {
+        "id": "uncertainty-4",
+        "phase": "transfer",
+        "question": [
+          "De diez criterios con máximo 4, seis están evaluados y suman 18; cuatro son desconocidos. ¿Intervalo conservador de porcentaje sobre 40?",
+          "Of ten criteria with maximum 4, six are evaluated and sum to 18; four are unknown. What is the conservative percentage interval over 40?"
+        ],
+        "choices": [
+          [
+            "45%–85%.",
+            "45%–85%."
+          ],
+          [
+            "75%–75%.",
+            "75%–75%."
+          ],
+          [
+            "45%–45%.",
+            "45%–45%."
+          ]
+        ],
+        "explanation": [
+          "Mínimo 18/40; máximo (18+16)/40. No asigna valor real a desconocidos.",
+          "Minimum 18/40; maximum (18+16)/40. It does not assign actual values to unknowns."
+        ]
+      },
+      {
+        "id": "uncertainty-5",
+        "phase": "transfer",
+        "question": [
+          "Una afirmación sustentada tiene evidencia verificada y E3, pero dependencia crítica UNKNOWN. ¿G02 puede pasar?",
+          "A supported claim has verified evidence and E3, but a critical dependency is UNKNOWN. Can G02 pass?"
+        ],
+        "choices": [
+          [
+            "No: G02 permanece UNKNOWN si los demás requisitos pasan.",
+            "No: G02 remains UNKNOWN if all other requirements pass."
+          ],
+          [
+            "Sí: E3 compensa la dependencia.",
+            "Yes: E3 compensates for the dependency."
+          ],
+          [
+            "Siempre BLOQUEA por falsedad.",
+            "Always BLOQUEA because it is false."
+          ]
+        ],
+        "explanation": [
+          "Una puerta no compensatoria conserva la incertidumbre de una dependencia.",
+          "A non-compensatory gate preserves dependency uncertainty."
+        ]
+      }
+    ]
+  },
+  "reconciliation": {
+    "label": [
+      "Reconciliación",
+      "Reconciliation"
+    ],
+    "cases": [
+      {
+        "id": "reconciliation-1",
+        "phase": "practice",
+        "question": [
+          "La hipótesis original fue refutada. ¿Qué conservas al formular otra?",
+          "The original hypothesis was refuted. What do you preserve when formulating another?"
+        ],
+        "choices": [
+          [
+            "Original, evidencia y relación con la nueva hipótesis.",
+            "Original, evidence and relationship to the new hypothesis."
+          ],
+          [
+            "Sólo la nueva hipótesis.",
+            "Only the new hypothesis."
+          ],
+          [
+            "Cambiar la original para que parezca correcta.",
+            "Change the original to make it appear correct."
+          ]
+        ],
+        "explanation": [
+          "Corregir no equivale a borrar genealogía.",
+          "Correction does not mean erasing lineage."
+        ]
+      },
+      {
+        "id": "reconciliation-2",
+        "phase": "practice",
+        "question": [
+          "Una brecha tiene R3 por documentación completa, pero no evidencia de resolución. ¿Está resuelta?",
+          "A gap has R3 for complete documentation, but no resolution evidence. Is it resolved?"
+        ],
+        "choices": [
+          [
+            "No: gestión completa no es resolución.",
+            "No: complete management is not resolution."
+          ],
+          [
+            "Sí: R3 basta.",
+            "Yes: R3 is sufficient."
+          ],
+          [
+            "Sí: toda decisión es evidencia.",
+            "Yes: every decision is evidence."
+          ]
+        ],
+        "explanation": [
+          "R mide gestión; resolver requiere estado y evidencia verificada pertinente.",
+          "R measures management; resolution requires state and relevant verified evidence."
+        ]
+      },
+      {
+        "id": "reconciliation-3",
+        "phase": "practice",
+        "question": [
+          "Dos registros usan la misma frase en poblaciones diferentes. ¿Los deduplicas automáticamente?",
+          "Two records use the same phrase in different populations. Do you deduplicate automatically?"
+        ],
+        "choices": [
+          [
+            "No: conservar diferencias de contexto.",
+            "No: preserve contextual differences."
+          ],
+          [
+            "Sí: texto igual es significado igual.",
+            "Yes: identical text means identical meaning."
+          ],
+          [
+            "Sí: conservar sólo el más reciente.",
+            "Yes: keep only the newest."
+          ]
+        ],
+        "explanation": [
+          "La identidad semántica requiere examinar alcance, tiempo y procedencia.",
+          "Semantic identity requires examining scope, time and provenance."
+        ]
+      },
+      {
+        "id": "reconciliation-4",
+        "phase": "transfer",
+        "question": [
+          "Una brecha se marca RECONCILED_VERIFIED con decisión y referencia verificada. Después se retira la verificación. ¿Qué ocurre?",
+          "A gap is marked RECONCILED_VERIFIED with a decision and verified reference. Verification is later withdrawn. What happens?"
+        ],
+        "choices": [
+          [
+            "Deja de computarse como resuelta si no queda evidencia verificada válida.",
+            "It ceases to count as resolved if no valid verified evidence remains."
+          ],
+          [
+            "Permanece resuelta por el estado textual.",
+            "It remains resolved because of its textual state."
+          ],
+          [
+            "Se elimina el registro automáticamente.",
+            "The record is automatically deleted."
+          ]
+        ],
+        "explanation": [
+          "La resolución se recalcula con la evidencia disponible; no se borra el historial.",
+          "Resolution is recalculated from available evidence; history is not erased."
+        ]
+      },
+      {
+        "id": "reconciliation-5",
+        "phase": "transfer",
+        "question": [
+          "Una conclusión no puede sostenerse, pero el método y los resultados negativos son útiles. ¿Qué comunicas?",
+          "A conclusion cannot be supported, but the method and negative results are useful. What do you communicate?"
+        ],
+        "choices": [
+          [
+            "Resultados y límites, sin acreditar la conclusión no sustentada.",
+            "Results and limits, without substantiating the unsupported conclusion."
+          ],
+          [
+            "Sólo éxitos para que la investigación pase.",
+            "Only successes so the research passes."
+          ],
+          [
+            "Nada: una conclusión fallida invalida todo.",
+            "Nothing: a failed conclusion invalidates everything."
+          ]
+        ],
+        "explanation": [
+          "Una hipótesis refutada puede producir conocimiento válido; preservar límites evita cierres falsos.",
+          "A refuted hypothesis can produce valid knowledge; preserving limits avoids false closure."
+        ]
+      }
+    ]
+  }
+}

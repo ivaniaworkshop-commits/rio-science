@@ -20,3 +20,8 @@ Estado: 20 roles funcionales emulados, 18 ejercitados y 2 parciales (Pedagogo y 
 Procedimiento: recuperar → verificar manifiesto → diseñar dominio y oráculo → ejecutar → registrar trazas → contrastar → reconciliar → exportar y leer → comprobar equivalencia → documentar límites. Reusar antes de inventar otra capacidad.
 
 Deuda: prueba humana de comprensión, evaluación independiente, guardado en origen real, traducción técnica completa y lector de pantalla. No declarar v3.0 certificada.
+
+
+## R010 · Práctica adaptativa por competencias
+
+En Aprender, abre Práctica adaptativa por competencias. Incluye 30 casos bilingües ficticios: 18 de práctica (hasta tres por dominio) y 12 de transferencia (dos por dominio). Diagnostica los seis dominios antes de repetir, exige dos aciertos consecutivos en casos distintos y difiere la retroalimentación de transferencia hasta terminar. Los dominios son genealogía, refutación, causalidad, calibración, incertidumbre y reconciliación. Exporta la sesión en JSON al concluir; el expediente científico, sus marcas y su historial no cambian. La sesión sólo vive en memoria; recargar la pierde si no se ha exportado. El banco de respuestas es visible en el código offline, no es una prueba ciega. Las políticas emuladas no acreditan comprensión humana ni entrenamiento de pesos. El scheduler generaliza la estrategia de R009; no reutiliza su código Python ni sustituye su oráculo. El catálogo y motor científico no cambian.

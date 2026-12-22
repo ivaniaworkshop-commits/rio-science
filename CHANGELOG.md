@@ -80,3 +80,8 @@ Cinco perfiles combinables: matemática, experimental, computacional/IA, observa
 - Cambio de tipo de hipótesis con justificación y captura histórica; cancelación conserva el tipo.
 - Validación de referencias de origen y ciclos; no altera el algoritmo de puntuaciones o puertas.
 - Cuatro pruebas deterministas y tres grupos Chromium adicionales.
+
+
+## R010 · Práctica adaptativa por competencias
+
+En Aprender, abre Práctica adaptativa por competencias. Incluye 30 casos bilingües ficticios: 18 de práctica (hasta tres por dominio) y 12 de transferencia (dos por dominio). Diagnostica los seis dominios antes de repetir, exige dos aciertos consecutivos en casos distintos y difiere la retroalimentación de transferencia hasta terminar. Los dominios son genealogía, refutación, causalidad, calibración, incertidumbre y reconciliación. Exporta la sesión en JSON al concluir; el expediente científico, sus marcas y su historial no cambian. La sesión sólo vive en memoria; recargar la pierde si no se ha exportado. El banco de respuestas es visible en el código offline, no es una prueba ciega. Las políticas emuladas no acreditan comprensión humana ni entrenamiento de pesos. El scheduler generaliza la estrategia de R009; no reutiliza su código Python ni sustituye su oráculo. El catálogo y motor científico no cambian.
