@@ -72,5 +72,25 @@ function createObservational(){
  ]});
  return {report:graph.report,submit:graph.submit,plan:graph.plan,revise(){const r=graph.report().sources.records;graph.reviseSource('records',records(r.value.find(x=>x.id==='B2').outcome===0?1:0),r.revision);return graph.report();}};
 }
-return {create,createGraph,createComparison,createObservational};})();
+// R017: finite instrumentation exercise; cost units are abstract probes, not time.
+function createInstrument(){
+ const keys=[2,4,6,8], practice=[2,5,8];
+ const cases=last=>({practice,transfer:[1,4,last]});
+ const all=s=>[...s.cases.practice,...s.cases.transfer];
+ function linear(keys,q){let probes=0;for(const k of keys){probes++;if(k===q)return {bit:1,probes};}return {bit:0,probes};}
+ function binary(keys,q){let lo=0,hi=keys.length-1,probes=0;while(lo<=hi){const mid=Math.floor((lo+hi)/2);probes++;if(keys[mid]===q)return {bit:1,probes};if(keys[mid]<q)lo=mid+1;else hi=mid-1;}return {bit:0,probes};}
+ const bits=(keys,qs,fn)=>qs.map(q=>fn(keys,q).bit).join(',');
+ const graph=createGraph({id:'instrument',sources:{keys,cases:cases(10)},tasks:[
+ task('W01',['Relacionador','Relator'],[],['keys'],['Pares clave:posición (índice base cero, separados por comas)','Key:position pairs (zero-based, comma-separated)'],({sources:s})=>s.keys.map((k,i)=>k+':'+i).join(',')),
+ task('W02',['Programador','Programmer'],['W01'],['keys','cases'],['Vector 0/1 de búsqueda binaria: práctica seguida de transferencia','Binary lookup 0/1 vector: practice then transfer'],({sources:s})=>bits(s.keys,all(s),binary)),
+ task('W03',['Calibrador','Calibrator'],['W02'],['keys','cases'],['Regla ingenua «par = presente»: TP,FP,TN,FN frente a pertenencia exacta','Naive rule “even = present”: TP,FP,TN,FN versus exact membership'],({sources:s,inputs:i})=>{const actual=all(s).map(q=>Number(s.keys.includes(q)));if(actual.join(',')!==i.W02)throw Error('Oracle discrepancy');const c=[0,0,0,0];all(s).forEach((q,j)=>{const p=q%2===0;c[p?(actual[j]?0:1):(actual[j]?3:2)]++;});return c.join(',');}),
+ task('W04',['Optimizador','Optimizer'],['W02'],['keys','cases'],['Sondas totales lineales,binarias,LINEAR o BINARY (desempate LINEAR)','Total linear,binary probes,LINEAR or BINARY (tie LINEAR)'],({sources:s,inputs:i})=>{const qs=all(s);if(bits(s.keys,qs,linear)!==i.W02)throw Error('Non-equivalent outputs');const l=qs.reduce((n,q)=>n+linear(s.keys,q).probes,0),b=qs.reduce((n,q)=>n+binary(s.keys,q).probes,0);return [l,b,b<l?'BINARY':'LINEAR'].join(',');}),
+ task('W05',['Innovador','Innovator'],['W04'],['keys','cases'],['Costo índice: una unidad por clave y por consulta; costo,INDEX o algoritmo ganador (sólo si menor)','Index cost: one unit per key and query; cost,INDEX or winning algorithm (only if lower)'],({sources:s,inputs:i})=>{const [l,b,best]=i.W04.split(','),qs=all(s),idx=new Set(s.keys);if(qs.some(q=>idx.has(q)!==!!binary(s.keys,q).bit))throw Error('Index discrepancy');const c=s.keys.length+qs.length;return c+','+(c<Math.min(Number(l),Number(b))?'INDEX':best);}),
+ task('W06',['Pedagogo','Pedagogue'],[],['cases'],['Cantidad de práctica,transferencia,solapamientos de valores','Practice count,transfer count,overlapping distinct values'],({sources:s})=>[s.cases.practice.length,s.cases.transfer.length,new Set(s.cases.practice.filter(q=>s.cases.transfer.includes(q))).size].join(',')),
+ task('W07',['Principiante','Beginner'],['W06'],['keys','cases'],['Vector 0/1 sólo de las consultas de transferencia','0/1 vector for transfer queries only'],({sources:s})=>s.cases.transfer.map(q=>Number(s.keys.includes(q))).join(',')),
+ task('W08',['Orquestador','Orchestrator'],['W03','W05','W07'],[],['Algoritmo seleccionado,FP de regla ingenua,FINITE_ONLY','Selected algorithm,naive rule FP,FINITE_ONLY'],({inputs:i})=>i.W05.split(',')[1]+','+i.W03.split(',')[1]+',FINITE_ONLY')
+ ]});
+ return {report:graph.report,submit:graph.submit,plan:graph.plan,revise(){const c=graph.report().sources.cases;graph.reviseSource('cases',cases(c.value.transfer[2]===10?6:10),c.revision);return graph.report();}};
+}
+return {create,createGraph,createComparison,createObservational,createInstrument};})();
 if(typeof module!=='undefined'&&module.exports)module.exports=RioCollaboration;

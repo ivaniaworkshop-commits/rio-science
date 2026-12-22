@@ -1,0 +1,18 @@
+const a=require('node:assert/strict'),C=require('../src/collaboration.js'),G=require('../src/guild.js');let n=0;const check=(name,f)=>{f();n++;console.log('PASS '+name)};
+const g=C.createInstrument(),task=id=>g.report().tasks.find(t=>t.id===id),put=(id,v,token=task(id).token)=>g.submit(id,v,token),accept=(id,v)=>a.equal(put(id,v).accepted,true),plan=()=>g.plan(['W08']);
+check('eight scoped contracts, all twenty roles mapped',()=>{const x=G.catalog();a.equal(x.bindings.length,26);a.equal(new Set(x.bindings.map(b=>b.roleId)).size,20);a.equal(plan().required.length,8);a.deepEqual(new Set(G.staffing(plan()).proposedRoles),new Set(['relator','pedagogue']));});
+check('dependency blocks premature synthesis',()=>a.equal(put('W08','INDEX,1,FINITE_ONLY').reason,'DEPENDENCY_BLOCKED'));
+check('zero-based key relations reject wrong positions',()=>{a.equal(put('W01','2:1,4:2,6:3,8:4').reason,'INCORRECT');accept('W01','2:0,4:1,6:2,8:3')});
+check('binary vector differs from naive parity on false positive',()=>{a.equal(put('W02','1,0,1,0,1,1').reason,'INCORRECT');accept('W02','1,0,1,0,1,0')});
+check('calibration retains false positive',()=>{a.equal(put('W03','3,0,3,0').reason,'INCORRECT');accept('W03','3,1,2,0')});
+check('probe accounting includes absent queries',()=>{a.equal(put('W04','19,13,LINEAR').reason,'INCORRECT');accept('W04','19,13,BINARY')});
+check('index setup cost included',()=>{a.equal(put('W05','6,INDEX').reason,'INCORRECT');accept('W05','10,INDEX')});
+check('practice and transfer separated by value',()=>accept('W06','3,3,0'));
+check('transfer requires its own answer',()=>{a.equal(put('W07','1,0,1').reason,'INCORRECT');accept('W07','0,1,0')});
+check('bounded conclusion not universal',()=>{a.equal(put('W08','INDEX,1,UNIVERSAL').reason,'INCORRECT');accept('W08','INDEX,1,FINITE_ONLY');a(plan().complete)});
+const before=g.report(),old=task('W02').token;
+check('query revision conserves key mapping only',()=>{g.revise();a.deepEqual(plan().reuse,['W01']);a.deepEqual(g.report().trace.at(-1).invalidated,['W06','W02','W07','W03','W04','W05','W08']);a.deepEqual(task('W01').last,before.tasks[0].last);a.equal(put('W02','1,0,1,0,1,0',old).reason,'STALE_INPUT')});
+check('revised reference produces four hits, no parity false positive',()=>{accept('W02','1,0,1,0,1,1');accept('W03','4,0,2,0');accept('W04','18,12,BINARY');accept('W05','10,INDEX');accept('W06','3,3,0');accept('W07','0,1,1');a.equal(put('W08','INDEX,1,FINITE_ONLY').reason,'INCORRECT');accept('W08','INDEX,0,FINITE_ONLY');a(plan().complete)});
+check('history preserved and no new staffing on complete plan',()=>{a.deepEqual(g.report().trace.slice(0,before.trace.length),before.trace);a.equal(G.staffing(plan()).proposedRoles.length,0);a.equal(plan().reuse.length,8)});
+check('all eight new bindings use scoped evidence path',()=>{const b=G.catalog().bindings.filter(x=>x.graphId==='instrument');a.equal(b.length,8);a(b.every(x=>x.evidence.release==='R017'&&x.evidence.path==='tests/instrument.test.cjs'&&x.evidence.commit===null))});
+console.log(`${n}/${n} instrument checks`);
