@@ -18,6 +18,8 @@ No se envían datos a un servidor. El guardado local es voluntario; evita usarlo
 
 ## Mejoras consolidadas (v2.8)
 
+Mantenimiento R006/R007: marca un paso como revisado y avanza mediante una sola acción explícita, o usa los controles originales. Copia el alcance de la ficha al contexto vacío de una afirmación si resulta pertinente; no sobrescribe ni sincroniza datos. Los 16 scripts de navegador se descubren mediante `tests/run_all.py`.
+
 - Asistencia de cierre de contrastes y selección de evidencias por nombre, con atajo explícito para una única fuente.
 - Genealogía entre hipótesis y resultados; historial de reclasificación justificada.
 - Orientación en cuatro etapas para cinco perfiles, combinables; avisos de raíces compartidas o incompletas.

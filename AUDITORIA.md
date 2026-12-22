@@ -1,3 +1,7 @@
+# Mantenimiento v2.8 — R006/R007
+
+Reconstrucción desde commit `db17f96b4f04cab1c51a81557af1469b6c7df91e` y parches verificados: 45+11+8 hashes; HTML final SHA-256 `699dcc473053d243cd16c7f78ed0d04dbae12f13b0abda5d82a73297954200e8`. Núcleo y catálogo sin cambios. Se recuperaron 62 grupos históricos aprobados sobre este mismo HTML (14 scripts, códigos 0 de R007); se reejecutaron 76 pruebas de núcleo y las 13 guardas de los dos controles incorporados (16 scripts de navegador en total). No se declara nueva ejecución integral de los 14 scripts históricos. `tests/results.txt` conserva el registro R007 y la revalidación focalizada. Comparaciones R006: 82→73 acciones, exportaciones BYTE_EXACT; R007: 73 acciones, 95 caracteres Unicode evitados, coincidencia de hashes de JSON e informe. Simulaciones, no usuarios reales. La copia de alcance no preserva un evento genealógico persistente; no cambia sustento. Pendientes: validación humana e independiente, lector de pantalla, traducción técnica y persistencia en origen real.
+
 # Auditoría de consolidación v2.8 — R005
 
 - 76 pruebas de núcleo y 62 grupos de navegador en 14 scripts, según logs segmentados. En la recuperación de R005 se reconstruyó `index.html` con SHA-256 `cf260c99052b07c7d93356a42b5bee033c46c455af3e181e439ec5a4802999ce` y se ejecutaron de nuevo `release_browser.py`, `shortcut_browser.py` y `transfer_browser.py` (12 grupos; los tres códigos de salida 0). Los demás resultados se recuperaron de los logs de R005; no se repitió innecesariamente la batería entera.

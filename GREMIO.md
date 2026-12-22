@@ -14,6 +14,9 @@ Estado: 20 roles funcionales emulados, 18 ejercitados y 2 parciales (Pedagogo y 
 | Separar raíces de fuentes y reconciliar contraejemplos | Gremio R003 | Orígenes declarados disjuntos no demuestran independencia real; un resultado refutado no se convierte en acreditado por cerrar objeción. |
 | Transferir método a otra disciplina | Gremio R004 | Corpus ficticio, no revisión bibliográfica real; contar documentos no equivale a estimar efecto. |
 
+| Componer acciones consecutivas equivalentes | Gremio R006 | 82→73 acciones; exportaciones BYTE_EXACT; no confundir revisión con acreditación. |
+| Reutilizar texto sólo en destino vacío | Gremio R007 | 95 caracteres evitados, 73 acciones; hashes de exportación coincidentes; no sincronizar ni inferir genealogía. |
+
 Procedimiento: recuperar → verificar manifiesto → diseñar dominio y oráculo → ejecutar → registrar trazas → contrastar → reconciliar → exportar y leer → comprobar equivalencia → documentar límites. Reusar antes de inventar otra capacidad.
 
 Deuda: prueba humana de comprensión, evaluación independiente, guardado en origen real, traducción técnica completa y lector de pantalla. No declarar v3.0 certificada.

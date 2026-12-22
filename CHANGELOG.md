@@ -1,3 +1,10 @@
+# v2.8 — Mantenimiento R006/R007
+
+- Acción explícita «Marcar revisado y continuar» sin acreditación automática; las opciones anteriores se conservan.
+- Copia explícita del alcance al contexto vacío de una afirmación; protege texto existente, sin sincronización silenciosa ni transferencia de sustento.
+- `review_continue_browser.py` y `context_reuse_browser.py` incluidos en la regresión oficial.
+- Registro de 76 pruebas de núcleo y 75 grupos de navegador (62 recuperados y 13 reejecutados).
+
 # v2.8 — Consolidación del laboratorio y gremio
 
 - Integra LAB R001–R003 y Gremio R001–R004 sobre v2.7: ayudas de contraste, selector, genealogía, atajo y orientación por perfil.

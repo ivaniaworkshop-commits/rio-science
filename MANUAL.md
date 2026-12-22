@@ -1,6 +1,8 @@
 # Manual de evaluación científica
 
-## Inicio guiado — v2.7
+## Inicio guiado — v2.8
+
+**Atajos de mantenimiento R006/R007:** «Marcar revisado y continuar» combina dos acciones deliberadas sin acreditar el paso. «Copiar alcance» sólo está disponible cuando el alcance existe y el contexto de la afirmación está vacío. Comprueba que ese alcance corresponde a la proposición; el texto copiado es editable e independiente. No se registra como relación probatoria ni se actualiza si cambia la ficha.
 
 **Aprender** ofrece diez ejercicios de comprensión, un glosario con búsqueda de criterios y módulos, y el expediente de práctica Iris. **Investigar** propone diez pasos con controles de presencia, ejemplos y acciones. **Auditar** conserva los doce módulos científicos completos. La pequeña `i` abre ayuda sin modificar la investigación; se puede abrir con teclado y cerrar con Escape. Principiante reduce los campos iniciales, intermedio ofrece orientación compacta, experto conserva todos los campos. Los controles de recorrido no son puertas científicas.
 
