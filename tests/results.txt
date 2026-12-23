@@ -559,7 +559,24 @@ PASS index matches reference replay across 12 distinct footprints
 PASS detached proposal and invalid target cannot mutate ledger
 12 ledger query checks passed
 
-SHA-256 index.html: c46b7ee8cfbc6b7a2dffa04d42f99509c75e972f46c1564677ef1b5e96b649ae
+=== node tests/ledger_explore.test.cjs ===
+PASS empty index and read only
+PASS exact footprint distinct from draft authorization
+PASS same sum different ordered context never promoted
+PASS cross mission family match is related only
+PASS direct and transitive prerequisites explicit
+PASS reverse dependency is not a prerequisite
+PASS registered bridge is hypothesis only
+PASS bridge not inferred in unsupported direction
+PASS track filter preserves first and current provenance
+PASS invalidated origin remains visible under first track
+PASS multiple index matches deduplicate units not relations
+PASS import reconstructs indexes exactly and results detached
+PASS invalid target and altered trace reject transactionally
+PASS bounded exploration reports truncation without hiding total
+14 ledger exploration checks passed
+
+SHA-256 index.html: 7a328ed3f35fe33763361be9d86884f9c10da6a43bfbc10587160ec153b40f16
 PASS suite completa seleccionada
 
 === accessibility_browser.py ===
@@ -749,6 +766,15 @@ PASS shared unit and distinct track membership
 PASS failed import leaves ledger and research unchanged
 PASS portable ledger restores and reexports byte exact
 PASS English mobile view and ledger survives language change
+
+EXIT=0
+
+=== ledger_explore_browser.py ===
+PASS exact and secondary relations separated in UI
+PASS exploration clears actionable proposals
+PASS invalid target preserves state
+PASS bridge hypothesis is inspection only
+PASS mobile bilingual exploration
 
 EXIT=0
 

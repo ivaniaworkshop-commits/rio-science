@@ -849,12 +849,55 @@ function knowledgeDelta(baselineText,currentText,receiptText=null){
 }
 // R037: explicit append-only checkpoints; historical identity is not current validity.
 const LEDGER_SCHEMA='rio-knowledge-ledger/1';
+// R039: conservative, reviewed contract families. These tags are navigation, not equivalence.
+const KNOWLEDGE_FAMILIES=Object.freeze({
+ T01:'SOURCE_SELECTION',T02:'AGGREGATION',T03:'REFUTATION',T04:'AUDIT',T05:'SYNTHESIS',
+ U01:'AGGREGATION',U02:'AGGREGATION',U03:'AGGREGATION',U04:'COMPARISON',U05:'SYNTHESIS',
+ V01:'DESIGN',V02:'DESIGN',V03:'SOURCE_SELECTION',V04:'AGGREGATION',V05:'AGGREGATION',V06:'AUDIT',V07:'EPISTEMIC_SCOPE',V08:'SYNTHESIS',
+ W01:'INDEXING',W02:'MEMBERSHIP',W03:'CALIBRATION',W04:'OPTIMIZATION',W05:'OPTIMIZATION',W06:'PEDAGOGY',W07:'MEMBERSHIP',W08:'SYNTHESIS'
+});
+const LEDGER_EXPLORE_LIMIT=100;
+
 function createKnowledgeLedger(){
- let entries=[],known=[],heads=new Map(),deltas=[],index=new Map(),currentIndex=new Map();
+ let entries=[],known=[],heads=new Map(),deltas=[],index=new Map(),currentIndex=new Map(),contractIndex=new Map(),familyIndex=new Map(),trackIndex=new Map();
  // R038: keys preserve array order and object structural equality. No hash collision shortcut.
  const stable=x=>x===null||typeof x!=='object'?JSON.stringify(x):Array.isArray(x)?'['+x.map(stable).join(',')+']':'{'+Object.keys(x).sort().map(k=>JSON.stringify(k)+':'+stable(x[k])).join(',')+'}';
  const key=u=>stable({mission:u.mission,taskId:u.taskId,sources:u.sources});
- function refreshIndex(){index=new Map();currentIndex=new Map();for(const item of known){const k=key(item.unit);if(!index.has(k))index.set(k,[]);index.get(k).push(item);}for(const [track,h] of heads)for(const u of h.units){const k=stable(u);if(!currentIndex.has(k))currentIndex.set(k,[]);currentIndex.get(k).push(track);}}
+ function refreshIndex(){
+  index=new Map();currentIndex=new Map();contractIndex=new Map();familyIndex=new Map();trackIndex=new Map();
+  const add=(m,k,v)=>{if(!m.has(k))m.set(k,[]);m.get(k).push(v);};
+  for(const item of known){const u=item.unit;add(index,key(u),item);add(contractIndex,u.mission+':'+u.taskId,item);add(familyIndex,KNOWLEDGE_FAMILIES[u.taskId],item);}
+  for(const [track,h] of heads)for(const u of h.units)add(currentIndex,stable(u),track);
+  for(const item of known)for(const track of new Set([item.firstSeen.track,...(currentIndex.get(stable(item.unit))??[])]))add(trackIndex,track,item);
+ }
+ // Secondary retrieval never supplies draft tokens or claims bridge preconditions passed.
+ function explore(text,targets,track=null){
+  if(track!==null&&(typeof track!=='string'||!heads.has(track)))throw Error('Unknown ledger track');
+  const live=restore(text),r=live.report(),ids=targets===undefined?r.tasks.map(t=>t.id):targets;
+  const required=new Set(live.plan(ids).required),footprints=new Map(knowledgeFootprints(r).map(u=>[u.taskId,u]));
+  const tasks=new Map(r.tasks.map(t=>[t.id,t])),selected=track===null?null:new Set(trackIndex.get(track)??[]),found=new Map();
+  const stats={indexLookups:0,postingsVisited:0,uniqueCandidates:0,historicalUnique:known.length};
+  function visit(map,k,target,relation,bridge=null){stats.indexLookups++;for(const item of map.get(k)??[]){stats.postingsVisited++;if(selected&&!selected.has(item))continue;let row=found.get(item);if(!row){row=[];found.set(item,row);}const rel={target,relation,bridge};if(!row.some(x=>equalReport(x,rel)))row.push(rel);}}
+  // Transitive prerequisite links are computed from the actual target graph.
+  const deps=id=>{const result=new Set();function walk(k){for(const d of tasks.get(k).deps)if(!result.has(d)){result.add(d);walk(d);}}walk(id);return result;};
+  for(const id of ids){const f=footprints.get(id),family=KNOWLEDGE_FAMILIES[id];
+   visit(index,key(f),id,'EXACT_FOOTPRINT');
+   visit(contractIndex,r.graphId+':'+id,id,'SAME_CONTRACT');
+   visit(familyIndex,family,id,'SHARED_FAMILY');
+   for(const d of deps(id))visit(contractIndex,r.graphId+':'+d,id,'PREREQUISITE_OF_TARGET');
+   for(const t of r.tasks)if(t.id!==id&&deps(t.id).has(id))visit(contractIndex,r.graphId+':'+t.id,id,'DEPENDS_ON_TARGET');
+   for(const bridge of EXTENDED_BRIDGE_REGISTRY)if(bridge.target===r.graphId&&COST_MODEL[bridge.id].outputs.includes(id))for(const sourceTask of COST_MODEL[bridge.id].source)visit(contractIndex,bridge.source+':'+sourceTask,id,'REGISTERED_BRIDGE_INPUT',bridge.id);
+  }
+  stats.uniqueCandidates=found.size;
+  const rows=[...found].map(([item,relations])=>{
+   const currentTracks=currentIndex.get(stable(item.unit))??[];
+   const exact=relations.some(x=>x.relation==='EXACT_FOOTPRINT');
+   return {unit:item.unit,family:KNOWLEDGE_FAMILIES[item.unit.taskId],firstSeen:item.firstSeen,currentTracks,state:currentTracks.length?'LEDGER_CURRENT':'HISTORICAL_ONLY',classification:exact?'EXACT_FOOTPRINT_REVALIDATION_REQUIRED':relations.some(x=>x.relation==='SAME_CONTRACT')?'DIFFERENT_CONTEXT':relations.some(x=>x.relation==='REGISTERED_BRIDGE_INPUT')?'BRIDGE_HYPOTHESIS':'RELATED_ONLY',relations,action:'INSPECT_ONLY'};
+  });
+  const rank={EXACT_FOOTPRINT_REVALIDATION_REQUIRED:0,DIFFERENT_CONTEXT:1,BRIDGE_HYPOTHESIS:2,RELATED_ONLY:3};
+  rows.sort((a,b)=>rank[a.classification]-rank[b.classification]||a.firstSeen.checkpoint-b.firstSeen.checkpoint||a.firstSeen.eventIndex-b.firstSeen.eventIndex||a.unit.taskId.localeCompare(b.unit.taskId));
+  return clone({schema:'rio-ledger-explore/1',mission:r.graphId,targets:ids,required:[...required],track,rows:rows.slice(0,LEDGER_EXPLORE_LIMIT),total:rows.length,truncated:rows.length>LEDGER_EXPLORE_LIMIT,limit:LEDGER_EXPLORE_LIMIT,work:stats,newAcceptances:0,independence:'UNKNOWN',limitation:'Secondary relations are navigation only. Exact footprints need query/capture revalidation. Bridge input membership is not compatibility or execution. Track filter is first recorded origin or current membership, not all historical occurrences.'});
+ }
  function query(text,targets){
   const live=restore(text),r=live.report(),required=new Set(live.plan(targets===undefined?r.tasks.map(t=>t.id):targets).required),proposals=[],decisions=[],cache=new Map();let lookups=0,candidates=0,replays=0;
   function archive(item){const f=item.firstSeen,k=f.checkpoint+':'+f.eventIndex;if(!cache.has(k)){const saved=entries[f.checkpoint-1];if(saved.track!==f.track)throw Error('Ledger origin mismatch');cache.set(k,replay(JSON.stringify(saved.trace),f.eventIndex+1).report());replays++;}return cache.get(k);}
@@ -894,7 +937,7 @@ function createKnowledgeLedger(){
   const delta={status:'APPENDED',track,checkpoint:entries.length+1,newUnits:fresh.length,recoveredCurrent:recovered,retainedCurrent:retained,removedCurrent:removed,invalidations,distinctNewlyCurrent:observed.filter((u,i)=>observed.findIndex(x=>equalReport(x,u))===i).length,scientificNovelty:null};
   entries=proposed;known=nextKnown;heads.set(track,{report:r,units:current});deltas.push(delta);refreshIndex();return clone(delta);
  }
- return {append,summary,query,capture,export:()=>encode()};
+ return {append,summary,query,capture,explore,export:()=>encode()};
 }
 function importKnowledgeLedger(text){
  if(typeof text!=='string'||text.length>INDEX_LIMIT)throw Error('Ledger size limit');const data=JSON.parse(text);
@@ -1300,12 +1343,15 @@ document.addEventListener('input',e=>{if(['knowledge-baseline','knowledge-receip
 
 // Ledger stays in memory across mission changes; persistence requires explicit export.
 let knowledgeLedger=RioCollaboration.createKnowledgeLedger();
-function knowledgeLedgerView(){return `<details id="knowledge-ledger-panel"><summary>${gl('Ledger acumulativo de conocimiento','Cumulative knowledge ledger')}</summary><p>${gl('Registra una investigación bajo una etiqueta local. Usa la misma etiqueta sólo para una extensión de su traza; usa otra para una investigación distinta. Exporta para conservar. No introducir datos personales.','Record a research trace under a local label. Use the same label only for an extension of its trace; use another for a distinct investigation. Export to retain. Do not enter personal data.')}</p><label>${gl('Etiqueta local (1–24 letras, números, _ o -)','Local label (1–24 letters, numbers, _ or -)')}<input id="ledger-track" maxlength="24" value="E001"></label><button id="ledger-append">${gl('Registrar punto de control','Record checkpoint')}</button><button id="ledger-summary">${gl('Consultar ledger','Query ledger')}</button><button id="ledger-query">${gl('Buscar conocimiento compatible','Find compatible knowledge')}</button><button id="ledger-export">${gl('Exportar ledger','Export ledger')}</button><label>${gl('Ledger JSON para reemplazar (revalidación)','JSON ledger to replace (revalidation)')}<textarea id="ledger-json" maxlength="1000000" rows="3"></textarea></label><button id="ledger-import">${gl('Revalidar y reemplazar ledger','Revalidate and replace ledger')}</button><p id="ledger-message" role="status"></p><div id="ledger-results" aria-live="polite"></div></details>`;}
+function knowledgeLedgerView(){return `<details id="knowledge-ledger-panel"><summary>${gl('Ledger acumulativo de conocimiento','Cumulative knowledge ledger')}</summary><p>${gl('Registra una investigación bajo una etiqueta local. Usa la misma etiqueta sólo para una extensión de su traza; usa otra para una investigación distinta. Exporta para conservar. No introducir datos personales.','Record a research trace under a local label. Use the same label only for an extension of its trace; use another for a distinct investigation. Export to retain. Do not enter personal data.')}</p><label>${gl('Etiqueta local (1–24 letras, números, _ o -)','Local label (1–24 letters, numbers, _ or -)')}<input id="ledger-track" maxlength="24" value="E001"></label><button id="ledger-append">${gl('Registrar punto de control','Record checkpoint')}</button><button id="ledger-summary">${gl('Consultar ledger','Query ledger')}</button><button id="ledger-query">${gl('Buscar conocimiento compatible','Find compatible knowledge')}</button><label>${gl('Objetivo de exploración (ID de contrato; vacío = todos)','Exploration target (contract ID; empty = all)')}<input id="ledger-explore-target" maxlength="4" placeholder="U01"></label><button id="ledger-explore">${gl('Explorar relaciones del ledger','Explore ledger relations')}</button><button id="ledger-export">${gl('Exportar ledger','Export ledger')}</button><label>${gl('Ledger JSON para reemplazar (revalidación)','JSON ledger to replace (revalidation)')}<textarea id="ledger-json" maxlength="1000000" rows="3"></textarea></label><button id="ledger-import">${gl('Revalidar y reemplazar ledger','Revalidate and replace ledger')}</button><p id="ledger-message" role="status"></p><div id="ledger-results" aria-live="polite"></div></details>`;}
 document.addEventListener('click',e=>{const id=e.target.closest('button')?.id;if(!['ledger-append','ledger-summary','ledger-export','ledger-import'].includes(id))return;const out=$('ledger-results'),msg=$('ledger-message');try{let d=null;if(id==='ledger-append')d=knowledgeLedger.append($('ledger-track').value,JSON.stringify(collab.report()));if(id==='ledger-import')knowledgeLedger=RioCollaboration.importKnowledgeLedger($('ledger-json').value);if(id==='ledger-export'){download('rio-knowledge-ledger.json',knowledgeLedger.export(),'application/json');return;}const r=knowledgeLedger.summary();msg.textContent=gl('Históricas','Historical')+': '+r.historicalUnique+' · '+gl('Vigentes','Current')+': '+r.currentUnique+' · '+gl('Puntos de control','Checkpoints')+': '+r.checkpoints+(d?' · '+gl('Nuevas unidades','New units')+': '+d.newUnits+' · '+d.status:'');out.innerHTML=r.rows.map(x=>`<p data-ledger-unit>${esc(x.unit.mission)} / ${esc(x.unit.taskId)} · ${esc(x.unit.answer)} · ${x.currentTracks.length?esc(x.currentTracks.join(', ')):gl('Sólo histórica','Historical only')}</p>`).join('')+`<p>${gl('Novedad científica: desconocida.','Scientific novelty: unknown.')}</p>`;guideDecorate();}catch{out.textContent='';msg.textContent=gl('Ledger rechazado; registro sin cambios.','Ledger rejected; record unchanged.');}});
 
 // R038: query and copy from the replay-validated historical ledger, never auto-submit.
 let ledgerProposals=[];
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const out=$('ledger-results'),msg=$('ledger-message');if(!out||!msg)return;if(b.id==='ledger-query'){try{const q=knowledgeLedger.query(JSON.stringify(collab.report()));ledgerProposals=q.proposals;out.innerHTML=q.proposals.map((p,i)=>`<p>${esc(p.id)} · ${esc(p.answer)} · ${esc(p.state)} · ${esc(p.firstSeen.track)} / ${p.firstSeen.checkpoint}:${p.firstSeen.eventIndex} <button data-ledger-use="${i}">${gl('Copiar borrador','Copy draft')}</button></p>`).join('');msg.textContent=gl('Propuestas compatibles: ','Compatible proposals: ')+q.proposals.length+' · '+gl('Consultas al índice: ','Index lookups: ')+q.work.indexLookups;guideDecorate();}catch{ledgerProposals=[];out.textContent='';msg.textContent=gl('Consulta rechazada.','Query rejected.');}return;}if(b.dataset.ledgerUse===undefined)return;try{const p=ledgerProposals[Number(b.dataset.ledgerUse)],field=p&&$('collab-answer-'+p.id);if(!field||field.disabled||field.value!=='')throw Error('Unavailable draft');const origin=knowledgeLedger.capture(JSON.stringify(collab.report()),p);field.value=p.answer;field.dispatchEvent(new Event('input',{bubbles:true}));collabDrafts[p.id].origin=origin;field.focus();out.textContent='';msg.textContent=gl('Borrador copiado; entrega para revalidar.','Draft copied; submit to revalidate.');ledgerProposals=[];}catch{out.textContent='';ledgerProposals=[];msg.textContent=gl('Propuesta rechazada; borrador sin cambios.','Proposal rejected; draft unchanged.');}});
+
+// R039: related knowledge stays separate from actionable exact proposals.
+document.addEventListener('click',e=>{if(e.target.closest('button')?.id!=='ledger-explore')return;const out=$('ledger-results'),msg=$('ledger-message');ledgerProposals=[];try{const id=$('ledger-explore-target').value.trim().toUpperCase(),q=knowledgeLedger.explore(JSON.stringify(collab.report()),id?[id]:undefined);msg.textContent=gl('Antecedentes relacionados: ','Related antecedents: ')+q.total+(q.truncated?gl(' (primeros 100)',' (first 100)'):'');out.innerHTML=`<p>${gl('Sólo inspección: una relación no valida una transferencia. Usa la búsqueda compatible para revalidar un borrador.','Inspection only: a relation does not validate a transfer. Use compatible search to revalidate a draft.')}</p>`+q.rows.map(x=>`<p data-ledger-related>${esc(x.unit.mission)} / ${esc(x.unit.taskId)} · ${esc(x.family)} · ${esc(x.classification)} · ${esc(x.state)} · ${esc(x.firstSeen.track)}<br>${esc(x.relations.map(r=>r.target+': '+r.relation+(r.bridge?' ('+r.bridge+')':'')).join(' · '))}</p>`).join('');guideDecorate();}catch{out.textContent='';msg.textContent=gl('Exploración rechazada; registro sin cambios.','Exploration rejected; record unchanged.');}});
 </script><script>'use strict';
 const $=id=>document.getElementById(id), esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const all=CATALOG.families.flatMap(f=>f.components), names={G01:'Autorización y ética',G05:'Diseño metodológico',G02:'Evidencia',G03:'Validez de conclusiones',G04:'Preparación editorial'};

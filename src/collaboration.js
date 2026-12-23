@@ -620,12 +620,55 @@ function knowledgeDelta(baselineText,currentText,receiptText=null){
 }
 // R037: explicit append-only checkpoints; historical identity is not current validity.
 const LEDGER_SCHEMA='rio-knowledge-ledger/1';
+// R039: conservative, reviewed contract families. These tags are navigation, not equivalence.
+const KNOWLEDGE_FAMILIES=Object.freeze({
+ T01:'SOURCE_SELECTION',T02:'AGGREGATION',T03:'REFUTATION',T04:'AUDIT',T05:'SYNTHESIS',
+ U01:'AGGREGATION',U02:'AGGREGATION',U03:'AGGREGATION',U04:'COMPARISON',U05:'SYNTHESIS',
+ V01:'DESIGN',V02:'DESIGN',V03:'SOURCE_SELECTION',V04:'AGGREGATION',V05:'AGGREGATION',V06:'AUDIT',V07:'EPISTEMIC_SCOPE',V08:'SYNTHESIS',
+ W01:'INDEXING',W02:'MEMBERSHIP',W03:'CALIBRATION',W04:'OPTIMIZATION',W05:'OPTIMIZATION',W06:'PEDAGOGY',W07:'MEMBERSHIP',W08:'SYNTHESIS'
+});
+const LEDGER_EXPLORE_LIMIT=100;
+
 function createKnowledgeLedger(){
- let entries=[],known=[],heads=new Map(),deltas=[],index=new Map(),currentIndex=new Map();
+ let entries=[],known=[],heads=new Map(),deltas=[],index=new Map(),currentIndex=new Map(),contractIndex=new Map(),familyIndex=new Map(),trackIndex=new Map();
  // R038: keys preserve array order and object structural equality. No hash collision shortcut.
  const stable=x=>x===null||typeof x!=='object'?JSON.stringify(x):Array.isArray(x)?'['+x.map(stable).join(',')+']':'{'+Object.keys(x).sort().map(k=>JSON.stringify(k)+':'+stable(x[k])).join(',')+'}';
  const key=u=>stable({mission:u.mission,taskId:u.taskId,sources:u.sources});
- function refreshIndex(){index=new Map();currentIndex=new Map();for(const item of known){const k=key(item.unit);if(!index.has(k))index.set(k,[]);index.get(k).push(item);}for(const [track,h] of heads)for(const u of h.units){const k=stable(u);if(!currentIndex.has(k))currentIndex.set(k,[]);currentIndex.get(k).push(track);}}
+ function refreshIndex(){
+  index=new Map();currentIndex=new Map();contractIndex=new Map();familyIndex=new Map();trackIndex=new Map();
+  const add=(m,k,v)=>{if(!m.has(k))m.set(k,[]);m.get(k).push(v);};
+  for(const item of known){const u=item.unit;add(index,key(u),item);add(contractIndex,u.mission+':'+u.taskId,item);add(familyIndex,KNOWLEDGE_FAMILIES[u.taskId],item);}
+  for(const [track,h] of heads)for(const u of h.units)add(currentIndex,stable(u),track);
+  for(const item of known)for(const track of new Set([item.firstSeen.track,...(currentIndex.get(stable(item.unit))??[])]))add(trackIndex,track,item);
+ }
+ // Secondary retrieval never supplies draft tokens or claims bridge preconditions passed.
+ function explore(text,targets,track=null){
+  if(track!==null&&(typeof track!=='string'||!heads.has(track)))throw Error('Unknown ledger track');
+  const live=restore(text),r=live.report(),ids=targets===undefined?r.tasks.map(t=>t.id):targets;
+  const required=new Set(live.plan(ids).required),footprints=new Map(knowledgeFootprints(r).map(u=>[u.taskId,u]));
+  const tasks=new Map(r.tasks.map(t=>[t.id,t])),selected=track===null?null:new Set(trackIndex.get(track)??[]),found=new Map();
+  const stats={indexLookups:0,postingsVisited:0,uniqueCandidates:0,historicalUnique:known.length};
+  function visit(map,k,target,relation,bridge=null){stats.indexLookups++;for(const item of map.get(k)??[]){stats.postingsVisited++;if(selected&&!selected.has(item))continue;let row=found.get(item);if(!row){row=[];found.set(item,row);}const rel={target,relation,bridge};if(!row.some(x=>equalReport(x,rel)))row.push(rel);}}
+  // Transitive prerequisite links are computed from the actual target graph.
+  const deps=id=>{const result=new Set();function walk(k){for(const d of tasks.get(k).deps)if(!result.has(d)){result.add(d);walk(d);}}walk(id);return result;};
+  for(const id of ids){const f=footprints.get(id),family=KNOWLEDGE_FAMILIES[id];
+   visit(index,key(f),id,'EXACT_FOOTPRINT');
+   visit(contractIndex,r.graphId+':'+id,id,'SAME_CONTRACT');
+   visit(familyIndex,family,id,'SHARED_FAMILY');
+   for(const d of deps(id))visit(contractIndex,r.graphId+':'+d,id,'PREREQUISITE_OF_TARGET');
+   for(const t of r.tasks)if(t.id!==id&&deps(t.id).has(id))visit(contractIndex,r.graphId+':'+t.id,id,'DEPENDS_ON_TARGET');
+   for(const bridge of EXTENDED_BRIDGE_REGISTRY)if(bridge.target===r.graphId&&COST_MODEL[bridge.id].outputs.includes(id))for(const sourceTask of COST_MODEL[bridge.id].source)visit(contractIndex,bridge.source+':'+sourceTask,id,'REGISTERED_BRIDGE_INPUT',bridge.id);
+  }
+  stats.uniqueCandidates=found.size;
+  const rows=[...found].map(([item,relations])=>{
+   const currentTracks=currentIndex.get(stable(item.unit))??[];
+   const exact=relations.some(x=>x.relation==='EXACT_FOOTPRINT');
+   return {unit:item.unit,family:KNOWLEDGE_FAMILIES[item.unit.taskId],firstSeen:item.firstSeen,currentTracks,state:currentTracks.length?'LEDGER_CURRENT':'HISTORICAL_ONLY',classification:exact?'EXACT_FOOTPRINT_REVALIDATION_REQUIRED':relations.some(x=>x.relation==='SAME_CONTRACT')?'DIFFERENT_CONTEXT':relations.some(x=>x.relation==='REGISTERED_BRIDGE_INPUT')?'BRIDGE_HYPOTHESIS':'RELATED_ONLY',relations,action:'INSPECT_ONLY'};
+  });
+  const rank={EXACT_FOOTPRINT_REVALIDATION_REQUIRED:0,DIFFERENT_CONTEXT:1,BRIDGE_HYPOTHESIS:2,RELATED_ONLY:3};
+  rows.sort((a,b)=>rank[a.classification]-rank[b.classification]||a.firstSeen.checkpoint-b.firstSeen.checkpoint||a.firstSeen.eventIndex-b.firstSeen.eventIndex||a.unit.taskId.localeCompare(b.unit.taskId));
+  return clone({schema:'rio-ledger-explore/1',mission:r.graphId,targets:ids,required:[...required],track,rows:rows.slice(0,LEDGER_EXPLORE_LIMIT),total:rows.length,truncated:rows.length>LEDGER_EXPLORE_LIMIT,limit:LEDGER_EXPLORE_LIMIT,work:stats,newAcceptances:0,independence:'UNKNOWN',limitation:'Secondary relations are navigation only. Exact footprints need query/capture revalidation. Bridge input membership is not compatibility or execution. Track filter is first recorded origin or current membership, not all historical occurrences.'});
+ }
  function query(text,targets){
   const live=restore(text),r=live.report(),required=new Set(live.plan(targets===undefined?r.tasks.map(t=>t.id):targets).required),proposals=[],decisions=[],cache=new Map();let lookups=0,candidates=0,replays=0;
   function archive(item){const f=item.firstSeen,k=f.checkpoint+':'+f.eventIndex;if(!cache.has(k)){const saved=entries[f.checkpoint-1];if(saved.track!==f.track)throw Error('Ledger origin mismatch');cache.set(k,replay(JSON.stringify(saved.trace),f.eventIndex+1).report());replays++;}return cache.get(k);}
@@ -665,7 +708,7 @@ function createKnowledgeLedger(){
   const delta={status:'APPENDED',track,checkpoint:entries.length+1,newUnits:fresh.length,recoveredCurrent:recovered,retainedCurrent:retained,removedCurrent:removed,invalidations,distinctNewlyCurrent:observed.filter((u,i)=>observed.findIndex(x=>equalReport(x,u))===i).length,scientificNovelty:null};
   entries=proposed;known=nextKnown;heads.set(track,{report:r,units:current});deltas.push(delta);refreshIndex();return clone(delta);
  }
- return {append,summary,query,capture,export:()=>encode()};
+ return {append,summary,query,capture,explore,export:()=>encode()};
 }
 function importKnowledgeLedger(text){
  if(typeof text!=='string'||text.length>INDEX_LIMIT)throw Error('Ledger size limit');const data=JSON.parse(text);
