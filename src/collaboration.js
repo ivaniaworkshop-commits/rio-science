@@ -399,10 +399,39 @@ function semanticBridge(targetText,sourceText){
  const receipt={schema:'rio-semantic-bridge/1',bridge:'OBS_BINARY_ORIGINALS_TO_INTEGER_SUM/1',source,target,results,independence:'UNKNOWN',limitation:'Directed count-to-sum projection over identical ordered complete binary originals; no rate, causal claim, real source identity, authorship, or acceptance transfer. Receipt records a proposal, not use.'};
  if(JSON.stringify(receipt).length>INDEX_LIMIT)throw Error('Bridge receipt size limit');return receipt;
 }
+// R030: versioned, closed registry of explicit directed transformations.
+// Metadata is descriptive; only the registered implementations can evaluate a bridge.
+const BRIDGE_OBS='OBS_BINARY_ORIGINALS_TO_INTEGER_SUM/1',BRIDGE_LOOKUP='LOOKUP_MEMBERSHIP_TO_INTEGER_SUM/1';
+function lookupBridge(targetText,sourceText){
+ const target=restore(targetText).report(),source=restore(sourceText).report();
+ if(target.graphId!=='comparison'||source.graphId!=='instrument')throw Error('Unsupported bridge direction');
+ const tasks=new Map(source.tasks.map(t=>[t.id,t])),cases=source.sources.cases.value,keys=source.sources.keys.value;
+ const results=['A','B'].map((group,i)=>{
+  const queries=i===0?cases.practice:cases.transfer,t=target.tasks.find(x=>x.id===['U01','U02'][i]);
+  const required=i===0?['W02','W03']:['W02','W03','W07'];
+  const info={group,taskId:t.id,partition:i===0?'practice':'transfer',queries,keys,targetValues:target.sources[group].value,targetToken:t.token};
+  if(!required.every(id=>tasks.get(id).status==='ACCEPTED'))return {...info,decision:'SOURCE_NOT_CURRENT'};
+  const bits=tasks.get('W02').last.answer.split(',').map(Number),all=[...cases.practice,...cases.transfer],oracle=all.map(q=>Number(keys.includes(q)));
+  if(!equalReport(bits,oracle))throw Error('Bridge invariant mismatch');
+  const projectedValues=i===0?bits.slice(0,cases.practice.length):bits.slice(cases.practice.length);
+  if(i===1&&!equalReport(projectedValues,tasks.get('W07').last.answer.split(',').map(Number)))throw Error('Bridge invariant mismatch');
+  const projection={...info,projectedValues};
+  if(!equalReport(projectedValues,info.targetValues))return {...projection,decision:'PROJECTION_MISMATCH'};
+  return {...projection,sourceCount:sum(projectedValues),sourceRevisions:Object.fromEntries(required.map(id=>[id,tasks.get(id).last.revision])),decision:t.status==='ACCEPTED'?'TARGET_ALREADY_CURRENT':'PROPOSE_VALUE',answer:String(sum(projectedValues))};
+ });
+ const receipt={schema:'rio-semantic-bridge/1',bridge:BRIDGE_LOOKUP,source,target,results,independence:'UNKNOWN',limitation:'Directed lookup membership-to-sum projection: A=practice, B=transfer, ordered binary outputs. Not query values, probe cost, rate, human learning, independent evidence, source identity, or acceptance transfer. Receipt records a proposal, not use.'};
+ if(JSON.stringify(receipt).length>INDEX_LIMIT)throw Error('Bridge receipt size limit');return receipt;
+}
+const BRIDGE_REGISTRY=[
+ {id:BRIDGE_OBS,source:'observational',target:'comparison',label:['Originales binarios → suma','Binary originals → sum'],input:['Vigencia V03/V04/V05; grupo sin faltantes','Current V03/V04/V05; complete group'],projection:['Excluir copias; conservar orden de resultados por grupo A/B','Exclude copies; retain outcome order by group A/B'],invariant:['Conteo de positivos = suma binaria; réplica concordante','Positive count = binary sum; matching replication'],exclusions:['Sin tasas, causalidad ni aceptación','No rates, causality or acceptance'],evaluate:semanticBridge},
+ {id:BRIDGE_LOOKUP,source:'instrument',target:'comparison',label:['Pertenencia de búsqueda → suma','Lookup membership → sum'],input:['W02/W03 vigentes; B requiere W07 vigente','Current W02/W03; B requires current W07'],projection:['A = bits de práctica; B = bits de transferencia, en orden','A = practice bits; B = transfer bits, in order'],invariant:['Pertenencia exacta = vector comprobado; suma de bits','Exact membership = verified vector; sum of bits'],exclusions:['Sin costos, valores de consulta, aprendizaje ni aceptación','No costs, query values, learning or acceptance'],evaluate:lookupBridge}
+];
+function bridgeCatalog(){return clone(BRIDGE_REGISTRY.map(({evaluate,...metadata})=>metadata));}
+function queryBridge(id,targetText,sourceText){const entry=BRIDGE_REGISTRY.find(x=>x.id===id);if(!entry)throw Error('Unknown bridge');return entry.evaluate(targetText,sourceText);}
 function verifyBridgeReceipt(text){
  if(typeof text!=='string'||text.length>INDEX_LIMIT)throw Error('Bridge receipt size limit');const r=JSON.parse(text);
  if(!r||r.schema!=='rio-semantic-bridge/1'||!r.source||!r.target)throw Error('Invalid bridge receipt');
- const expected=semanticBridge(JSON.stringify(r.target),JSON.stringify(r.source));if(!equalReport(expected,r))throw Error('Bridge receipt mismatch');return expected;
+ const expected=queryBridge(r.bridge,JSON.stringify(r.target),JSON.stringify(r.source));if(!equalReport(expected,r))throw Error('Bridge receipt mismatch');return expected;
 }
-return {create,createGraph,createComparison,createObservational,createInstrument,parseComparison,parseObservational,restore,memory,createExperienceIndex,importExperienceIndex,captureReuse,recordReuse,genealogyBundle,importGenealogy,ancestryBundle,importAncestry,ancestryQuery,ancestrySearch,captureAncestry,mergeAncestries,forestSummary,forestSearch,captureForest,forestReconcile,semanticBridge,verifyBridgeReceipt};})();
+return {create,createGraph,createComparison,createObservational,createInstrument,parseComparison,parseObservational,restore,memory,createExperienceIndex,importExperienceIndex,captureReuse,recordReuse,genealogyBundle,importGenealogy,ancestryBundle,importAncestry,ancestryQuery,ancestrySearch,captureAncestry,mergeAncestries,forestSummary,forestSearch,captureForest,forestReconcile,semanticBridge,bridgeCatalog,queryBridge,verifyBridgeReceipt};})();
 if(typeof module!=='undefined'&&module.exports)module.exports=RioCollaboration;

@@ -112,3 +112,8 @@ forestReconcile genera rio-forest-reconciliation/1: hasta 66 pares de 12 raíces
 ## R029 — Puente semántico dirigido
 
 OBS_BINARY_ORIGINALS_TO_INTEGER_SUM/1: puente unidireccional observacional → comparación, por grupo A/B. Reproduce ambas trazas, exige V03/V04/V05 vigentes, excluye copias, rechaza faltantes del grupo y vectores que difieren en orden o valores. El conteo de positivos equivale a la suma de originales binarios completos. verifyBridgeReceipt recalcula rio-semantic-bridge/1 y contrasta toda su estructura; límite de un millón de caracteres. El recibo no registra uso posterior. No transfiere tasas, causalidad, identidad real de fuente, autoría ni aceptación. Independencia UNKNOWN. Conserva 20 roles y 26 contratos.
+
+
+## R030 — Catálogo de puentes semánticos
+
+Registro cerrado de dos puentes versionados: OBS_BINARY_ORIGINALS_TO_INTEGER_SUM/1 y LOOKUP_MEMBERSHIP_TO_INTEGER_SUM/1. El segundo proyecta bits de pertenencia ordenados de práctica (A) y transferencia (B), con W02/W03 vigentes y W07 adicional para B. Comprueba pertenencia exacta y concordancia con la réplica de transferencia, no valores de consulta ni costos. No transfiere aceptación, tasas, causalidad, aprendizaje humano ni identidad real. Recibo rio-semantic-bridge/1 revalidado por despacho de identificador; compatible con R029. Metadatos descriptivos, no código importado. Consulta de sólo lectura. 20 roles y 26 contratos conservados.
