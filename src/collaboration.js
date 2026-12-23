@@ -498,5 +498,38 @@ function semanticRoutes(source,target,traces={},firstReceipt=null){
  }).sort((a,b)=>a.hops-b.hops||a.bridges.join('|').localeCompare(b.bridges.join('|')));
  return {schema:'rio-semantic-routes/1',source,target,status:source===target?'IDENTITY_NO_TRANSFER':routes.length?'ROUTES_FOUND':'NO_ROUTE',routes,independence:'UNKNOWN',limitation:'Simple directed routes in the closed registry. Hop count is not time or scientific quality. No automatic execution, observations or acceptance; no inferred lossless inverse.'};
 }
-return {create,createGraph,createComparison,createObservational,createInstrument,parseComparison,parseObservational,restore,memory,createExperienceIndex,importExperienceIndex,captureReuse,recordReuse,genealogyBundle,importGenealogy,ancestryBundle,importAncestry,ancestryQuery,ancestrySearch,captureAncestry,mergeAncestries,forestSummary,forestSearch,captureForest,forestReconcile,semanticBridge,bridgeCatalog,queryBridge,verifyBridgeReceipt,composeBridges,verifyBridgeChain,semanticRoutes};})();
+// R033: explicit cost model, no soft penalty can compensate for a failed contract.
+const COST_WEIGHTS={D:1,V:1,P:1,R:1};
+const COST_MODEL={
+ [BRIDGE_OBS]:{source:['V03','V04','V05'],target:[],outputs:['U01','U02'],omissions:['ROW_IDENTITY','WITHIN_GROUP_ORDER','RATES','CAUSAL_CLAIMS']},
+ [BRIDGE_LOOKUP]:{source:['W02','W03','W07'],target:[],outputs:['U01','U02'],omissions:['QUERY_VALUES','KEY_IDENTITY','WITHIN_GROUP_ORDER','PROBE_COST','HUMAN_LEARNING']},
+ [BRIDGE_COUNTS]:{source:['U01','U02'],target:['V01','V03'],outputs:['V04','V05'],omissions:['ROW_IDENTITY','WITHIN_GROUP_ORDER','RATES','CAUSAL_CLAIMS']}
+};
+function semanticRouteCosts(source,target,traces={},firstReceipt=null,weights=COST_WEIGHTS){
+ const dims=['D','V','P','R'];
+ if(!weights||Object.getPrototypeOf(weights)!==Object.prototype||Object.keys(weights).length!==4||!dims.every(k=>Object.hasOwn(weights,k)&&Number.isInteger(weights[k])&&weights[k]>=0&&weights[k]<=100)||!dims.some(k=>weights[k]>0))throw Error('Invalid cost weights');
+ const w=Object.fromEntries(dims.map(k=>[k,weights[k]||0]));
+ const plan=semanticRoutes(source,target,traces,firstReceipt);
+ // Replay validated inputs rather than using externally supplied status fields.
+ const reports=new Map(Object.entries(traces).map(([k,v])=>[k,restore(v).report()]));
+ const residual=['AUTHORSHIP_UNAUTHENTICATED','REAL_SOURCE_IDENTITY_UNKNOWN','INDEPENDENCE_UNKNOWN'];
+ const routes=plan.routes.map(route=>{
+  const required=new Map(),outputs=new Map(),omissions=new Set();
+  const add=(map,m,ids)=>{if(!map.has(m))map.set(m,new Set());for(const id of ids)map.get(m).add(id);};
+  for(const step of route.steps){const model=COST_MODEL[step.bridge];if(!model)throw Error('Unmodelled bridge');add(required,step.source,model.source);add(required,step.target,model.target);add(outputs,step.target,model.outputs);model.omissions.forEach(x=>omissions.add(x));}
+  const pending=[],unknown=[],outputPending=[];
+  for(const [mission,ids] of required){if(!ids.size)continue;const report=reports.get(mission);if(!report){unknown.push(mission);continue;}const tasks=new Map(report.tasks.map(t=>[t.id,t])),seen=new Set();function walk(id){if(seen.has(id))return;seen.add(id);const t=tasks.get(id);if(!t)throw Error('Cost task missing');t.deps.forEach(walk);if(t.status!=='ACCEPTED')pending.push(mission+':'+id);}ids.forEach(walk);}
+  let outputUnknown=false;for(const [mission,ids] of outputs){const report=reports.get(mission);if(!report){outputUnknown=true;continue;}for(const id of ids){const t=report.tasks.find(t=>t.id===id);if(!t)throw Error('Cost output missing');if(t.status!=='ACCEPTED')outputPending.push(mission+':'+id);}}
+  // One abstract receipt verification per edge, one composition check for multi-hop,
+  // one prospective submission validation per non-current output. Not seconds or CPU.
+  const baseChecks=route.hops+Number(route.hops>1),counts={D:unknown.length?null:pending.length,V:outputUnknown?null:baseChecks+outputPending.length,P:omissions.size,R:residual.length};
+  const eligibility=route.status==='ALREADY_CURRENT'?'NO_NEW_TRANSFER_REQUIRED':['DIRECT_PROPOSAL','REVALIDATED_PROPOSAL_CHAIN'].includes(route.status)?'ADMISSIBLE_PROPOSAL':'NOT_ADMISSIBLE_FOR_RANKING';
+  const score=eligibility==='ADMISSIBLE_PROPOSAL'&&dims.every(k=>counts[k]!==null)?dims.reduce((n,k)=>n+w[k]*counts[k],0):null;
+  return {...route,cost:{model:'rio-route-cost/1',counts,weights:w,score,eligibility,details:{pendingDependencies:pending.sort(),unknownDependencyMissions:unknown.sort(),baseValidationChecks:baseChecks,pendingOutputValidations:outputPending.sort(),unknownOutputEvidence:outputUnknown,nonTransferredCategories:[...omissions].sort(),unresolvedAssurances:[...residual]},provenance:{D:'REPLAY_STATUS_COUNT',V:'MODELED_VALIDATION_UNITS',P:'DECLARED_PROJECTION_OMISSIONS',R:'UNRESOLVED_ASSURANCE_COUNT',elapsedTime:null,actualRisk:null}}};
+ });
+ // Ranking only applies to admissible proposals; topology and blocked paths remain visible.
+ routes.sort((a,b)=>(a.cost.score===null?1:0)-(b.cost.score===null?1:0)||(a.cost.score??0)-(b.cost.score??0)||a.hops-b.hops||a.bridges.join('|').localeCompare(b.bridges.join('|')));
+ return {...plan,schema:'rio-semantic-route-costs/1',weights:w,routes,recommendation:routes.find(r=>r.cost.eligibility==='NO_NEW_TRANSFER_REQUIRED')?null:routes.find(r=>r.cost.score!==null)?.bridges??null,limitation:'Abstract weighted decision model, not measured time, information entropy, probability of harm or scientific quality. Counts omissions in the projected output, not lost trace bytes. Unknown counts stay null even with zero weight. Blocked and incomplete routes are not ranked. No execution or acceptance.'};
+}
+return {create,createGraph,createComparison,createObservational,createInstrument,parseComparison,parseObservational,restore,memory,createExperienceIndex,importExperienceIndex,captureReuse,recordReuse,genealogyBundle,importGenealogy,ancestryBundle,importAncestry,ancestryQuery,ancestrySearch,captureAncestry,mergeAncestries,forestSummary,forestSearch,captureForest,forestReconcile,semanticBridge,bridgeCatalog,queryBridge,verifyBridgeReceipt,composeBridges,verifyBridgeChain,semanticRoutes,semanticRouteCosts};})();
 if(typeof module!=='undefined'&&module.exports)module.exports=RioCollaboration;
