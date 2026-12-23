@@ -1,4 +1,5 @@
-R020 | candidato R019 | 211 controles Node PASS, 26 scripts Chromium exit 0 / 117 etiquetas PASS. HTML f5868b743eac72f1316a55abb506fadf83797662474ac71be8862652cc506ecb
+R021 | 227 controles deterministas; 27 scripts Chromium exit 0 / 122 etiquetas PASS; HTML SHA-256 b24ba1d8a2ede12fcd3705b54a31c50ba16f83a8c2e2a8e49b869a9eb646ad90
+
 
 === /opt/pyvenv/bin/python build.py ===
 
@@ -248,9 +249,27 @@ PASS revision atomic, stale and idempotent; correct revision preserves protocol
 PASS demo replacement handles custom corpus without B2
 11/11 observational input checks
 
-SHA-256 index.html: f5868b743eac72f1316a55abb506fadf83797662474ac71be8862652cc506ecb
-PASS suite completa seleccionada
+=== node tests/restore.test.cjs ===
+PASS all four empty default sessions restore
+PASS comparison history, stale descendants and current A survive replay
+PASS continuation produces identical reports
+PASS parity revision and rejected submissions restore
+PASS instrument revision restores
+PASS observational custom records restore
+PASS stale-token rejection and idempotent submission restore
+PASS tampered accepted value rejected
+PASS tampered event rejected
+PASS tampered invalidation rejected
+PASS truncated, reordered and inserted events rejected
+PASS invalid source revision rejected
+PASS unknown schema, graph and malformed JSON rejected
+PASS size and event budgets enforced
+PASS non-default genesis not silently accepted
+PASS key ordering is irrelevant but unknown fields rejected
+16 restore checks passed
 
+SHA-256 index.html: b24ba1d8a2ede12fcd3705b54a31c50ba16f83a8c2e2a8e49b869a9eb646ad90
+PASS suite completa seleccionada
 
 === accessibility_browser.py (exit 0) ===
 PASS accessibility: skip link, stable keyboard focus for area and module, pressed state, modal and focus return
@@ -394,6 +413,13 @@ PASS Chromium: HTML generado offline, 12 pestañas, módulos combinados, sin sol
 PASS Chromium: objeto no textual rechazado, expediente activo conservado
 PASS Chromium: informe estructurado y roundtrip del expediente integrado
 
+=== restore_browser.py (exit 0) ===
+PASS restore UI: exported partial session resumes in fresh page
+PASS restore UI: tampered checkpoint leaves active state untouched
+PASS restore UI: other mission rejected without side effects
+PASS restore UI: continue only stale tasks, preserve dossier and other mission
+PASS restore UI: bilingual and mobile layout, no JavaScript errors
+
 === review_continue_browser.py (exit 0) ===
 PASS advance without marking remains available
 PASS explicit keyboard action marks only current step, advances and focuses workspace
@@ -420,3 +446,5 @@ PASS: cierre contra hipótesis preserva refutación
 PASS: invalidación y restauración de B
 PASS: ruta mixta en cuatro etapas
 PASS: exportación y lectura JSON; acciones 53
+
+Control adicional: límite de recuperación 500 eventos: PASS; 501: rechazado.

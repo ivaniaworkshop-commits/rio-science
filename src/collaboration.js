@@ -111,5 +111,43 @@ function createInstrument(){
  ]});
  return {report:graph.report,submit:graph.submit,plan:graph.plan,revise(){const c=graph.report().sources.cases;graph.reviseSource('cases',cases(c.value.transfer[2]===10?6:10),c.revision);return graph.report();}};
 }
-return {create,createGraph,createComparison,createObservational,createInstrument,parseComparison,parseObservational};})();
+// R021: reconstruct a supported UI session from its default genesis and replay every event.
+// Equality is structural; claims about who performed an event cannot be verified locally.
+function equalReport(a,b,depth=0){
+ if(depth>24)return false;
+ if(a===b)return true;
+ if(!a||!b||typeof a!=='object'||typeof b!=='object'||Array.isArray(a)!==Array.isArray(b))return false;
+ const ak=Object.keys(a),bk=Object.keys(b);
+ return ak.length===bk.length&&ak.every(k=>Object.hasOwn(b,k)&&equalReport(a[k],b[k],depth+1));
+}
+function restore(text){
+ if(typeof text!=='string'||text.length>1000000)throw Error('Invalid session size');
+ const saved=JSON.parse(text),factories={parity:create,comparison:createComparison,observational:createObservational,instrument:createInstrument};
+ if(!saved||saved.schema!=='rio-collaboration/2'||!Object.hasOwn(factories,saved.graphId)||!Array.isArray(saved.trace)||saved.trace.length>500)throw Error('Unsupported session');
+ const engine=factories[saved.graphId]();
+ for(const ev of saved.trace){
+  if(!ev||typeof ev!=='object'||Array.isArray(ev))throw Error('Invalid event');
+  const before=engine.report();
+  if(ev.event==='SOURCE_REVISION'){
+   if(saved.graphId==='comparison'){
+    if(!['A','B'].includes(ev.id))throw Error('Invalid comparison revision');
+    engine.reviseValues(ev.id,ev.value,before.sources[ev.id].revision);
+   }else if(saved.graphId==='observational'){
+    if(ev.id!=='records')throw Error('Invalid record revision');
+    engine.reviseRecords(ev.value,before.sources.records.revision);
+   }else engine.revise();
+  }else if(ev.event==='SUBMISSION'){
+   const t=before.tasks.find(x=>x.id===ev.id);
+   if(!t||typeof ev.answer!=='string')throw Error('Invalid submission event');
+   // Older reports omit the offered token. STALE_INPUT is reproducible as a rejection,
+   // but the originally offered token itself cannot be recovered.
+   engine.submit(t.id,ev.answer,ev.reason==='STALE_INPUT'?'':t.token);
+  }else throw Error('Unknown event');
+  const after=engine.report();
+  if(after.trace.length!==before.trace.length+1||!equalReport(after.trace.at(-1),ev))throw Error('Event replay mismatch');
+ }
+ if(!equalReport(engine.report(),saved))throw Error('Session replay mismatch');
+ return engine;
+}
+return {create,createGraph,createComparison,createObservational,createInstrument,parseComparison,parseObservational,restore};})();
 if(typeof module!=='undefined'&&module.exports)module.exports=RioCollaboration;
