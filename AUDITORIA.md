@@ -184,3 +184,8 @@ Base R030 2a6f77b22d4de103bd1cff0b6b5726e1ee482181, despliegue SUCCESS confirmad
 ## R032 — Calculadora de rutas semánticas
 
 Base R031 10aa1e6487e1bc306051ccd4c0a8de92de8e6eb9, despliegue SUCCESS confirmado en ronda anterior. Regresión: 385 controles deterministas recuperados de ejecución anterior, sin contar etiqueta resumen; navegador reejecutado 38/38 scripts exit 0, 177 etiquetas PASS; total 562. Dos tandas agotaron el tiempo de herramienta, se completaron sólo los recorridos pendientes. HTML SHA-256 6c4795d74e42037d50d555f1ae1f961a9a4dbf0a2f67d9b02f9fec1c226be0f9. Reconstrucción exacta de 97 archivos locales, siete nuevos o modificados. Los 89 archivos no documentales de la base coinciden por Git; documentación remota preservada. Pruebas offline page.set_content; no HTTP real ni evaluación independiente. Despliegue R032 pendiente al corte.
+
+
+## R033 — Costo semántico multidimensional
+
+Base R032 044b1aada74d8d8bf7cb35b2a3f32f04c86048be, despliegue SUCCESS observado. Regresión ejecutada: 399 controles deterministas (excluye resumen) y 39/39 scripts Chromium exit 0, 183 etiquetas PASS, total 582. Una tanda agotó el tiempo de herramienta; los recorridos pendientes se completaron por separado. HTML SHA-256 df29c0f239a23bab74040b33a25bb5f64d5e08dde425c9af7468995e3116072e. Reconstrucción exacta de 99 archivos locales, siete nuevos o modificados. 91 archivos no documentales de la base coinciden por Git; documentación remota preservada. Pruebas offline page.set_content, no HTTP real ni evaluación independiente. Despliegue R033 pendiente al corte.

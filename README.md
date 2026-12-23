@@ -225,3 +225,8 @@ El catálogo incorpora INTEGER_BINARY_SUMS_TO_OBS_COUNTS/1 y la composición fij
 ## R032 — Calculadora de rutas semánticas
 
 En Aprender → Misión colaborativa por contratos, consulta el planificador de rutas semánticas. Elige la misión de origen y utiliza la misión activa como destino. Las trazas opcionales y el primer recibo permiten revalidar las transiciones. Una ruta estructural no demuestra ejecución ni aceptación. No introducir datos personales.
+
+
+## R033 — Costo semántico multidimensional
+
+En Aprender → Misión colaborativa por contratos → Calculadora de rutas semánticas, elige origen, introduce las trazas requeridas y ajusta los cuatro pesos enteros (0–100, al menos uno positivo). Calcula la ruta para consultar sus dimensiones y restricciones. No introducir datos personales.
