@@ -120,7 +120,7 @@ function equalReport(a,b,depth=0){
  const ak=Object.keys(a),bk=Object.keys(b);
  return ak.length===bk.length&&ak.every(k=>Object.hasOwn(b,k)&&equalReport(a[k],b[k],depth+1));
 }
-function replay(text,stop){
+function replay(text,stop,onEvent){
  if(typeof text!=='string'||text.length>1000000)throw Error('Invalid session size');
  const saved=JSON.parse(text),factories={parity:create,comparison:createComparison,observational:createObservational,instrument:createInstrument};
  if(!saved||saved.schema!=='rio-collaboration/2'||!Object.hasOwn(factories,saved.graphId)||!Array.isArray(saved.trace)||saved.trace.length>500)throw Error('Unsupported session');
@@ -146,6 +146,7 @@ function replay(text,stop){
   }else throw Error('Unknown event');
   const after=engine.report();
   if(after.trace.length!==before.trace.length+1||!equalReport(after.trace.at(-1),ev))throw Error('Event replay mismatch');
+  if(onEvent)onEvent(after,ev);
  }
  if(stop===undefined&&!equalReport(engine.report(),saved))throw Error('Session replay mismatch');
  return engine;
@@ -594,26 +595,68 @@ function semanticRouteValue(source,target,traces={},firstReceipt=null,weights=CO
  const recommendations=valueFrontiers.length===1&&!classified.some(r=>r.cost.eligibility==='NO_NEW_TRANSFER_REQUIRED')?candidates.filter(r=>r.information.netCost===min).map(r=>r.bridges):[];
  return {...plan,schema:'rio-semantic-route-value/1',routes:classified,auditWeight,valueFrontiers,recommendations,limitation:'Minimize D,V,P,R and maximize A: distinct replayed intermediate contract links. A counts existing recorded audit coverage, not new acceptance, independent evidence, learning, or information entropy. Net cost is normative; prior four-dimensional Pareto remains separate. No execution.'};
 }
+function knowledgeUnits(r){
+  const tasks=new Map(r.tasks.map(t=>[t.id,t])),memo=new Map();
+  function footprint(id){if(!memo.has(id)){const t=tasks.get(id);memo.set(id,[...new Set([...t.sourceKeys,...t.deps.flatMap(footprint)])].sort());}return memo.get(id);}
+  return r.tasks.filter(t=>t.status==='ACCEPTED').map(t=>({mission:r.graphId,taskId:t.id,sources:Object.fromEntries(footprint(t.id).map(k=>[k,r.graphId==='parity'&&k==='corpus'?r.sources:r.sources[k].value])),answer:t.last.answer}));
+ }
 // R036: marginal knowledge is relative to an explicit, replayed baseline, not global novelty.
 function knowledgeDelta(baselineText,currentText,receiptText=null){
  if(typeof baselineText!=='string'||typeof currentText!=='string'||(receiptText!==null&&typeof receiptText!=='string')||baselineText.length+currentText.length+(receiptText?.length||0)>INDEX_LIMIT)throw Error('Knowledge evidence limit');
  const raw=JSON.parse(baselineText);if(!Array.isArray(raw)||raw.length>INDEX_COUNT)throw Error('Invalid knowledge baseline');
  const baseline=raw.map(r=>restore(JSON.stringify(r)).report()),current=restore(currentText).report();
- function units(r){
-  const tasks=new Map(r.tasks.map(t=>[t.id,t])),memo=new Map();
-  function footprint(id){if(!memo.has(id)){const t=tasks.get(id);memo.set(id,[...new Set([...t.sourceKeys,...t.deps.flatMap(footprint)])].sort());}return memo.get(id);}
-  return r.tasks.filter(t=>t.status==='ACCEPTED').map(t=>({mission:r.graphId,taskId:t.id,sources:Object.fromEntries(footprint(t.id).map(k=>[k,r.graphId==='parity'&&k==='corpus'?r.sources:r.sources[k].value])),answer:t.last.answer}));
- }
- const prior=[];for(const [i,r] of baseline.entries())for(const unit of units(r)){const found=prior.find(x=>equalReport(x.unit,unit));if(found)found.baselineIndices.push(i);else prior.push({unit,baselineIndices:[i]});}
+
+ const prior=[];for(const [i,r] of baseline.entries())for(const unit of knowledgeUnits(r)){const found=prior.find(x=>equalReport(x.unit,unit));if(found)found.baselineIndices.push(i);else prior.push({unit,baselineIndices:[i]});}
  const prefix=(a,b)=>a.graphId===b.graphId&&a.trace.length<=b.trace.length&&a.trace.every((e,i)=>equalReport(e,b.trace[i]));
  const derived=new Map();if(receiptText!==null){const receipt=verifyBridgeReceipt(receiptText),a=receipt.target;if(!prefix(a,current)||!equalReport(replay(currentText,a.trace.length).report(),a))throw Error('Knowledge receipt target mismatch');
   const suffix=current.trace.slice(a.trace.length);for(const q of receipt.results){const task=current.tasks.find(t=>t.id===q.taskId);if(q.decision!=='PROPOSE_VALUE'||task.status!=='ACCEPTED'||task.last.answer!==q.answer||task.token!==q.targetToken)continue;
    const i=suffix.findIndex(e=>e.event==='SUBMISSION'&&e.id===task.id&&e.accepted&&!e.idempotent&&e.revision===task.last.revision&&e.answer===q.answer);if(i>=0)derived.set(task.id,{bridge:receipt.bridge,submissionIndex:a.trace.length+i});}
  }
- const rows=units(current).map(unit=>{const match=prior.find(x=>equalReport(x.unit,unit)),task=current.tasks.find(t=>t.id===unit.taskId),retained=match?.baselineIndices.some(i=>prefix(baseline[i],current)&&baseline[i].tasks.find(t=>t.id===unit.taskId).last.revision===task.last.revision)??false;
+ const rows=knowledgeUnits(current).map(unit=>{const match=prior.find(x=>equalReport(x.unit,unit)),task=current.tasks.find(t=>t.id===unit.taskId),retained=match?.baselineIndices.some(i=>prefix(baseline[i],current)&&baseline[i].tasks.find(t=>t.id===unit.taskId).last.revision===task.last.revision)??false;
   return {unit,classification:retained?'BASELINE_AVAILABLE':match?'RECOVERY_COMPATIBLE':derived.has(unit.taskId)?'DERIVATION_COMPATIBLE':'NEW_TO_BASELINE',baselineIndices:match?.baselineIndices??[],derivation:derived.get(unit.taskId)??null};});
  const counts=Object.fromEntries(['BASELINE_AVAILABLE','RECOVERY_COMPATIBLE','DERIVATION_COMPATIBLE','NEW_TO_BASELINE'].map(k=>[k,rows.filter(x=>x.classification===k).length]));
  return {schema:'rio-knowledge-delta/1',baselineReports:baseline.length,baselineUnique:prior.length,currentUnique:rows.length,counts,marginalUnits:counts.DERIVATION_COMPATIBLE+counts.NEW_TO_BASELINE,baselineOnly:prior.filter(x=>!rows.some(y=>equalReport(x.unit,y.unit))).length,rows,newAcceptancesByQuery:0,scientificNovelty:null,independence:'UNKNOWN',limitation:'Only current accepted built-in contract units, compared to explicit replayed baseline. Recovery/derivation compatibility does not prove actual use. Local absence is not global novelty. Read-only.'};
 }
-return {create,createGraph,createComparison,createObservational,createInstrument,parseComparison,parseObservational,restore,memory,createExperienceIndex,importExperienceIndex,captureReuse,recordReuse,genealogyBundle,importGenealogy,ancestryBundle,importAncestry,ancestryQuery,ancestrySearch,captureAncestry,mergeAncestries,forestSummary,forestSearch,captureForest,forestReconcile,semanticBridge,bridgeCatalog,queryBridge,verifyBridgeReceipt,composeBridges,verifyBridgeChain,semanticRoutes,semanticRouteCosts,paretoFrontier,semanticRoutePareto,semanticRouteValue,knowledgeDelta};})();
+// R037: explicit append-only checkpoints; historical identity is not current validity.
+const LEDGER_SCHEMA='rio-knowledge-ledger/1';
+function createKnowledgeLedger(){
+ let entries=[],known=[],heads=new Map(),deltas=[];
+ const encode=(es=entries)=>JSON.stringify({schema:LEDGER_SCHEMA,entries:es});
+ const summary=()=>{const current=[];for(const [track,h] of heads)for(const u of h.units){let x=current.find(v=>equalReport(v.unit,u));if(!x){x={unit:u,tracks:[]};current.push(x);}x.tracks.push(track);}
+  const rows=known.map(k=>({...k,currentTracks:current.find(x=>equalReport(x.unit,k.unit))?.tracks??[]}));
+  return clone({schema:'rio-knowledge-ledger-summary/1',checkpoints:entries.length,tracks:heads.size,historicalUnique:known.length,currentUnique:current.length,historicalOnly:known.length-current.length,rows,deltas,scientificNovelty:null,independence:'UNKNOWN'});};
+ function append(track,text){
+  if(typeof track!=='string'||!/^[A-Za-z0-9_-]{1,24}$/.test(track)||typeof text!=='string'||text.length>INDEX_LIMIT)throw Error('Invalid ledger checkpoint');
+  const saved=JSON.parse(text),head=heads.get(track),prev=head?.report;
+  if(prev&&equalReport(prev,saved))return {status:'NO_DELTA',newUnits:0,checkpoint:entries.length};
+  if(entries.length>=INDEX_COUNT)throw Error('Ledger checkpoint limit');
+  if(prev&&(prev.graphId!==saved?.graphId||!Array.isArray(saved.trace)||prev.trace.length>=saved.trace.length||!prev.trace.every((e,i)=>equalReport(e,saved.trace[i]))))throw Error('Ledger track must extend its previous trace');
+  const proposed=[...entries,{track,trace:saved}];if(encode(proposed).length>INDEX_LIMIT)throw Error('Ledger size limit');
+  const nextKnown=known.slice(),fresh=[],observed=[],invalidations=[];let index=0,lastUnits=head?.units??[];
+  const r=replay(text,undefined,(after,ev)=>{const eventIndex=index++;if(eventIndex<(prev?.trace.length??0))return;
+   const now=knowledgeUnits(after);
+   for(const u of lastUnits)if(!now.some(x=>equalReport(x,u)))invalidations.push({taskId:u.taskId,eventIndex,reason:ev.event});
+   for(const u of now){if(!nextKnown.some(x=>equalReport(x.unit,u))){const item={unit:u,firstSeen:{track,checkpoint:entries.length+1,eventIndex}};nextKnown.push(item);fresh.push(item);}if(!lastUnits.some(x=>equalReport(x,u)))observed.push(u);}
+   lastUnits=now;
+  }).report();
+  if(prev&&!equalReport(replay(text,prev.trace.length).report(),prev))throw Error('Ledger prefix mismatch');
+  const current=knowledgeUnits(r),old=head?.units??[];
+  const recovered=current.filter(u=>!old.some(x=>equalReport(x,u))&&known.some(x=>equalReport(x.unit,u))).length;
+  const retained=current.filter(u=>old.some(x=>equalReport(x,u))).length;
+  const removed=old.filter(u=>!current.some(x=>equalReport(x,u))).length;
+  // A deterministic contract cannot validly disagree for the same footprint; do not declare scientific contradiction.
+  const conflicts=[];for(const item of fresh)for(const other of nextKnown){const a=item.unit,b=other.unit;if(a.mission===b.mission&&a.taskId===b.taskId&&equalReport(a.sources,b.sources)&&a.answer!==b.answer)conflicts.push({mission:a.mission,taskId:a.taskId,classification:'INVARIANT_CONFLICT'});}
+  if(conflicts.length)throw Error('Ledger invariant conflict');
+  const delta={status:'APPENDED',track,checkpoint:entries.length+1,newUnits:fresh.length,recoveredCurrent:recovered,retainedCurrent:retained,removedCurrent:removed,invalidations,distinctNewlyCurrent:observed.filter((u,i)=>observed.findIndex(x=>equalReport(x,u))===i).length,scientificNovelty:null};
+  entries=proposed;known=nextKnown;heads.set(track,{report:r,units:current});deltas.push(delta);return clone(delta);
+ }
+ return {append,summary,export:()=>encode()};
+}
+function importKnowledgeLedger(text){
+ if(typeof text!=='string'||text.length>INDEX_LIMIT)throw Error('Ledger size limit');const data=JSON.parse(text);
+ if(!data||data.schema!==LEDGER_SCHEMA||!Array.isArray(data.entries)||data.entries.length>INDEX_COUNT)throw Error('Invalid ledger');
+ const ledger=createKnowledgeLedger();for(const e of data.entries){if(!e||ledger.append(e.track,JSON.stringify(e.trace)).status!=='APPENDED')throw Error('Invalid ledger checkpoint');}
+ if(!equalReport(JSON.parse(ledger.export()),data))throw Error('Ledger mismatch');return ledger;
+}
+return {create,createGraph,createComparison,createObservational,createInstrument,parseComparison,parseObservational,restore,memory,createExperienceIndex,importExperienceIndex,captureReuse,recordReuse,genealogyBundle,importGenealogy,ancestryBundle,importAncestry,ancestryQuery,ancestrySearch,captureAncestry,mergeAncestries,forestSummary,forestSearch,captureForest,forestReconcile,semanticBridge,bridgeCatalog,queryBridge,verifyBridgeReceipt,composeBridges,verifyBridgeChain,semanticRoutes,semanticRouteCosts,paretoFrontier,semanticRoutePareto,semanticRouteValue,knowledgeDelta,createKnowledgeLedger,importKnowledgeLedger};})();
 if(typeof module!=='undefined'&&module.exports)module.exports=RioCollaboration;

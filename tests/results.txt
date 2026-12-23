@@ -525,9 +525,27 @@ PASS altered baseline or receipt and unrelated target rejected
 PASS bounds and explicit baseline validation, query idempotent and read only
 15 knowledge delta checks passed
 
-SHA-256 index.html: 6a3dc04a2751795d5c60b189b16c4d0b0f7e28b402f0063a9b97fc2b85f3b015
-PASS suite completa seleccionada
+=== node tests/knowledge_ledger.test.cjs ===
+PASS empty ledger explicit and read only
+PASS append acceptance then exact repeat idempotent
+PASS strict extension increments only new units
+PASS source revision invalidates without erasing history
+PASS reverted source and reacceptance recover not rediscover
+PASS transient acceptance recovered from entire replay, not only final state
+PASS same sum different sources not deduplicated
+PASS different labels preserve membership without duplicate units
+PASS fork and rollback rejected without mutation
+PASS cross mission label collision rejected
+PASS rejected attempts never earn units
+PASS tampered report rejected transactionally
+PASS export import deterministic and summary equal
+PASS duplicate checkpoint or forged metadata rejected
+PASS limits and idempotence at capacity
+PASS summary returned as detached data
+16 knowledge ledger checks passed
 
+SHA-256 index.html: 79fa2b2fbce65b31525b7703af6746f6e2fe2753cf6d13b779505e1f710edd4e
+PASS suite completa seleccionada
 
 === accessibility_browser.py ===
 PASS accessibility: skip link, stable keyboard focus for area and module, pressed state, modal and focus return
@@ -707,6 +725,15 @@ PASS repeated query yields zero marginal against updated baseline
 PASS explicit empty baseline distinct from missing evidence
 PASS tampered baseline rejected atomically
 PASS English mobile marginal view
+
+EXIT=0
+
+=== knowledge_ledger_browser.py ===
+PASS record and idempotent append
+PASS shared unit and distinct track membership
+PASS failed import leaves ledger and research unchanged
+PASS portable ledger restores and reexports byte exact
+PASS English mobile view and ledger survives language change
 
 EXIT=0
 
