@@ -1,0 +1,24 @@
+const assert=require('node:assert/strict'),C=require('../src/collaboration.js');let n=0;
+const check=(name,f)=>{f();n++;console.log('PASS '+name)};
+const j=g=>JSON.stringify(g.report()),submit=(g,id,a)=>g.submit(id,a,g.report().tasks.find(t=>t.id===id).token),pack=(g,r=[])=>C.ancestryBundle(j(g),r),parse=JSON.parse;
+function origin(both=false){const g=C.createComparison();submit(g,'U01','12');if(both)submit(g,'U02','9');return g;}
+function derive(text,ids=['U01']){const g=C.createComparison(),records=[];for(const id of ids){const c=C.captureAncestry(j(g),text,id);submit(g,id,id==='U01'?'12':'9');records.push(C.recordReuse(c,j(g)));}return {g,records,text:pack(g,records)};}
+const a=pack(origin()),b=derive(a),c=derive(b.text);
+check('three generations preserve identical reports as distinct nodes when lineage differs',()=>{const v=parse(c.text);assert.equal(v.nodes.length,3);assert.equal(v.nodes[2].links[0].origin,1);assert.equal(v.nodes[1].links[0].origin,0);assert.deepEqual(v.nodes[0].session,v.nodes[2].session);assert.equal(C.importAncestry(c.text).summary.unrecordedOrigins,1)});
+check('round trip canonical byte identity',()=>{const x=C.importAncestry(c.text);assert.equal(pack(x.engine,x.records),c.text)});
+check('shared ancestry deduplicated without loss of links',()=>{const x=derive(pack(origin(true)),['U01','U02']),y=derive(x.text,['U01','U02']),v=parse(y.text);assert.equal(v.nodes.length,3);assert.equal(v.nodes.flatMap(x=>x.links).length,4);assert.equal(v.nodes[2].links[0].origin,v.nodes[2].links[1].origin);const r=C.importAncestry(y.text);assert.equal(pack(r.engine,r.records),y.text)});
+check('different lineage with equal report stays separate',()=>{const g=C.createComparison(),a0=pack(origin(true)),a1=derive(a0,['U01','U02']).text;assert.deepEqual(parse(a0).nodes.at(-1).session,parse(a1).nodes.at(-1).session);let r=[];for(const [id,text,answer] of [['U01',a0,'12'],['U02',a1,'9']]){let cap=C.captureAncestry(j(g),text,id);submit(g,id,answer);r.push(C.recordReuse(cap,j(g)));}const v=parse(pack(g,r));assert.equal(v.nodes.length,3);assert.notEqual(v.nodes[2].links[0].origin,v.nodes[2].links[1].origin)});
+check('legacy immediate links migrate; missing deeper lineage stays unknown',()=>{const g=C.createComparison(),cap=C.captureReuse(j(g),j(origin()),'U01');submit(g,'U01','12');const old=C.importGenealogy(C.genealogyBundle(j(g),[C.recordReuse(cap,j(g))]));assert.equal(C.importAncestry(pack(old.engine,old.records)).summary.nodes,2)});
+check('source change blocks capture',()=>{const g=C.createComparison();g.reviseValues('A',[12],1);assert.throws(()=>C.captureAncestry(j(g),a,'U01'))});
+check('source change after capture blocks linkage',()=>{const g=C.createComparison(),cap=C.captureAncestry(j(g),a,'U01');g.reviseValues('A',[12],1);submit(g,'U01','12');assert.throws(()=>C.recordReuse(cap,j(g)))});
+check('forward self and negative edges rejected',()=>{for(const id of [2,1,-1]){let v=parse(b.text);v.nodes[1].links[0].origin=id;assert.throws(()=>C.importAncestry(JSON.stringify(v)))}});
+check('tampered relation and acceptance rejected',()=>{for(const [key,val] of [['relation','MODIFIED'],['accepted',false]]){const v=parse(c.text);v.nodes[1].links[0][key]=val;assert.throws(()=>C.importAncestry(JSON.stringify(v)))}});
+check('tampered ancestor report rejected',()=>{const v=parse(c.text);v.nodes[0].session.tasks[0].last.answer='99';assert.throws(()=>C.importAncestry(JSON.stringify(v)))});
+check('unreachable node rejected',()=>{const v=parse(c.text);v.nodes.splice(0,0,parse(pack(origin(true))).nodes[0]);for(let i=1;i<v.nodes.length;i++)for(const l of v.nodes[i].links)l.origin++;v.root++;assert.throws(()=>C.importAncestry(JSON.stringify(v)))});
+check('duplicate and wrong root rejected',()=>{let v=parse(b.text);v.nodes.splice(0,0,v.nodes[0]);v.nodes[2].links[0].origin=1;v.root=2;assert.throws(()=>C.importAncestry(JSON.stringify(v)));v=parse(b.text);v.root=0;assert.throws(()=>C.importAncestry(JSON.stringify(v)))});
+check('mismatched ancestry attached to record rejected',()=>{const r={...b.records[0],ancestry:pack(origin(true))};assert.throws(()=>pack(b.g,[r]))});
+check('query does not accept or mutate',()=>{const g=C.createComparison(),before=j(g);assert.equal(C.ancestryQuery(before,c.text,['U01']).tasks[0].decision,'PROPOSE_DRAFT');assert.equal(j(g),before)});
+check('depth limit rejects seventeenth edge',()=>{let text=a;for(let i=0;i<16;i++)text=derive(text).text;assert.equal(C.importAncestry(text).summary.nodes,17);assert.throws(()=>derive(text));});
+check('oversize graph rejected before parse',()=>assert.throws(()=>C.importAncestry(' '.repeat(1000001))));
+check('legacy export refuses to discard deeper ancestry',()=>{assert.throws(()=>C.genealogyBundle(j(c.g),c.records),/multigeneration/);assert.equal(JSON.parse(C.genealogyBundle(j(b.g),b.records)).links.length,1)});
+console.log(n+' ancestry checks passed');

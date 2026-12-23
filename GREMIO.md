@@ -87,3 +87,8 @@ Memoria conservadora por compatibilidad de entradas y cierre transitivo: propues
 ## R024 — Genealogía de reutilización
 
 La genealogía registra el origen al copiar y verifica el prefijo y contrato al entregar. El paquete rio-reuse-genealogy/1 incluye sesión, orígenes completos deduplicados y enlaces; el índice puede reemplazarse sin perder el origen inmediato. No autentica autoría ni demuestra descubrimiento o independencia. Los borradores no entregados son volátiles, no se conserva una cadena transgeneracional completa; si falla registrar el enlace, se avisa sin revocar la entrega científica. 20 roles y 26 contratos sin cambios.
+
+
+## R025 — Genealogía entre generaciones
+
+Grafo portable rio-reuse-ancestry/1: cada nodo preserva sesión y vínculos a antecesores. Deduplicación por historial y enlaces, no por igualdad de respuesta. Límites: 64 nodos, 128 enlaces, 16 aristas de profundidad, 32 enlaces por nodo, 500 eventos por sesión y un millón de caracteres. Cadena de 17 nodos comprobada. Los orígenes sin enlaces tienen genealogía desconocida. La consulta actúa sobre la experiencia raíz importada, no busca automáticamente todos los antecesores. La exportación es manual; no autentica autoría, independencia ni fuentes reales. 20 roles y 26 contratos conservados.

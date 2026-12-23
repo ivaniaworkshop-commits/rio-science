@@ -156,3 +156,8 @@ Añade índice de experiencias, importación transaccional, exportación manual 
 ## R024 — Genealogía de reutilización
 
 Genealogía local de reutilización, distinción COPIED/MODIFIED y aceptación/rechazo, exportación e importación revalidada; 14 controles deterministas y siete de navegador nuevos.
+
+
+## R025 — Genealogía entre generaciones
+
+Añade grafo genealógico transgeneracional portable, validación de relaciones y rechazo de ciclos, importación y reexportación, y protección contra pérdida en el formato anterior. Base R024 a693bf6233bb76def0ff8abdba5e47bb35dba411, despliegue SUCCESS. Regresión: 289 pruebas deterministas, 31 scripts Chromium exit 0, 148 etiquetas PASS, 437 controles; 17 pruebas deterministas y siete grupos de navegador nuevos. SHA-256 HTML fdebfe4ecedc9721995d6bfedf8d4b0a7edc119474074a4adcee3b17e3a8a35a. Siete archivos reconstruidos exactamente desde parche. Los 75 archivos no documentales de R024 coinciden por Git; se preservan cinco documentos remotos y se actualiza manifiesto. Pruebas offline page.set_content, no verificación HTTP ni evaluación independiente. Despliegue R025 pendiente al corte.

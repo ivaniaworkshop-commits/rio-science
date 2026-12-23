@@ -144,3 +144,8 @@ Base R022 34786e91d9be99c29ae7e8b74b7cab0162d29aa2, despliegue SUCCESS. 258 prue
 ## R024 — Genealogía de reutilización
 
 Base R023 5bb42de98c2678fb2ccd96fc1381c3348f06fe9b, despliegue SUCCESS. 14 controles deterministas y 7 grupos de navegador nuevos. Regresión: 272 pruebas deterministas, 30 scripts Chromium exit 0, 141 etiquetas PASS; 413 controles. SHA-256 HTML 81c2521e8b6e6faf6809460f0c5471eefc98ed5b4db386059e866be5f3a93162. Se verificó reconstrucción exacta de siete archivos desde el parche. Los 73 archivos no documentales de la base coinciden con R023; se conservan los documentos remotos. Pruebas offline page.set_content, sin verificación HTTP ni evaluación humana independiente. Despliegue R024 pendiente al corte.
+
+
+## R025 — Genealogía entre generaciones
+
+Base R024 a693bf6233bb76def0ff8abdba5e47bb35dba411, despliegue SUCCESS. Regresión: 289 pruebas deterministas, 31 scripts Chromium exit 0, 148 etiquetas PASS, 437 controles; 17 pruebas deterministas y siete grupos de navegador nuevos. SHA-256 HTML fdebfe4ecedc9721995d6bfedf8d4b0a7edc119474074a4adcee3b17e3a8a35a. Siete archivos reconstruidos exactamente desde parche. Los 75 archivos no documentales de R024 coinciden por Git; se preservan cinco documentos remotos y se actualiza manifiesto. Pruebas offline page.set_content, no verificación HTTP ni evaluación independiente. Despliegue R025 pendiente al corte.

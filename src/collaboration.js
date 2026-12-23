@@ -232,13 +232,16 @@ function recordReuse(capture,sessionText){
  const final=restore(sessionText).report(),n=final.trace.length-1,copyCount=capture.target.trace.length;
  if(!equalReport(replay(sessionText,copyCount).report(),capture.target))throw Error('Different target history');
  const archive=restore(JSON.stringify(capture.archive)).report();
- return {archive,link:deriveLink(sessionText,archive,capture.taskId,capture.experienceId,copyCount,n)};
+ const result={archive,link:deriveLink(sessionText,archive,capture.taskId,capture.experienceId,copyCount,n)};
+ if(capture.ancestry!==undefined){const a=parseAncestry(capture.ancestry);if(!equalReport(a.nodes.at(-1).session,archive))throw Error('Ancestry origin mismatch');result.ancestry=capture.ancestry;}
+ return result;
 }
 // Bundle deduplicates identical archived reports; links never depend on the mutable index.
 function genealogyBundle(sessionText,records){
  const session=restore(sessionText).report(),archives=[],links=[];
  if(!Array.isArray(records)||records.length>32)throw Error('Genealogy link limit');
  for(const r of records){
+  if(r.ancestry!==undefined&&parseAncestry(r.ancestry).nodes.length>1)throw Error('Use multigeneration format');
   const archive=restore(JSON.stringify(r.archive)).report(),l=r.link;
   const expected=deriveLink(sessionText,archive,l.taskId,l.experienceId,l.copyCount,l.submissionIndex);
   if(!equalReport(expected,l)||links.some(x=>x.submissionIndex===l.submissionIndex))throw Error('Invalid genealogy link');
@@ -257,5 +260,50 @@ function importGenealogy(text){
  if(!equalReport(JSON.parse(canonical),saved))throw Error('Genealogy replay mismatch');
  return {engine:restore(sessionText),records:clone(records)};
 }
-return {create,createGraph,createComparison,createObservational,createInstrument,parseComparison,parseObservational,restore,memory,createExperienceIndex,importExperienceIndex,captureReuse,recordReuse,genealogyBundle,importGenealogy};})();
+// R025: explicit, bounded DAG of declared reuse. Node identity includes history AND parent links.
+const ANCESTRY_SCHEMA='rio-reuse-ancestry/1', ANCESTRY_NODES=64, ANCESTRY_EDGES=128, ANCESTRY_DEPTH=16;
+function ancestryOrder(nodes,root){const visited=new Set(),order=[];function visit(i){if(visited.has(i))return;visited.add(i);for(const l of nodes[i].links)visit(l.origin);order.push(i);}visit(root);return order;}
+function ancestrySubgraph(nodes,root){const order=ancestryOrder(nodes,root),map=new Map(order.map((v,i)=>[v,i]));return {schema:ANCESTRY_SCHEMA,nodes:order.map(i=>({session:nodes[i].session,links:nodes[i].links.map(l=>({...l,origin:map.get(l.origin)}))})),root:order.length-1};}
+function parseAncestry(text){
+ if(typeof text!=='string'||text.length>1000000)throw Error('Invalid ancestry size');
+ const v=JSON.parse(text);
+ if(!v||v.schema!==ANCESTRY_SCHEMA||!Array.isArray(v.nodes)||!v.nodes.length||v.nodes.length>ANCESTRY_NODES||v.root!==v.nodes.length-1||Object.keys(v).length!==3)throw Error('Invalid ancestry graph');
+ const nodes=[],depths=[];let edges=0;
+ for(const [i,node] of v.nodes.entries()){
+  if(!node||Object.keys(node).length!==2||!node.session||!Array.isArray(node.links)||node.links.length>32)throw Error('Invalid ancestry node');
+  const sessionText=JSON.stringify(node.session),session=restore(sessionText).report(),links=[],used=new Set();let depth=0;
+  for(const l of node.links){
+   if(!l||!Number.isInteger(l.origin)||l.origin<0||l.origin>=i||used.has(l.submissionIndex)||++edges>ANCESTRY_EDGES)throw Error('Invalid ancestry edge');
+   const {origin,...link}=l,expected=deriveLink(sessionText,nodes[origin].session,link.taskId,link.experienceId,link.copyCount,link.submissionIndex);
+   if(!equalReport(expected,link))throw Error('Ancestry link mismatch');
+   links.push({...expected,origin});used.add(link.submissionIndex);depth=Math.max(depth,depths[origin]+1);
+  }
+  const normalized={session,links};if(depth>ANCESTRY_DEPTH||nodes.some(n=>equalReport(n,normalized))||!equalReport(node,normalized))throw Error('Invalid or duplicate ancestry node');
+  nodes.push(normalized);depths.push(depth);
+ }
+ const order=ancestryOrder(nodes,v.root);if(order.length!==nodes.length||order.some((n,i)=>n!==i))throw Error('Noncanonical or unreachable ancestry node');
+ return {schema:ANCESTRY_SCHEMA,nodes,root:v.root};
+}
+function ancestryBundle(sessionText,records){
+ const session=restore(sessionText).report(),nodes=[];
+ if(!Array.isArray(records)||records.length>32)throw Error('Genealogy link limit');
+ function intern(node){const i=nodes.findIndex(n=>equalReport(n,node));if(i>=0)return i;if(nodes.length>=ANCESTRY_NODES)throw Error('Ancestry node limit');nodes.push(node);return nodes.length-1;}
+ const links=[];
+ for(const r of records){
+  const archive=restore(JSON.stringify(r.archive)).report(),l=r.link,expected=deriveLink(sessionText,archive,l.taskId,l.experienceId,l.copyCount,l.submissionIndex);
+  if(!equalReport(l,expected)||links.some(x=>x.submissionIndex===l.submissionIndex))throw Error('Invalid ancestry record');
+  let origin;
+  if(r.ancestry!==undefined){const a=parseAncestry(r.ancestry),map=[];if(!equalReport(a.nodes[a.root].session,archive))throw Error('Ancestry origin mismatch');for(const n of a.nodes)map.push(intern({session:n.session,links:n.links.map(x=>({...x,origin:map[x.origin]}))}));origin=map[a.root];}
+  else origin=intern({session:archive,links:[]});
+  links.push({...expected,origin});
+ }
+ const root=intern({session,links}),text=JSON.stringify(ancestrySubgraph(nodes,root));parseAncestry(text);return text;
+}
+function importAncestry(text){
+ const v=parseAncestry(text),root=v.nodes[v.root];
+ return {engine:restore(JSON.stringify(root.session)),records:root.links.map(({origin,...link})=>({archive:clone(v.nodes[origin].session),link:clone(link),...(v.nodes[origin].links.length?{ancestry:JSON.stringify(ancestrySubgraph(v.nodes,origin))}:{})})),summary:{nodes:v.nodes.length,edges:v.nodes.reduce((n,x)=>n+x.links.length,0),unrecordedOrigins:v.nodes.filter(n=>!n.links.length).length}};
+}
+function ancestryQuery(targetText,text,targets){const a=parseAncestry(text);return memoryReports(restore(targetText),a.nodes[a.root].session,targets);}
+function captureAncestry(targetText,text,taskId){const a=parseAncestry(text);return {...captureReuse(targetText,JSON.stringify(a.nodes[a.root].session),taskId),ancestry:JSON.stringify(a)};}
+return {create,createGraph,createComparison,createObservational,createInstrument,parseComparison,parseObservational,restore,memory,createExperienceIndex,importExperienceIndex,captureReuse,recordReuse,genealogyBundle,importGenealogy,ancestryBundle,importAncestry,ancestryQuery,captureAncestry};})();
 if(typeof module!=='undefined'&&module.exports)module.exports=RioCollaboration;

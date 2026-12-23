@@ -185,3 +185,8 @@ En Aprender → Misión colaborativa por contratos → Índice de experiencias, 
 ## R024 — Genealogía de reutilización
 
 En Aprender → Misión colaborativa por contratos, utiliza una propuesta de memoria o del índice y entrega explícitamente. La procedencia inmediata se registra en el panel Genealogía de reutilización, incluso para intentos rechazados; COPIED significa coincidencia de respuesta normalizada y MODIFIED indica diferencia. Exporta sesión y genealogía para conservar los enlaces y revalidarlos al recuperar. Las trazas simples siguen siendo compatibles, pero no incluyen genealogía. Máximo 32 enlaces y un millón de caracteres, con trazas de hasta 500 eventos. No introducir datos personales.
+
+
+## R025 — Genealogía entre generaciones
+
+En Aprender → Misión colaborativa por contratos → Genealogía entre generaciones, exporta la genealogía completa registrada. En otra sesión de la misma misión, pega el paquete y consulta las propuestas de su experiencia raíz; elige un borrador compatible y entrégalo explícitamente. Puedes recuperar el paquete en otra página. El formato antiguo conserva sólo el origen inmediato y rechaza exportar si perdería antecesores. No introducir datos personales.
