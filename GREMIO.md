@@ -107,3 +107,8 @@ Bosque portable rio-reuse-forest/1: hasta 12 paquetes raíz, 64 nodos y 128 rela
 ## R028 — Reconciliación semántica
 
 forestReconcile genera rio-forest-reconciliation/1: hasta 66 pares de 12 raíces. Separa entradas transitivas, respuestas vigentes y trayectoria. Complementariedad requiere tareas vigentes exclusivas en ambas raíces e igualdad de todas las entradas de misión. Igualdad contractual no prueba identidad real; contextos distintos se conservan aunque coincidan respuestas. Misiones distintas: comparabilidad desconocida. SUPERSESSION_IN_REPLAY requiere prefijo estricto, invalidación explícita y nueva aceptación vigente; no establece autoría ni autoridad entre investigaciones. INVARIANT_CONFLICT es una guarda no observada en trazas válidas. No fusiona ni acepta entregables. Independencia UNKNOWN. 20 roles y 26 contratos sin cambios.
+
+
+## R029 — Puente semántico dirigido
+
+OBS_BINARY_ORIGINALS_TO_INTEGER_SUM/1: puente unidireccional observacional → comparación, por grupo A/B. Reproduce ambas trazas, exige V03/V04/V05 vigentes, excluye copias, rechaza faltantes del grupo y vectores que difieren en orden o valores. El conteo de positivos equivale a la suma de originales binarios completos. verifyBridgeReceipt recalcula rio-semantic-bridge/1 y contrasta toda su estructura; límite de un millón de caracteres. El recibo no registra uso posterior. No transfiere tasas, causalidad, identidad real de fuente, autoría ni aceptación. Independencia UNKNOWN. Conserva 20 roles y 26 contratos.

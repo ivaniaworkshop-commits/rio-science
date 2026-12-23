@@ -164,3 +164,8 @@ Base R026 b331bab1555ca218321ee800c663f8529071083b, despliegue SUCCESS. 313 prue
 ## R028 — Reconciliación semántica
 
 Base R027 198449053542f47797eb977ee79a5630636c51c8, despliegue SUCCESS. 328 pruebas deterministas, 34 scripts Chromium exit 0, 163 etiquetas PASS; 491 controles. Nuevas: 15 deterministas y cuatro grupos de navegador. HTML SHA-256 20a7db68755156e76137a03ace14e0d10a0a1558f9fe716abeb368a83a495dc9. Parche reconstruye siete archivos; 81 archivos no documentales de la base coinciden por Git. Pruebas offline page.set_content, no HTTP real ni evaluación independiente. Despliegue R028 pendiente al corte.
+
+
+## R029 — Puente semántico dirigido
+
+Base R028 41e3737e0692a7a32fac87f54d7f385112008228, despliegue SUCCESS confirmado. 341 pruebas deterministas, 35 scripts Chromium exit 0, 167 etiquetas PASS; 508 controles. 13 pruebas deterministas nuevas (incluidos 196 pares de vectores binarios y 392 propuestas) y cuatro grupos de navegador nuevos. Registros completos recuperados de la ejecución anterior, sin afirmar una segunda ejecución integral. HTML SHA-256 69f4957a1f4eb92b1904239ac5d9554955ee9310a514aeb5c5d0a6f5af95bed6. Parche reconstruye 91 archivos de la distribución local, siete nuevos o modificados. 83 archivos no documentales de la base R028 coinciden por Git; documentación remota preservada. Pruebas offline page.set_content, no HTTP real ni evaluación independiente. Despliegue R029 pendiente al corte.
