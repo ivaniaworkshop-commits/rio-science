@@ -1,0 +1,21 @@
+from pathlib import Path
+import json
+from playwright.sync_api import sync_playwright,expect
+root=Path(__file__).resolve().parents[1]
+with sync_playwright() as p:
+ b=p.chromium.launch(executable_path='/usr/bin/chromium',headless=True,args=['--no-sandbox'])
+ page=b.new_page(offline=True,accept_downloads=True,viewport={'width':1280,'height':900});page.set_default_timeout(8000);errors=[];page.on('pageerror',lambda e:errors.append(str(e)));page.set_content((root/'index.html').read_text())
+ page.locator('[data-area="learn"]').click();page.locator('#collab-panel > summary').click();page.locator('#collab-graph').select_option('observational');science=page.evaluate('JSON.stringify(s)')
+ rows=[{'id':k+str(i),'group':k,'outcome':v} for k,vs in [('A',[1,0,1]),('B',[0,1,0])] for i,v in enumerate(vs)]
+ page.locator('#observational-records').fill(json.dumps(rows));page.locator('#observational-apply').click()
+ for id,v in [('V01','COMPARE_RATES'),('V03','A0,A1,A2,B0,B1,B2')]:
+  page.locator('#collab-answer-'+id).fill(v);page.locator('[data-collab-submit="'+id+'"]').click()
+ data=page.evaluate('''()=>{const C=RioCollaboration,j=g=>JSON.stringify(g.report()),sub=(g,id,a)=>g.submit(id,a,g.report().tasks.find(t=>t.id===id).token),i=C.createInstrument(),m=C.createComparison();for(const [id,a] of [['W01','2:0,4:1,6:2,8:3'],['W02','1,0,1,0,1,0'],['W03','3,1,2,0'],['W06','3,3,0'],['W07','0,1,0']])sub(i,id,a);m.reviseValues('A',[1,0,1],1);m.reviseValues('B',[0,1,0],1);const first=JSON.stringify(C.queryBridge('LOOKUP_MEMBERSHIP_TO_INTEGER_SUM/1',j(m),j(i))),pending=j(m);sub(m,'U01','2');sub(m,'U02','1');return {first,pending,middle:j(m)}}''')
+ before=page.evaluate('JSON.stringify(collab.report())');page.locator('#bridge-panel > summary').click();expect(page.locator('#bridge-kind')).to_have_value('INTEGER_BINARY_SUMS_TO_OBS_COUNTS/1');page.locator('#bridge-json').fill(data['middle']);page.locator('#bridge-query').click();expect(page.locator('#bridge-results')).to_contain_text('2,0,3,1,0,3');assert page.evaluate('JSON.stringify(collab.report())')==before;print('PASS observational target bridge produces descriptive count tuple without acceptance',flush=True)
+ page.locator('#bridge-chain-panel > summary').click();page.locator('#chain-first').fill(data['first']);page.locator('#chain-middle').fill(data['pending']);page.locator('#chain-query').click();expect(page.locator('#chain-message')).to_contain_text('rechazada');assert page.evaluate('JSON.stringify(collab.report())')==before;print('PASS chain rejects intermediate proposal without acceptance',flush=True)
+ page.locator('#chain-middle').fill(data['middle']);page.locator('#chain-query').click();expect(page.locator('#chain-results')).to_contain_text('V04 · 2,0,3,1,0,3');expect(page.locator('#chain-results')).to_contain_text('V05 · 2,0,3,1,0,3');assert page.locator('#collab-answer-V04').input_value()=='';assert page.evaluate('JSON.stringify(collab.report())')==before;print('PASS chain composition read-only with two replayed intermediate acceptances',flush=True)
+ with page.expect_download() as d:page.locator('#chain-export').click()
+ saved=Path(d.value.path()).read_text();assert page.evaluate('(x)=>JSON.stringify(RioCollaboration.verifyBridgeChain(x))===x',saved);print('PASS composed receipt exported and replayed byte-exact',flush=True)
+ page.locator('#chain-first').fill('{}');expect(page.locator('#chain-results')).to_be_empty();page.locator('#chain-query').click();expect(page.locator('#chain-message')).to_contain_text('rechazada');assert page.evaluate('JSON.stringify(s)')==science and page.evaluate('JSON.stringify(collab.report())')==before;print('PASS malformed receipt rejected and prior results cleared',flush=True)
+ page.locator('#guide-language').select_option('en');page.set_viewport_size({'width':390,'height':844});panel=page.locator('#bridge-chain-panel');panel.locator('summary').click() if not panel.evaluate('e=>e.open') else None;page.locator('#chain-first').fill(data['first']);page.locator('#chain-middle').fill(data['middle']);page.locator('#chain-query').click();expect(page.locator('#chain-message')).to_contain_text('Chain revalidated');assert page.evaluate('document.documentElement.scrollWidth<=innerWidth');assert not errors,errors;print('PASS English mobile chain and isolated scientific dossier',flush=True)
+ b.close()

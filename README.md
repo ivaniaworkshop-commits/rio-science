@@ -215,3 +215,8 @@ En Aprender → Misión colaborativa por contratos → Comparación de dos fuent
 ## R030 — Catálogo de puentes semánticos
 
 En Aprender → Misión colaborativa por contratos → Comparación de dos fuentes → Transferencia entre misiones, selecciona uno de los dos puentes registrados y pega la traza de la misión de origen correspondiente. Consulta el puente y exporta su recibo. Introduce manualmente el valor propuesto y entrega bajo el contrato vigente. No se aceptan transformaciones ejecutables importadas. No introducir datos personales.
+
+
+## R031 — Composición verificable de puentes
+
+El catálogo incorpora INTEGER_BINARY_SUMS_TO_OBS_COUNTS/1 y la composición fija instrumento → comparación → observación. Utiliza trazas exportadas y aceptaciones intermedias explícitas; verifica el recibo compuesto. Los registros observacionales deben existir previamente y ser binarios completos, con vectores ordenados iguales. No se crean observaciones. No introducir datos personales.
