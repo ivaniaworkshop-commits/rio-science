@@ -139,3 +139,8 @@ Base R021 2f3ef896bed092c61db47b13149905e7a05cce17, despliegue SUCCESS. 16 contr
 ## R023 — Índice de experiencias científicas
 
 Base R022 34786e91d9be99c29ae7e8b74b7cab0162d29aa2, despliegue SUCCESS. 258 pruebas deterministas, 29 scripts Chromium exit 0, 134 etiquetas PASS; 392 controles. Siete trazas de 500 eventos ocuparon 947868 caracteres; la octava se rechazó atómicamente. Exportación e importación BYTE_EXACT en página nueva. HTML SHA-256 0dd8f55a51a251c818f5e588896b48438558015ae1f5d4b4546263e04e5cb578. Regresión offline page.set_content; no verificación HTTP ni evaluación independiente. Se recuperaron dos pruebas históricas y los 71 archivos no documentales de R022 coinciden. El parche reproduce siete archivos; la primera preparación de reconstrucción omitió ejemplos/iris, se corrigió y se verificó de nuevo. Despliegue R023 pendiente al corte.
+
+
+## R024 — Genealogía de reutilización
+
+Base R023 5bb42de98c2678fb2ccd96fc1381c3348f06fe9b, despliegue SUCCESS. 14 controles deterministas y 7 grupos de navegador nuevos. Regresión: 272 pruebas deterministas, 30 scripts Chromium exit 0, 141 etiquetas PASS; 413 controles. SHA-256 HTML 81c2521e8b6e6faf6809460f0c5471eefc98ed5b4db386059e866be5f3a93162. Se verificó reconstrucción exacta de siete archivos desde el parche. Los 73 archivos no documentales de la base coinciden con R023; se conservan los documentos remotos. Pruebas offline page.set_content, sin verificación HTTP ni evaluación humana independiente. Despliegue R024 pendiente al corte.

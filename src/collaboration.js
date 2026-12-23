@@ -120,12 +120,13 @@ function equalReport(a,b,depth=0){
  const ak=Object.keys(a),bk=Object.keys(b);
  return ak.length===bk.length&&ak.every(k=>Object.hasOwn(b,k)&&equalReport(a[k],b[k],depth+1));
 }
-function restore(text){
+function replay(text,stop){
  if(typeof text!=='string'||text.length>1000000)throw Error('Invalid session size');
  const saved=JSON.parse(text),factories={parity:create,comparison:createComparison,observational:createObservational,instrument:createInstrument};
  if(!saved||saved.schema!=='rio-collaboration/2'||!Object.hasOwn(factories,saved.graphId)||!Array.isArray(saved.trace)||saved.trace.length>500)throw Error('Unsupported session');
  const engine=factories[saved.graphId]();
- for(const ev of saved.trace){
+ if(stop!==undefined&&(!Number.isInteger(stop)||stop<0||stop>saved.trace.length))throw Error('Invalid replay prefix');
+ for(const ev of saved.trace.slice(0,stop===undefined?saved.trace.length:stop)){
   if(!ev||typeof ev!=='object'||Array.isArray(ev))throw Error('Invalid event');
   const before=engine.report();
   if(ev.event==='SOURCE_REVISION'){
@@ -146,9 +147,10 @@ function restore(text){
   const after=engine.report();
   if(after.trace.length!==before.trace.length+1||!equalReport(after.trace.at(-1),ev))throw Error('Event replay mismatch');
  }
- if(!equalReport(engine.report(),saved))throw Error('Session replay mismatch');
+ if(stop===undefined&&!equalReport(engine.report(),saved))throw Error('Session replay mismatch');
  return engine;
 }
+function restore(text){return replay(text);}
 // R022: memory proposals compare replay-validated local contract inputs, not revision IDs.
 // Both reports must reproduce from a trusted built-in genesis. No acceptance is copied.
 function memory(targetText,archiveText,targets){
@@ -198,7 +200,7 @@ function createExperienceIndex(){
   for(const r of matches){const result=memoryReports(live,r.trace,targets);for(const t of result.tasks)if(t.decision==='PROPOSE_DRAFT')proposals.push({...t,experienceId:r.id});}
   return {schema:'rio-experience-query/1',graphId,examined:matches.length,excluded:records.length-matches.length,proposals};
  }
- return {add,catalog,query,export:()=>JSON.stringify(snapshot())};
+ return {add,catalog,query,trace(id){const r=records.find(x=>x.id===id);if(!r)throw Error('Unknown experience');return JSON.stringify(r.trace);},export:()=>JSON.stringify(snapshot())};
 }
 function importExperienceIndex(text){
  if(typeof text!=='string'||text.length>INDEX_LIMIT)throw Error('Invalid index size');
@@ -209,5 +211,51 @@ function importExperienceIndex(text){
  if(!equalReport(JSON.parse(next.export()),saved))throw Error('Index replay mismatch');
  return next;
 }
-return {create,createGraph,createComparison,createObservational,createInstrument,parseComparison,parseObservational,restore,memory,createExperienceIndex,importExperienceIndex};})();
+// R024: portable reuse genealogy. A declared copy is not proof of authorship.
+// Retain the entire validated origin instead of depending on an index-local ID.
+function captureReuse(targetText,archiveText,taskId,experienceId=null){
+ const live=restore(targetText),archive=restore(archiveText).report();
+ if(experienceId!==null&&(typeof experienceId!=='string'||!/^E[0-9]{3}$/.test(experienceId)))throw Error('Invalid experience label');
+ const proposal=memoryReports(live,archive,[taskId]).tasks.find(t=>t.id===taskId);
+ if(proposal?.decision!=='PROPOSE_DRAFT')throw Error('Incompatible reuse');
+ return {target:live.report(),archive,taskId,experienceId};
+}
+function deriveLink(sessionText,archive,taskId,experienceId,copyCount,submissionIndex){
+ if(!Number.isInteger(copyCount)||!Number.isInteger(submissionIndex)||copyCount<0||submissionIndex<copyCount)throw Error('Invalid genealogy position');
+ const copiedAt=replay(sessionText,copyCount),before=replay(sessionText,submissionIndex),full=JSON.parse(sessionText);
+ const p=memoryReports(copiedAt,archive,[taskId]).tasks.find(t=>t.id===taskId),t=before.report().tasks.find(t=>t.id===taskId),event=full.trace[submissionIndex];
+ if(p?.decision!=='PROPOSE_DRAFT'||!t||t.token!==p.targetToken||t.status==='ACCEPTED'||event?.event!=='SUBMISSION'||event.id!==taskId||event.reason==='STALE_INPUT'||event.reason==='DEPENDENCY_BLOCKED')throw Error('Genealogy contract changed');
+ if(experienceId!==null&&(typeof experienceId!=='string'||!/^E[0-9]{3}$/.test(experienceId)))throw Error('Invalid experience label');
+ return {taskId,experienceId,copyCount,submissionIndex,archiveRevision:p.archiveRevision,sourceAnswer:p.answer,submittedAnswer:event.answer,relation:event.answer===p.answer?'COPIED':'MODIFIED',accepted:event.accepted,acceptedRevision:event.accepted?event.revision:null};
+}
+function recordReuse(capture,sessionText){
+ const final=restore(sessionText).report(),n=final.trace.length-1,copyCount=capture.target.trace.length;
+ if(!equalReport(replay(sessionText,copyCount).report(),capture.target))throw Error('Different target history');
+ const archive=restore(JSON.stringify(capture.archive)).report();
+ return {archive,link:deriveLink(sessionText,archive,capture.taskId,capture.experienceId,copyCount,n)};
+}
+// Bundle deduplicates identical archived reports; links never depend on the mutable index.
+function genealogyBundle(sessionText,records){
+ const session=restore(sessionText).report(),archives=[],links=[];
+ if(!Array.isArray(records)||records.length>32)throw Error('Genealogy link limit');
+ for(const r of records){
+  const archive=restore(JSON.stringify(r.archive)).report(),l=r.link;
+  const expected=deriveLink(sessionText,archive,l.taskId,l.experienceId,l.copyCount,l.submissionIndex);
+  if(!equalReport(expected,l)||links.some(x=>x.submissionIndex===l.submissionIndex))throw Error('Invalid genealogy link');
+  let origin=archives.findIndex(a=>equalReport(a,archive));if(origin<0){origin=archives.length;archives.push(archive);}
+  links.push({...expected,origin});
+ }
+ const text=JSON.stringify({schema:'rio-reuse-genealogy/1',session,archives,links});
+ if(text.length>1000000)throw Error('Genealogy size limit');return text;
+}
+function importGenealogy(text){
+ if(typeof text!=='string'||text.length>1000000)throw Error('Invalid genealogy size');
+ const saved=JSON.parse(text);
+ if(!saved||saved.schema!=='rio-reuse-genealogy/1'||!Array.isArray(saved.links)||!Array.isArray(saved.archives)||saved.links.length>32||saved.archives.length>32)throw Error('Invalid genealogy');
+ const records=saved.links.map(({origin,...link})=>{if(!Number.isInteger(origin)||!saved.archives[origin])throw Error('Missing archive');return {archive:saved.archives[origin],link};});
+ const sessionText=JSON.stringify(saved.session),canonical=genealogyBundle(sessionText,records);
+ if(!equalReport(JSON.parse(canonical),saved))throw Error('Genealogy replay mismatch');
+ return {engine:restore(sessionText),records:clone(records)};
+}
+return {create,createGraph,createComparison,createObservational,createInstrument,parseComparison,parseObservational,restore,memory,createExperienceIndex,importExperienceIndex,captureReuse,recordReuse,genealogyBundle,importGenealogy};})();
 if(typeof module!=='undefined'&&module.exports)module.exports=RioCollaboration;

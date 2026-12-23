@@ -472,3 +472,8 @@ En Aprender → Misión colaborativa por contratos → Recuperar sesión exporta
 ## R023 — Índice de experiencias científicas
 
 En Aprender → Misión colaborativa por contratos → Índice de experiencias, archiva la sesión actual o añade una traza anterior. Busca por objetivo y copia explícitamente una propuesta compatible a un borrador vacío; entrega para validar. Exporta el índice JSON y revalídalo al importarlo en una página nueva. No hay persistencia automática. Máximo 12 experiencias, 500 eventos por traza y un millón de caracteres en total. No introducir datos personales.
+
+
+## R024 — Genealogía de reutilización
+
+En Aprender → Misión colaborativa por contratos, utiliza una propuesta de memoria o del índice y entrega explícitamente. La procedencia inmediata se registra en el panel Genealogía de reutilización, incluso para intentos rechazados; COPIED significa coincidencia de respuesta normalizada y MODIFIED indica diferencia. Exporta sesión y genealogía para conservar los enlaces y revalidarlos al recuperar. Las trazas simples siguen siendo compatibles, pero no incluyen genealogía. Máximo 32 enlaces y un millón de caracteres, con trazas de hasta 500 eventos. No introducir datos personales.

@@ -151,3 +151,8 @@ Consulta de memoria, rechazo de procedencia incompatible, copia explícita a bor
 ## R023 — Índice de experiencias científicas
 
 Añade índice de experiencias, importación transaccional, exportación manual y búsqueda de borradores compatibles. 15 pruebas deterministas y seis grupos de navegador nuevos.
+
+
+## R024 — Genealogía de reutilización
+
+Genealogía local de reutilización, distinción COPIED/MODIFIED y aceptación/rechazo, exportación e importación revalidada; 14 controles deterministas y siete de navegador nuevos.

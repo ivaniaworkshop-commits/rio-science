@@ -82,3 +82,8 @@ Memoria conservadora por compatibilidad de entradas y cierre transitivo: propues
 ## R023 — Índice de experiencias científicas
 
 Índice rio-experience-index/1: conserva trazas completas revalidadas, deduplica reportes estructuralmente iguales y conserva historiales distintos aunque los resultados coincidan. Las propuestas están limitadas a misión, objetivo y entradas transitivas compatibles. IDs locales no autentican procedencia ni independencia; no se heredan aceptaciones ni se conserva todavía el vínculo persistente entre borrador reutilizado y aceptación. 20 roles y 26 contratos sin cambios.
+
+
+## R024 — Genealogía de reutilización
+
+La genealogía registra el origen al copiar y verifica el prefijo y contrato al entregar. El paquete rio-reuse-genealogy/1 incluye sesión, orígenes completos deduplicados y enlaces; el índice puede reemplazarse sin perder el origen inmediato. No autentica autoría ni demuestra descubrimiento o independencia. Los borradores no entregados son volátiles, no se conserva una cadena transgeneracional completa; si falla registrar el enlace, se avisa sin revocar la entrega científica. 20 roles y 26 contratos sin cambios.
