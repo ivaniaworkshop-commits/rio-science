@@ -349,5 +349,34 @@ function forestSearch(targetText,text,targets){
  return {schema:'rio-forest-search/1',graphId:r.graphId,examined:f.nodes.length-excluded,excluded,proposals,independence:'UNKNOWN'};
 }
 function captureForest(targetText,text,taskId,origin){const f=parseForest(text);if(!Number.isInteger(origin)||origin<0||origin>=f.nodes.length)throw Error('Invalid forest origin');return captureAncestry(targetText,JSON.stringify(ancestrySubgraph(f.nodes,origin)),taskId);}
-return {create,createGraph,createComparison,createObservational,createInstrument,parseComparison,parseObservational,restore,memory,createExperienceIndex,importExperienceIndex,captureReuse,recordReuse,genealogyBundle,importGenealogy,ancestryBundle,importAncestry,ancestryQuery,ancestrySearch,captureAncestry,mergeAncestries,forestSummary,forestSearch,captureForest};})();
+// R028: reconcile current results, context and trace extension as separate axes.
+function forestReconcile(text){
+ const f=parseForest(text),pairs=[];
+ const value=(r,k)=>r.graphId==='parity'&&k==='corpus'?r.sources:r.sources[k].value;
+ const allValues=r=>r.graphId==='parity'?r.sources:Object.fromEntries(Object.entries(r.sources).map(([k,v])=>[k,v.value]));
+ const prefix=(a,b)=>a.trace.length<b.trace.length&&a.trace.every((e,i)=>equalReport(e,b.trace[i]));
+ for(let i=0;i<f.roots.length;i++)for(let j=i+1;j<f.roots.length;j++){
+  const roots=[f.roots[i],f.roots[j]],a=f.nodes[roots[0]].session,b=f.nodes[roots[1]].session;
+  if(a.graphId!==b.graphId){pairs.push({roots,missions:[a.graphId,b.graphId],coverage:'COMPARABILITY_UNKNOWN',traceRelation:'NOT_COMPARED',tasks:[]});continue;}
+  const extension=prefix(a,b)?1:prefix(b,a)?0:null,traceRelation=extension===null?(equalReport(a.trace,b.trace)?'EQUAL_TRACE':'NO_PREFIX_RELATION'):extension===1?'RIGHT_EXTENDS_LEFT':'LEFT_EXTENDS_RIGHT';
+  const am=new Map(a.tasks.map(t=>[t.id,t])),bm=new Map(b.tasks.map(t=>[t.id,t])),memo=new Map();
+  function footprint(id){if(!memo.has(id)){const t=am.get(id);memo.set(id,[...new Set([...t.sourceKeys,...t.deps.flatMap(footprint)])].sort());}return memo.get(id);}
+  const tasks=[];let left=0,right=0,overlap=0;
+  for(const t of a.tasks){const u=bm.get(t.id),keys=footprint(t.id),differentSources=keys.filter(k=>!equalReport(value(a,k),value(b,k))),context=differentSources.length?'DIFFERENT_INPUTS':'EQUAL_INPUTS';
+   const x=t.status==='ACCEPTED',y=u.status==='ACCEPTED';if(x&&y)overlap++;else if(x)left++;else if(y)right++;
+   const answers=[x?t.last.answer:null,y?u.last.answer:null],answerRelation=x&&y?(answers[0]===answers[1]?'EQUAL':'DIFFERENT'):'NOT_COMPARABLE';
+   let relation=!x&&!y?'NO_CURRENT_RESULTS':x&&!y?'ONLY_LEFT_CURRENT':!x&&y?'ONLY_RIGHT_CURRENT':context==='DIFFERENT_INPUTS'?'CONTEXT_DIFFERS':answerRelation==='EQUAL'?'EQUIVALENT_CONTRACT_RESULT':'INVARIANT_CONFLICT';
+   let revision=null;
+   if(x&&y&&extension!==null){const earlier=extension===1?a:b,later=extension===1?b:a,old=extension===1?t:u,next=extension===1?u:t;const invalidations=later.trace.slice(earlier.trace.length).map((e,k)=>({e,index:k+earlier.trace.length})).filter(({e})=>e.event==='SOURCE_REVISION'&&e.invalidated.includes(t.id)).map(({index})=>index);
+    if(invalidations.length&&next.last.revision!==old.last.revision){revision={earlier:roots[1-extension],later:roots[extension],invalidations,previousRevision:old.last.revision,currentRevision:next.last.revision};if(relation!=='INVARIANT_CONFLICT')relation='SUPERSESSION_IN_REPLAY';}
+   }
+   tasks.push({taskId:t.id,context,differentSources,answers,answerRelation,relation,revision});
+  }
+  const sameMissionInputs=equalReport(allValues(a),allValues(b));
+  const coverage=sameMissionInputs&&left&&right?'COMPLEMENTARY_COVERAGE':sameMissionInputs?'SHARED_CONTEXT':'DIFFERENT_MISSION_INPUTS';
+  pairs.push({roots,missions:[a.graphId,b.graphId],coverage,traceRelation,counts:{left,right,overlap},tasks});
+ }
+ return {schema:'rio-forest-reconciliation/1',pairs,independence:'UNKNOWN',limitation:'Contract-local comparison of replayed inputs, current outputs and recorded trace prefixes. No real source identity, authorship, scientific contradiction or authority established. Complementary coverage is not evidence independence. Supersession in replay is not cross-investigation authority.'};
+}
+return {create,createGraph,createComparison,createObservational,createInstrument,parseComparison,parseObservational,restore,memory,createExperienceIndex,importExperienceIndex,captureReuse,recordReuse,genealogyBundle,importGenealogy,ancestryBundle,importAncestry,ancestryQuery,ancestrySearch,captureAncestry,mergeAncestries,forestSummary,forestSearch,captureForest,forestReconcile};})();
 if(typeof module!=='undefined'&&module.exports)module.exports=RioCollaboration;
