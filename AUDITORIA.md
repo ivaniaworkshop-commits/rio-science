@@ -199,3 +199,8 @@ Base R033 887c3c58241af5364e8c9551636acb5a6db92506, despliegue SUCCESS observado
 ## R035 — Valor de auditoría en rutas semánticas
 
 Base R034 2a98a0b0eed3eaa2e05ad1a5c852a8eaa993406e, despliegue SUCCESS observado. Regresión: 426 deterministas (excluye resumen), 41 scripts Chromium exit 0, 201 etiquetas de navegador; 627 controles. 13 pruebas deterministas y seis controles de navegador nuevos, incluidos 101 pesos enteros. Corrección R034: seis etiquetas PASS: de transfer_browser.py no contadas por el patrón PASS seguido de espacio; 195 controles de navegador y 608 totales, delta R035 +19. Criterio PASS o PASS: al inicio de línea, sin resúmenes. HTML SHA-256 2a2668a05b7f3193983d5da84b363cfd5ba5c6b86ec1805d5ca6f778f13fa31f. Reconstrucción exacta 103 archivos locales, siete modificados/nuevos. 95 archivos no documentales de la base coinciden por Git; documentación remota preservada. Pruebas offline page.set_content; no HTTP real ni evaluación humana independiente. Despliegue R035 pendiente al corte.
+
+
+## R036 — Valor marginal del conocimiento
+
+Base R035 b0a0f9739040de994e09d55d30921c1daac8c7e3, despliegue SUCCESS observado. Regresión: 441 deterministas (excluye resumen), 42 scripts Chromium exit 0, 206 etiquetas de navegador; 647 controles. 15 pruebas deterministas y cinco controles de navegador nuevos, incremento +20 respecto a R035 (627). HTML SHA-256 6a3dc04a2751795d5c60b189b16c4d0b0f7e28b402f0063a9b97fc2b85f3b015. Reconstrucción exacta 105 archivos locales, siete modificados/nuevos. Los 97 archivos no documentales de la base coinciden por Git; documentación remota preservada. Pruebas offline page.set_content; no HTTP real ni evaluación humana independiente. Despliegue R036 pendiente al corte.

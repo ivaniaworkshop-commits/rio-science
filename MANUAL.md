@@ -532,3 +532,8 @@ En Aprender → Misión colaborativa por contratos → Calculadora de rutas sem�
 ## R035 — Valor de auditoría en rutas semánticas
 
 En Aprender → Misión colaborativa por contratos → Calculadora de rutas semánticas, consulta trazas y recibo, ajusta el peso de auditoría (entero 0–100) y pulsa Comparar valor de auditoría. El Pareto anterior se conserva. No introduce aceptaciones ni modifica la investigación. No introducir datos personales.
+
+
+## R036 — Valor marginal del conocimiento
+
+En Aprender → Misión colaborativa por contratos → Valor marginal del conocimiento, pega un array explícito de hasta 12 trazas completas de referencia. Usa [] sólo para una base deliberadamente vacía. Opcionalmente aporta un recibo de puente previo. Pulsa Calcular valor marginal. Para medir incrementos sucesivos, actualiza explícitamente la base con las unidades vigentes; no existe ledger automático. No introducir datos personales.
