@@ -595,11 +595,12 @@ function semanticRouteValue(source,target,traces={},firstReceipt=null,weights=CO
  const recommendations=valueFrontiers.length===1&&!classified.some(r=>r.cost.eligibility==='NO_NEW_TRANSFER_REQUIRED')?candidates.filter(r=>r.information.netCost===min).map(r=>r.bridges):[];
  return {...plan,schema:'rio-semantic-route-value/1',routes:classified,auditWeight,valueFrontiers,recommendations,limitation:'Minimize D,V,P,R and maximize A: distinct replayed intermediate contract links. A counts existing recorded audit coverage, not new acceptance, independent evidence, learning, or information entropy. Net cost is normative; prior four-dimensional Pareto remains separate. No execution.'};
 }
-function knowledgeUnits(r){
+function knowledgeFootprints(r){
   const tasks=new Map(r.tasks.map(t=>[t.id,t])),memo=new Map();
   function footprint(id){if(!memo.has(id)){const t=tasks.get(id);memo.set(id,[...new Set([...t.sourceKeys,...t.deps.flatMap(footprint)])].sort());}return memo.get(id);}
-  return r.tasks.filter(t=>t.status==='ACCEPTED').map(t=>({mission:r.graphId,taskId:t.id,sources:Object.fromEntries(footprint(t.id).map(k=>[k,r.graphId==='parity'&&k==='corpus'?r.sources:r.sources[k].value])),answer:t.last.answer}));
+  return r.tasks.map(t=>({mission:r.graphId,taskId:t.id,sources:Object.fromEntries(footprint(t.id).map(k=>[k,r.graphId==='parity'&&k==='corpus'?r.sources:r.sources[k].value]))}));
  }
+function knowledgeUnits(r){return knowledgeFootprints(r).filter((u,i)=>r.tasks[i].status==='ACCEPTED').map(u=>({...u,answer:r.tasks.find(t=>t.id===u.taskId).last.answer}));}
 // R036: marginal knowledge is relative to an explicit, replayed baseline, not global novelty.
 function knowledgeDelta(baselineText,currentText,receiptText=null){
  if(typeof baselineText!=='string'||typeof currentText!=='string'||(receiptText!==null&&typeof receiptText!=='string')||baselineText.length+currentText.length+(receiptText?.length||0)>INDEX_LIMIT)throw Error('Knowledge evidence limit');
@@ -620,7 +621,21 @@ function knowledgeDelta(baselineText,currentText,receiptText=null){
 // R037: explicit append-only checkpoints; historical identity is not current validity.
 const LEDGER_SCHEMA='rio-knowledge-ledger/1';
 function createKnowledgeLedger(){
- let entries=[],known=[],heads=new Map(),deltas=[];
+ let entries=[],known=[],heads=new Map(),deltas=[],index=new Map(),currentIndex=new Map();
+ // R038: keys preserve array order and object structural equality. No hash collision shortcut.
+ const stable=x=>x===null||typeof x!=='object'?JSON.stringify(x):Array.isArray(x)?'['+x.map(stable).join(',')+']':'{'+Object.keys(x).sort().map(k=>JSON.stringify(k)+':'+stable(x[k])).join(',')+'}';
+ const key=u=>stable({mission:u.mission,taskId:u.taskId,sources:u.sources});
+ function refreshIndex(){index=new Map();currentIndex=new Map();for(const item of known){const k=key(item.unit);if(!index.has(k))index.set(k,[]);index.get(k).push(item);}for(const [track,h] of heads)for(const u of h.units){const k=stable(u);if(!currentIndex.has(k))currentIndex.set(k,[]);currentIndex.get(k).push(track);}}
+ function query(text,targets){
+  const live=restore(text),r=live.report(),required=new Set(live.plan(targets===undefined?r.tasks.map(t=>t.id):targets).required),proposals=[],decisions=[],cache=new Map();let lookups=0,candidates=0,replays=0;
+  function archive(item){const f=item.firstSeen,k=f.checkpoint+':'+f.eventIndex;if(!cache.has(k)){const saved=entries[f.checkpoint-1];if(saved.track!==f.track)throw Error('Ledger origin mismatch');cache.set(k,replay(JSON.stringify(saved.trace),f.eventIndex+1).report());replays++;}return cache.get(k);}
+  for(const [i,u] of knowledgeFootprints(r).entries()){const t=r.tasks[i];let decision=!required.has(t.id)?'OUT_OF_SCOPE':t.status==='ACCEPTED'?'CURRENT':t.status==='BLOCKED'?'BLOCKED':'NO_COMPATIBLE_UNIT';
+   if(decision==='NO_COMPATIBLE_UNIT'){lookups++;for(const item of index.get(key(u))??[]){candidates++;const a=archive(item),p=memoryReports(live,a,[t.id]).tasks.find(x=>x.id===t.id);if(p?.decision!=='PROPOSE_DRAFT'||p.answer!==item.unit.answer)continue;const currentTracks=currentIndex.get(stable(item.unit))??[];proposals.push({id:t.id,answer:p.answer,targetToken:p.targetToken,firstSeen:item.firstSeen,currentTracks,state:currentTracks.length?'LEDGER_CURRENT':'HISTORICAL_ONLY'});decision='PROPOSE_DRAFT';}}
+   decisions.push({id:t.id,decision});}
+  return clone({schema:'rio-ledger-query/1',mission:r.graphId,decisions,proposals,work:{indexLookups:lookups,candidateChecks:candidates,originPrefixReplays:replays,historicalUnique:known.length},newAcceptances:0,independence:'UNKNOWN'});
+ }
+ function capture(text,proposal){const q=query(text,[proposal.id]),p=q.proposals.find(x=>equalReport(x,proposal));if(!p)throw Error('Stale ledger proposal');const f=p.firstSeen,a=replay(JSON.stringify(entries[f.checkpoint-1].trace),f.eventIndex+1).report();return captureReuse(text,JSON.stringify(a),p.id);}
+
  const encode=(es=entries)=>JSON.stringify({schema:LEDGER_SCHEMA,entries:es});
  const summary=()=>{const current=[];for(const [track,h] of heads)for(const u of h.units){let x=current.find(v=>equalReport(v.unit,u));if(!x){x={unit:u,tracks:[]};current.push(x);}x.tracks.push(track);}
   const rows=known.map(k=>({...k,currentTracks:current.find(x=>equalReport(x.unit,k.unit))?.tracks??[]}));
@@ -648,9 +663,9 @@ function createKnowledgeLedger(){
   const conflicts=[];for(const item of fresh)for(const other of nextKnown){const a=item.unit,b=other.unit;if(a.mission===b.mission&&a.taskId===b.taskId&&equalReport(a.sources,b.sources)&&a.answer!==b.answer)conflicts.push({mission:a.mission,taskId:a.taskId,classification:'INVARIANT_CONFLICT'});}
   if(conflicts.length)throw Error('Ledger invariant conflict');
   const delta={status:'APPENDED',track,checkpoint:entries.length+1,newUnits:fresh.length,recoveredCurrent:recovered,retainedCurrent:retained,removedCurrent:removed,invalidations,distinctNewlyCurrent:observed.filter((u,i)=>observed.findIndex(x=>equalReport(x,u))===i).length,scientificNovelty:null};
-  entries=proposed;known=nextKnown;heads.set(track,{report:r,units:current});deltas.push(delta);return clone(delta);
+  entries=proposed;known=nextKnown;heads.set(track,{report:r,units:current});deltas.push(delta);refreshIndex();return clone(delta);
  }
- return {append,summary,export:()=>encode()};
+ return {append,summary,query,capture,export:()=>encode()};
 }
 function importKnowledgeLedger(text){
  if(typeof text!=='string'||text.length>INDEX_LIMIT)throw Error('Ledger size limit');const data=JSON.parse(text);
