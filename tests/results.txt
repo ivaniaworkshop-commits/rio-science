@@ -370,7 +370,25 @@ PASS invalid inputs and limits rejected
 PASS query read-only and deterministic
 13 forest checks passed
 
-SHA-256 index.html: eeb9466e0cd994fdc50f0d9dd4aa4544cb9fa81f142c2da7eaef3de2bcb1126f
+=== node tests/reconciliation.test.cjs ===
+PASS complementary coverage only for exclusive current tasks in identical mission inputs
+PASS same context and equivalent result do not merge histories
+PASS equal numeric answer with different source is not equivalent
+PASS transitive sources differentiate equal derived sum
+PASS trace extension records supersession only after invalidation and reacceptance
+PASS reverse input preserves supersession direction
+PASS reverted input remains historical supersession with equal answer
+PASS stale acceptance not counted as current
+PASS unrelated source revision does not supersede valid branch
+PASS different inputs do not qualify complementary coverage
+PASS mixed missions comparability unknown
+PASS parity source representation supported
+PASS identical trace with different genealogy stays separate
+PASS altered accepted result fails before semantic comparison
+PASS maximum root pairs deterministic and read-only
+15 reconciliation checks passed
+
+SHA-256 index.html: 20a7db68755156e76137a03ace14e0d10a0a1558f9fe716abeb368a83a495dc9
 PASS suite completa seleccionada
 
 
@@ -545,6 +563,12 @@ PASS Chromium: exportación de selección, justificación y orientaciones
 PASS Chromium: readback de perfiles sobre expediente Iris
 PASS Chromium: rechazo de perfil inválido sin sobrescribir expediente
 PASS Chromium: vista móvil y ausencia de errores JS
+
+=== reconciliation_browser (exit 0) ===
+PASS semantic reconciliation displays complementary coverage and recorded supersession
+PASS semantic report export preserves trace direction and invalidation evidence
+PASS invalid forest clears stale results and preserves both sessions
+PASS English and mobile semantic report without JS errors
 
 === refutation_browser (exit 0) ===
 PASS Chromium: contraste nuevo UNKNOWN y rama independiente intacta

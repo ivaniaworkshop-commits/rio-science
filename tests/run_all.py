@@ -2,7 +2,7 @@
 from pathlib import Path
 import subprocess, sys, hashlib
 root=Path(__file__).resolve().parents[1]
-commands=[[sys.executable,'build.py'],['node','tests/core.test.cjs'],['node','tests/training.test.cjs'],['node','tests/missions.test.cjs'],['node','tests/collaboration.test.cjs'],['node','tests/graph.test.cjs'],['node','tests/planner.test.cjs'],['node','tests/guild.test.cjs'],['node','tests/observational.test.cjs'],['node','tests/instrument.test.cjs'],['node','tests/comparison_input.test.cjs'],['node','tests/observational_input.test.cjs'],['node','tests/restore.test.cjs'],['node','tests/memory.test.cjs'],['node','tests/experience.test.cjs'],['node','tests/genealogy.test.cjs'],['node','tests/ancestry.test.cjs'],['node','tests/ancestry_search.test.cjs'],['node','tests/forest.test.cjs']]
+commands=[[sys.executable,'build.py'],['node','tests/core.test.cjs'],['node','tests/training.test.cjs'],['node','tests/missions.test.cjs'],['node','tests/collaboration.test.cjs'],['node','tests/graph.test.cjs'],['node','tests/planner.test.cjs'],['node','tests/guild.test.cjs'],['node','tests/observational.test.cjs'],['node','tests/instrument.test.cjs'],['node','tests/comparison_input.test.cjs'],['node','tests/observational_input.test.cjs'],['node','tests/restore.test.cjs'],['node','tests/memory.test.cjs'],['node','tests/experience.test.cjs'],['node','tests/genealogy.test.cjs'],['node','tests/ancestry.test.cjs'],['node','tests/ancestry_search.test.cjs'],['node','tests/forest.test.cjs'],['node','tests/reconciliation.test.cjs']]
 if '--core-only' not in sys.argv:
     commands += [[sys.executable,str(p.relative_to(root))] for p in sorted((root/'tests').glob('*browser.py'))]
 for command in commands:

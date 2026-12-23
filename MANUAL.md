@@ -492,3 +492,8 @@ En Aprender → Misión colaborativa por contratos → Genealogía entre generac
 ## R027 — Conciliación de múltiples genealogías
 
 En Aprender → Misión colaborativa por contratos → Conciliar múltiples genealogías, pega un array JSON de paquetes multigeneracionales o un bosque exportado. Concilia y consulta el objetivo; inspecciona nodos compartidos, raíces y divergencias. Elige el origen registrado y copia a un borrador vacío; entrega explícitamente para validar. Exporta el bosque para conservarlo. Las divergencias necesitan contexto y no prueban contradicción. No introducir datos personales.
+
+
+## R028 — Reconciliación semántica
+
+En Aprender → Misión colaborativa por contratos → Conciliar múltiples genealogías, consulta un bosque validado. La sección Reconciliación semántica muestra pares de raíces y relaciones por tarea. Exporta reconciliación semántica para guardar el informe JSON separado del bosque. No introducir datos personales. No se transfieren aceptaciones ni se declara independencia.

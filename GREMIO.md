@@ -102,3 +102,8 @@ ancestrySearch conserva candidatos distintos aunque coincidan las respuestas. Re
 ## R027 — Conciliación de múltiples genealogías
 
 Bosque portable rio-reuse-forest/1: hasta 12 paquetes raíz, 64 nodos y 128 relaciones agregadas; un millón de caracteres, límites de sesión y profundidad R025. Deduplicación de nodos por sesión y enlaces remapeados, preservando raíces distintas. Consulta todos los nodos de misión compatible; una propuesta por nodo/tarea y raíces de pertenencia. Captura el subgrafo seleccionado. Divergencias entre respuestas aceptadas de raíces comparables por misión y contrato se marcan DIVERGENT_RESULTS_CONTEXT_REQUIRED, no contradicción; independencia UNKNOWN. Exportación manual, sin autoridad ni autenticación de fuentes. 20 roles y 26 contratos conservados.
+
+
+## R028 — Reconciliación semántica
+
+forestReconcile genera rio-forest-reconciliation/1: hasta 66 pares de 12 raíces. Separa entradas transitivas, respuestas vigentes y trayectoria. Complementariedad requiere tareas vigentes exclusivas en ambas raíces e igualdad de todas las entradas de misión. Igualdad contractual no prueba identidad real; contextos distintos se conservan aunque coincidan respuestas. Misiones distintas: comparabilidad desconocida. SUPERSESSION_IN_REPLAY requiere prefijo estricto, invalidación explícita y nueva aceptación vigente; no establece autoría ni autoridad entre investigaciones. INVARIANT_CONFLICT es una guarda no observada en trazas válidas. No fusiona ni acepta entregables. Independencia UNKNOWN. 20 roles y 26 contratos sin cambios.

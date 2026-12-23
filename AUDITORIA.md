@@ -159,3 +159,8 @@ Base R025 d8e4bbcaa46e486c2e3875b5a5f9f1af501a9f19, despliegue SUCCESS. Regresi�
 ## R027 — Conciliación de múltiples genealogías
 
 Base R026 b331bab1555ca218321ee800c663f8529071083b, despliegue SUCCESS. 313 pruebas deterministas, 33 scripts Chromium exit 0, 159 etiquetas PASS; 472 controles. Nuevas: 13 pruebas deterministas y seis grupos de navegador. HTML SHA-256 eeb9466e0cd994fdc50f0d9dd4aa4544cb9fa81f142c2da7eaef3de2bcb1126f. Dos raíces con un antecesor compartido: cuatro instancias iniciales, tres nodos únicos, dos relaciones; reducción de instancias 25%, no de bytes. Parche reconstruye siete archivos. Los 79 archivos no documentales de R026 coinciden por Git; documentos remotos conservados. Regresión offline page.set_content; no HTTP real ni evaluación independiente. Despliegue R027 pendiente al corte.
+
+
+## R028 — Reconciliación semántica
+
+Base R027 198449053542f47797eb977ee79a5630636c51c8, despliegue SUCCESS. 328 pruebas deterministas, 34 scripts Chromium exit 0, 163 etiquetas PASS; 491 controles. Nuevas: 15 deterministas y cuatro grupos de navegador. HTML SHA-256 20a7db68755156e76137a03ace14e0d10a0a1558f9fe716abeb368a83a495dc9. Parche reconstruye siete archivos; 81 archivos no documentales de la base coinciden por Git. Pruebas offline page.set_content, no HTTP real ni evaluación independiente. Despliegue R028 pendiente al corte.
