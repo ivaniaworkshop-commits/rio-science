@@ -204,3 +204,8 @@ Base R034 2a98a0b0eed3eaa2e05ad1a5c852a8eaa993406e, despliegue SUCCESS observado
 ## R036 — Valor marginal del conocimiento
 
 Base R035 b0a0f9739040de994e09d55d30921c1daac8c7e3, despliegue SUCCESS observado. Regresión: 441 deterministas (excluye resumen), 42 scripts Chromium exit 0, 206 etiquetas de navegador; 647 controles. 15 pruebas deterministas y cinco controles de navegador nuevos, incremento +20 respecto a R035 (627). HTML SHA-256 6a3dc04a2751795d5c60b189b16c4d0b0f7e28b402f0063a9b97fc2b85f3b015. Reconstrucción exacta 105 archivos locales, siete modificados/nuevos. Los 97 archivos no documentales de la base coinciden por Git; documentación remota preservada. Pruebas offline page.set_content; no HTTP real ni evaluación humana independiente. Despliegue R036 pendiente al corte.
+
+
+## R037 — Ledger acumulativo de conocimiento
+
+Base R036 8d154cdb24765caaa1ee8fca90fde31c0a065fd0, despliegue SUCCESS observado. Regresión: 457 controles deterministas (excluye resumen), 43 scripts Chromium exit 0, 211 etiquetas de navegador; 668 combinados. 16 deterministas y cinco controles de navegador nuevos; incremento +21 frente a R036 (647). HTML SHA-256 79fa2b2fbce65b31525b7703af6746f6e2fe2753cf6d13b779505e1f710edd4e. Reconstrucción exacta 107 archivos locales, siete nuevos o modificados; 99 archivos no documentales de la base coinciden por Git. Documentación remota preservada. Pruebas offline page.set_content, no HTTP real ni evaluación independiente. Despliegue R037 pendiente al corte.

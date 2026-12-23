@@ -245,3 +245,8 @@ En Aprender → Misión colaborativa por contratos → Calculadora de rutas sem�
 ## R036 — Valor marginal del conocimiento
 
 En Aprender → Misión colaborativa por contratos → Valor marginal del conocimiento, pega un array explícito de hasta 12 trazas completas de referencia. Usa [] sólo para una base deliberadamente vacía. Opcionalmente aporta un recibo de puente previo. Pulsa Calcular valor marginal. Para medir incrementos sucesivos, actualiza explícitamente la base con las unidades vigentes; no existe ledger automático. No introducir datos personales.
+
+
+## R037 — Ledger acumulativo de conocimiento
+
+En Aprender → Misión colaborativa por contratos → Ledger acumulativo de conocimiento, registra la traza actual bajo una etiqueta local (1–24 caracteres ASCII alfanuméricos, guion o guion bajo). Repite la etiqueta sólo si la investigación extiende la traza anterior. Consulta, exporta o revalida un ledger JSON para reemplazar el actual. El archivo conserva trazas, no métricas confiadas. No introducir datos personales.
