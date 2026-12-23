@@ -573,5 +573,26 @@ function semanticRoutePareto(source,target,traces={},firstReceipt=null,weights=C
  const recommendation=frontiers.length===1&&!routes.some(r=>r.cost.eligibility==='NO_NEW_TRANSFER_REQUIRED')?routes.find(r=>r.pareto==='NON_DOMINATED')?.bridges??null:null;
  return {...plan,schema:'rio-semantic-route-pareto/1',routes,frontiers,recommendation,limitation:'Pareto dominance over four abstract costs for the same pending destination tasks, not evidence quality. Routes with distinct output coverage are not compared. Intermediate audit history is not a scored dimension. No execution or acceptance.'};
 }
-return {create,createGraph,createComparison,createObservational,createInstrument,parseComparison,parseObservational,restore,memory,createExperienceIndex,importExperienceIndex,captureReuse,recordReuse,genealogyBundle,importGenealogy,ancestryBundle,importAncestry,ancestryQuery,ancestrySearch,captureAncestry,mergeAncestries,forestSummary,forestSearch,captureForest,forestReconcile,semanticBridge,bridgeCatalog,queryBridge,verifyBridgeReceipt,composeBridges,verifyBridgeChain,semanticRoutes,semanticRouteCosts,paretoFrontier,semanticRoutePareto};})();
+// R035: audit coverage is an explicit benefit, not information entropy or discovery.
+function semanticRouteValue(source,target,traces={},firstReceipt=null,weights=COST_WEIGHTS,auditWeight=1){
+ if(!Number.isInteger(auditWeight)||auditWeight<0||auditWeight>100)throw Error('Invalid audit weight');
+ const plan=semanticRoutePareto(source,target,traces,firstReceipt,weights);
+ const routes=plan.routes.map(r=>{
+  const eligible=r.cost.eligibility==='ADMISSIBLE_PROPOSAL'&&r.cost.score!==null;
+  const links=r.chain?.intermediate??[];
+  const keys=[...new Set(links.map(x=>x.taskId))].sort();
+  const A=eligible?keys.length:null;
+  return {...r,information:{model:'rio-route-audit-value/1',A,recordedIntermediateContracts:keys,baselineNewAcceptances:0,novelScientificKnowledge:null,potentialFinalOutputs:r.steps.at(-1).decisions.filter(x=>x.decision==='PROPOSE_VALUE').map(x=>x.taskId),provenance:'REPLAYED_INTERMEDIATE_LINK_COUNT',netCost:eligible?r.cost.score-auditWeight*A:null}};
+ });
+ const groups=new Map();for(const r of routes.filter(r=>r.information.netCost!==null)){const objective=r.information.potentialFinalOutputs.slice().sort().join(',');if(!groups.has(objective))groups.set(objective,[]);groups.get(objective).push(r);}
+ const dims=['D','V','P','R'];
+ const dominates=(a,b)=>dims.every(k=>a.cost.counts[k]<=b.cost.counts[k])&&a.information.A>=b.information.A&&(dims.some(k=>a.cost.counts[k]<b.cost.counts[k])||a.information.A>b.information.A);
+ const valueFrontiers=[...groups].map(([objective,rs])=>({objective:objective.split(','),routes:rs.filter(b=>!rs.some(a=>a!==b&&dominates(a,b))).map(r=>r.bridges)}));
+ const classified=routes.map(r=>({...r,valuePareto:r.information.netCost===null?'EXCLUDED':valueFrontiers.some(f=>f.routes.some(b=>equalReport(b,r.bridges)))?'NON_DOMINATED':'DOMINATED'}));
+ const candidates=classified.filter(r=>r.valuePareto==='NON_DOMINATED');
+ const min=candidates.length?Math.min(...candidates.map(r=>r.information.netCost)):null;
+ const recommendations=valueFrontiers.length===1&&!classified.some(r=>r.cost.eligibility==='NO_NEW_TRANSFER_REQUIRED')?candidates.filter(r=>r.information.netCost===min).map(r=>r.bridges):[];
+ return {...plan,schema:'rio-semantic-route-value/1',routes:classified,auditWeight,valueFrontiers,recommendations,limitation:'Minimize D,V,P,R and maximize A: distinct replayed intermediate contract links. A counts existing recorded audit coverage, not new acceptance, independent evidence, learning, or information entropy. Net cost is normative; prior four-dimensional Pareto remains separate. No execution.'};
+}
+return {create,createGraph,createComparison,createObservational,createInstrument,parseComparison,parseObservational,restore,memory,createExperienceIndex,importExperienceIndex,captureReuse,recordReuse,genealogyBundle,importGenealogy,ancestryBundle,importAncestry,ancestryQuery,ancestrySearch,captureAncestry,mergeAncestries,forestSummary,forestSearch,captureForest,forestReconcile,semanticBridge,bridgeCatalog,queryBridge,verifyBridgeReceipt,composeBridges,verifyBridgeChain,semanticRoutes,semanticRouteCosts,paretoFrontier,semanticRoutePareto,semanticRouteValue};})();
 if(typeof module!=='undefined'&&module.exports)module.exports=RioCollaboration;
