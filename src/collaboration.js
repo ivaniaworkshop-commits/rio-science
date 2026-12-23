@@ -317,5 +317,37 @@ function ancestrySearch(targetText,text,targets){
  return {schema:'rio-ancestry-search/1',graphId:r.graphId,examined:a.nodes.length,edges:a.nodes.reduce((n,x)=>n+x.links.length,0),proposals};
 }
 function captureAncestry(targetText,text,taskId,origin){const a=parseAncestry(text),i=origin===undefined?a.root:origin;if(!Number.isInteger(i)||i<0||i>=a.nodes.length)throw Error('Invalid ancestry origin');return {...captureReuse(targetText,JSON.stringify(a.nodes[i].session),taskId),ancestry:JSON.stringify(ancestrySubgraph(a.nodes,i))};}
-return {create,createGraph,createComparison,createObservational,createInstrument,parseComparison,parseObservational,restore,memory,createExperienceIndex,importExperienceIndex,captureReuse,recordReuse,genealogyBundle,importGenealogy,ancestryBundle,importAncestry,ancestryQuery,ancestrySearch,captureAncestry};})();
+// R027: merge validated genealogies without treating their count as independent evidence.
+const FOREST_SCHEMA='rio-reuse-forest/1',FOREST_ROOTS=12;
+function mergeAncestries(texts){
+ if(!Array.isArray(texts)||!texts.length||texts.length>FOREST_ROOTS||texts.some(t=>typeof t!=='string')||texts.reduce((n,t)=>n+t.length,0)>INDEX_LIMIT)throw Error('Forest input limit');
+ const nodes=[],roots=[];let edges=0;
+ for(const text of texts){const a=parseAncestry(text),map=[];
+  for(const n of a.nodes){const node={session:n.session,links:n.links.map(l=>({...l,origin:map[l.origin]}))};let id=nodes.findIndex(x=>equalReport(x,node));if(id<0){if(nodes.length>=ANCESTRY_NODES||edges+node.links.length>ANCESTRY_EDGES)throw Error('Forest graph limit');id=nodes.length;nodes.push(node);edges+=node.links.length;}map.push(id);}
+  const root=map[a.root];if(!roots.includes(root))roots.push(root);
+ }
+ const result=JSON.stringify({schema:FOREST_SCHEMA,nodes,roots});if(result.length>INDEX_LIMIT)throw Error('Forest size limit');return result;
+}
+function parseForest(text){
+ if(typeof text!=='string'||text.length>INDEX_LIMIT)throw Error('Forest size limit');const v=JSON.parse(text);
+ if(!v||v.schema!==FOREST_SCHEMA||Object.keys(v).length!==3||!Array.isArray(v.nodes)||!v.nodes.length||v.nodes.length>ANCESTRY_NODES||!Array.isArray(v.roots)||!v.roots.length||v.roots.length>FOREST_ROOTS||new Set(v.roots).size!==v.roots.length||!v.roots.every(i=>Number.isInteger(i)&&i>=0&&i<v.nodes.length))throw Error('Invalid forest');
+ let edges=0;for(const [i,n] of v.nodes.entries()){if(!n||!n.session||!Array.isArray(n.links)||n.links.length>32)throw Error('Invalid forest node');for(const l of n.links)if(!l||!Number.isInteger(l.origin)||l.origin<0||l.origin>=i||++edges>ANCESTRY_EDGES)throw Error('Invalid forest edge');}
+ // Revalidate each distinct rooted subgraph. A shared ancestor is interned only by complete node identity.
+ const nodes=[],maps=[];let total=0;
+ for(const root of v.roots){const a=parseAncestry(JSON.stringify(ancestrySubgraph(v.nodes,root))),map=[];for(const n of a.nodes){const node={session:n.session,links:n.links.map(l=>({...l,origin:map[l.origin]}))};let id=nodes.findIndex(x=>equalReport(x,node));if(id<0){id=nodes.length;nodes.push(node);}map.push(id);}maps.push(map[a.root]);}
+ const normalized={schema:FOREST_SCHEMA,nodes,roots:maps};if(!equalReport(normalized,v))throw Error('Forest replay mismatch');return normalized;
+}
+function forestSummary(text){
+ const f=parseForest(text),coverage=f.nodes.map(()=>[]);for(const root of f.roots)for(const i of ancestryOrder(f.nodes,root))coverage[i].push(root);
+ const divergences=[];for(let i=0;i<f.roots.length;i++)for(let j=i+1;j<f.roots.length;j++){const a=f.nodes[f.roots[i]].session,b=f.nodes[f.roots[j]].session;if(a.graphId!==b.graphId)continue;for(const t of a.tasks){const u=b.tasks.find(x=>x.id===t.id);if(t.status==='ACCEPTED'&&u?.status==='ACCEPTED'&&t.last.answer!==u.last.answer)divergences.push({graphId:a.graphId,taskId:t.id,roots:[f.roots[i],f.roots[j]],answers:[t.last.answer,u.last.answer],status:'DIVERGENT_RESULTS_CONTEXT_REQUIRED'});}}
+ return {schema:'rio-forest-summary/1',nodes:f.nodes.length,edges:f.nodes.reduce((n,x)=>n+x.links.length,0),roots:f.roots,shared:coverage.map((roots,id)=>({id,roots})).filter(x=>x.roots.length>1),divergences,independence:'UNKNOWN'};
+}
+function forestSearch(targetText,text,targets){
+ const f=parseForest(text),live=restore(targetText),r=live.report();live.plan(targets===undefined?r.tasks.map(t=>t.id):targets);
+ const coverage=f.nodes.map(()=>[]);for(const root of f.roots)for(const i of ancestryOrder(f.nodes,root))coverage[i].push(root);
+ const proposals=[];let excluded=0;for(const [i,n] of f.nodes.entries()){if(n.session.graphId!==r.graphId){excluded++;continue;}for(const t of memoryReports(live,n.session,targets).tasks)if(t.decision==='PROPOSE_DRAFT')proposals.push({...t,origin:i,roots:coverage[i]});}
+ return {schema:'rio-forest-search/1',graphId:r.graphId,examined:f.nodes.length-excluded,excluded,proposals,independence:'UNKNOWN'};
+}
+function captureForest(targetText,text,taskId,origin){const f=parseForest(text);if(!Number.isInteger(origin)||origin<0||origin>=f.nodes.length)throw Error('Invalid forest origin');return captureAncestry(targetText,JSON.stringify(ancestrySubgraph(f.nodes,origin)),taskId);}
+return {create,createGraph,createComparison,createObservational,createInstrument,parseComparison,parseObservational,restore,memory,createExperienceIndex,importExperienceIndex,captureReuse,recordReuse,genealogyBundle,importGenealogy,ancestryBundle,importAncestry,ancestryQuery,ancestrySearch,captureAncestry,mergeAncestries,forestSummary,forestSearch,captureForest};})();
 if(typeof module!=='undefined'&&module.exports)module.exports=RioCollaboration;
