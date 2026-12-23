@@ -149,5 +149,28 @@ function restore(text){
  if(!equalReport(engine.report(),saved))throw Error('Session replay mismatch');
  return engine;
 }
-return {create,createGraph,createComparison,createObservational,createInstrument,parseComparison,parseObservational,restore};})();
+// R022: memory proposals compare replay-validated local contract inputs, not revision IDs.
+// Both reports must reproduce from a trusted built-in genesis. No acceptance is copied.
+function memory(targetText,archiveText,targets){
+ const live=restore(targetText),archive=restore(archiveText),t=live.report(),a=archive.report();
+ if(t.graphId!==a.graphId)throw Error('Incompatible mission');
+ const required=new Set(live.plan(targets===undefined?t.tasks.map(x=>x.id):targets).required);
+ const tm=new Map(t.tasks.map(x=>[x.id,x])),am=new Map(a.tasks.map(x=>[x.id,x]));
+ const value=(r,k)=>r.graphId==='parity'&&k==='corpus'?r.sources:r.sources[k].value;
+ const sourcesEqual=id=>tm.get(id).sourceKeys.every(k=>equalReport(value(t,k),value(a,k)));
+ const memo=new Map();
+ function compatibleAccepted(id){
+  if(memo.has(id))return memo.get(id);
+  const x=tm.get(id),y=am.get(id);
+  const ok=x.status==='ACCEPTED'&&y.status==='ACCEPTED'&&x.last.answer===y.last.answer&&sourcesEqual(id)&&x.deps.every(compatibleAccepted);
+  memo.set(id,ok);return ok;
+ }
+ const tasks=t.tasks.map(x=>{
+  const y=am.get(x.id);
+  const decision=!required.has(x.id)?'OUT_OF_SCOPE':x.status==='ACCEPTED'?'CURRENT':x.status==='BLOCKED'?'BLOCKED':y.status!=='ACCEPTED'?'ARCHIVE_NOT_CURRENT':!sourcesEqual(x.id)?'DIFFERENT_SOURCES':!x.deps.every(compatibleAccepted)?'DIFFERENT_DEPENDENCIES':'PROPOSE_DRAFT';
+  return {id:x.id,decision,...(decision==='PROPOSE_DRAFT'?{answer:y.last.answer,archiveRevision:y.last.revision,targetToken:x.token}:{})};
+ });
+ return {schema:'rio-guild-memory/1',graphId:t.graphId,tasks,limitation:'Same built-in contracts and structurally equal inputs, including transitive dependencies. Proposals only. No real-world source identity, authorship, or independent evidence established.'};
+}
+return {create,createGraph,createComparison,createObservational,createInstrument,parseComparison,parseObservational,restore,memory};})();
 if(typeof module!=='undefined'&&module.exports)module.exports=RioCollaboration;

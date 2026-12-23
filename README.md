@@ -170,3 +170,8 @@ Evidencia: 1,521 pares de corpus, 7,056 completaciones BigInt, 12,168 entregable
 ## R021 — Recuperación de sesiones colaborativas
 
 En Aprender → Misión colaborativa por contratos, selecciona la misma misión, abre Recuperar sesión exportada, pega el JSON de Exportar traza colaborativa y pulsa Revalidar y reemplazar esta sesión. Sólo se reemplaza esa sesión y sus borradores si la reproducción completa coincide. Un rechazo conserva el estado activo. Límite: 500 eventos y 1 000 000 de caracteres. Compatible con los cuatro reportes rio-collaboration/2 de génesis predeterminada y contratos actuales; versiones incompatibles se rechazan. Conserva manualmente el JSON: no hay persistencia automática. No autentica autoría ni verdad de fuentes.
+
+
+## R022 — Memoria operativa por compatibilidad de contratos
+
+En Aprender → Misión colaborativa por contratos → Recuperar sesión exportada, pega una traza anterior de la misma misión y pulsa Consultar memoria del objetivo. No reemplaza la sesión. Se revalidan ambas trazas desde su génesis predeterminada (máximo 500 eventos y 1 000 000 de caracteres cada una), se comparan fuentes estructuralmente y dependencias transitivas vigentes con idénticos resultados. Una propuesta puede copiarse sólo a un borrador vacío tras verificar de nuevo la compatibilidad, y requiere una entrega explícita con el contrato actual. No se heredan aceptaciones. Un archivo de otra misión o alterado se rechaza. No introducir datos personales. La identidad de valores no prueba identidad de fuentes reales, independencia ni autoría; el origen del borrador no queda enlazado de forma persistente en la aceptación posterior.

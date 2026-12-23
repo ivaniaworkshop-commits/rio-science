@@ -1,5 +1,3 @@
-R021 | 227 controles deterministas; 27 scripts Chromium exit 0 / 122 etiquetas PASS; HTML SHA-256 b24ba1d8a2ede12fcd3705b54a31c50ba16f83a8c2e2a8e49b869a9eb646ad90
-
 
 === /opt/pyvenv/bin/python build.py ===
 
@@ -268,8 +266,28 @@ PASS non-default genesis not silently accepted
 PASS key ordering is irrelevant but unknown fields rejected
 16 restore checks passed
 
-SHA-256 index.html: b24ba1d8a2ede12fcd3705b54a31c50ba16f83a8c2e2a8e49b869a9eb646ad90
+=== node tests/memory.test.cjs ===
+PASS matching direct inputs produce draft, not acceptance
+PASS current and out-of-scope tasks excluded
+PASS same revision number cannot substitute different source
+PASS identical values at different revisions remain compatible
+PASS same sum from different inputs cannot propagate reuse
+PASS transitive provenance mismatch blocks final reuse despite identical immediate answers
+PASS accepted compatible ancestors enable dependent proposal
+PASS stale archive result never proposed
+PASS unrelated source change preserves direct compatible proposal
+PASS parity wrapper sources evaluated without collapsing revisions
+PASS observational protocol reusable independently of records
+PASS instrument keys reusable independently of cases
+PASS cross-mission and tampered reports rejected
+PASS proposed answer can be submitted with target token, old token cannot cross revisions
+PASS array order preserved even if aggregate identical
+PASS valid user-source inputs compared through replay not default equality
+16 memory checks passed
+
+SHA-256 index.html: 6e8fbbe2ea2c827939711f19ebd6534ae68b16067bde1fac42fb42df6640e450
 PASS suite completa seleccionada
+
 
 === accessibility_browser.py (exit 0) ===
 PASS accessibility: skip link, stable keyboard focus for area and module, pressed state, modal and focus return
@@ -343,6 +361,14 @@ PASS Chromium: importación rechazada sin sobrescribir expediente: estado
 PASS Chromium: importación rechazada sin sobrescribir expediente: puntuación
 PASS Chromium: Iris, 150 fichas, 8 decisiones G02 conservadas, JSON equivalente, Markdown completo
 PASS Chromium: duplicado editado suspende métricas y exportación; recuperación tras corregir
+
+=== memory_browser.py (exit 0) ===
+PASS memory UI: read-only query proposes two ready roots
+PASS memory UI: existing draft protected
+PASS memory UI: explicit draft copy and separate submission
+PASS memory UI: dependent reuse requires accepted compatible inputs
+PASS memory UI: changed archive and incompatible mission rejected atomically
+PASS memory UI: equal sum does not collapse origins; dossier, other session, English and mobile preserved
 
 === missions_browser.py (exit 0) ===
 PASS missions UI: incorrect submission, focus, bilingual continuity
@@ -446,5 +472,3 @@ PASS: cierre contra hipótesis preserva refutación
 PASS: invalidación y restauración de B
 PASS: ruta mixta en cuatro etapas
 PASS: exportación y lectura JSON; acciones 53
-
-Control adicional: límite de recuperación 500 eventos: PASS; 501: rechazado.
