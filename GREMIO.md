@@ -92,3 +92,8 @@ La genealogía registra el origen al copiar y verifica el prefijo y contrato al 
 ## R025 — Genealogía entre generaciones
 
 Grafo portable rio-reuse-ancestry/1: cada nodo preserva sesión y vínculos a antecesores. Deduplicación por historial y enlaces, no por igualdad de respuesta. Límites: 64 nodos, 128 enlaces, 16 aristas de profundidad, 32 enlaces por nodo, 500 eventos por sesión y un millón de caracteres. Cadena de 17 nodos comprobada. Los orígenes sin enlaces tienen genealogía desconocida. La consulta actúa sobre la experiencia raíz importada, no busca automáticamente todos los antecesores. La exportación es manual; no autentica autoría, independencia ni fuentes reales. 20 roles y 26 contratos conservados.
+
+
+## R026 — Recuperación genealógica profunda
+
+ancestrySearch conserva candidatos distintos aunque coincidan las respuestas. Reutiliza memoryReports y valida todos los nodos. La función anterior ancestryQuery continúa limitada a la raíz para mantener compatibilidad. captureAncestry acepta un origen opcional; preserva su subgrafo. Se comprobó una respuesta disponible sólo a distancia dos y la selección de un origen alternativo. No hereda aceptación ni acredita independencia. Límites R025 y 20 roles/26 contratos sin cambios; persistencia manual.

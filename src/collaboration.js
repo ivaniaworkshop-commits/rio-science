@@ -304,6 +304,18 @@ function importAncestry(text){
  return {engine:restore(JSON.stringify(root.session)),records:root.links.map(({origin,...link})=>({archive:clone(v.nodes[origin].session),link:clone(link),...(v.nodes[origin].links.length?{ancestry:JSON.stringify(ancestrySubgraph(v.nodes,origin))}:{})})),summary:{nodes:v.nodes.length,edges:v.nodes.reduce((n,x)=>n+x.links.length,0),unrecordedOrigins:v.nodes.filter(n=>!n.links.length).length}};
 }
 function ancestryQuery(targetText,text,targets){const a=parseAncestry(text);return memoryReports(restore(targetText),a.nodes[a.root].session,targets);}
-function captureAncestry(targetText,text,taskId){const a=parseAncestry(text);return {...captureReuse(targetText,JSON.stringify(a.nodes[a.root].session),taskId),ancestry:JSON.stringify(a)};}
-return {create,createGraph,createComparison,createObservational,createInstrument,parseComparison,parseObservational,restore,memory,createExperienceIndex,importExperienceIndex,captureReuse,recordReuse,genealogyBundle,importGenealogy,ancestryBundle,importAncestry,ancestryQuery,captureAncestry};})();
+// R026: search all validated nodes; distance is shortest recorded path, not credibility.
+function ancestrySearch(targetText,text,targets){
+ const a=parseAncestry(text),live=restore(targetText),r=live.report();
+ live.plan(targets===undefined?r.tasks.map(t=>t.id):targets);
+ if(r.graphId!==a.nodes[a.root].session.graphId)throw Error('Incompatible mission');
+ const distance=Array(a.nodes.length).fill(Infinity);distance[a.root]=0;
+ for(let i=a.root;i>=0;i--)for(const l of a.nodes[i].links)distance[l.origin]=Math.min(distance[l.origin],distance[i]+1);
+ const proposals=[];
+ for(let i=0;i<a.nodes.length;i++){const n=a.nodes[i];for(const t of memoryReports(live,n.session,targets).tasks)if(t.decision==='PROPOSE_DRAFT')proposals.push({...t,origin:i,distance:distance[i]});}
+ proposals.sort((a,b)=>a.distance-b.distance||b.origin-a.origin||a.id.localeCompare(b.id));
+ return {schema:'rio-ancestry-search/1',graphId:r.graphId,examined:a.nodes.length,edges:a.nodes.reduce((n,x)=>n+x.links.length,0),proposals};
+}
+function captureAncestry(targetText,text,taskId,origin){const a=parseAncestry(text),i=origin===undefined?a.root:origin;if(!Number.isInteger(i)||i<0||i>=a.nodes.length)throw Error('Invalid ancestry origin');return {...captureReuse(targetText,JSON.stringify(a.nodes[i].session),taskId),ancestry:JSON.stringify(ancestrySubgraph(a.nodes,i))};}
+return {create,createGraph,createComparison,createObservational,createInstrument,parseComparison,parseObservational,restore,memory,createExperienceIndex,importExperienceIndex,captureReuse,recordReuse,genealogyBundle,importGenealogy,ancestryBundle,importAncestry,ancestryQuery,ancestrySearch,captureAncestry};})();
 if(typeof module!=='undefined'&&module.exports)module.exports=RioCollaboration;

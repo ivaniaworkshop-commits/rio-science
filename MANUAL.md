@@ -482,3 +482,8 @@ En Aprender → Misión colaborativa por contratos, utiliza una propuesta de mem
 ## R025 — Genealogía entre generaciones
 
 En Aprender → Misión colaborativa por contratos → Genealogía entre generaciones, exporta la genealogía completa registrada. En otra sesión de la misma misión, pega el paquete y consulta las propuestas de su experiencia raíz; elige un borrador compatible y entrégalo explícitamente. Puedes recuperar el paquete en otra página. El formato antiguo conserva sólo el origen inmediato y rechaza exportar si perdería antecesores. No introducir datos personales.
+
+
+## R026 — Recuperación genealógica profunda
+
+En Aprender → Misión colaborativa por contratos → Genealogía entre generaciones, pega un paquete registrado y consulta los antecesores. El selector muestra todos los orígenes compatibles por entregable, ordenados por distancia mínima desde la raíz y posición canónica descendente. Elige el origen y copia al borrador vacío; entrega explícitamente para revalidar. El nuevo paquete conserva el subgrafo del origen elegido, no sus descendientes. La distancia no mide calidad de evidencia, verdad ni tiempo. No introducir datos personales.

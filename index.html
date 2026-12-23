@@ -533,8 +533,20 @@ function importAncestry(text){
  return {engine:restore(JSON.stringify(root.session)),records:root.links.map(({origin,...link})=>({archive:clone(v.nodes[origin].session),link:clone(link),...(v.nodes[origin].links.length?{ancestry:JSON.stringify(ancestrySubgraph(v.nodes,origin))}:{})})),summary:{nodes:v.nodes.length,edges:v.nodes.reduce((n,x)=>n+x.links.length,0),unrecordedOrigins:v.nodes.filter(n=>!n.links.length).length}};
 }
 function ancestryQuery(targetText,text,targets){const a=parseAncestry(text);return memoryReports(restore(targetText),a.nodes[a.root].session,targets);}
-function captureAncestry(targetText,text,taskId){const a=parseAncestry(text);return {...captureReuse(targetText,JSON.stringify(a.nodes[a.root].session),taskId),ancestry:JSON.stringify(a)};}
-return {create,createGraph,createComparison,createObservational,createInstrument,parseComparison,parseObservational,restore,memory,createExperienceIndex,importExperienceIndex,captureReuse,recordReuse,genealogyBundle,importGenealogy,ancestryBundle,importAncestry,ancestryQuery,captureAncestry};})();
+// R026: search all validated nodes; distance is shortest recorded path, not credibility.
+function ancestrySearch(targetText,text,targets){
+ const a=parseAncestry(text),live=restore(targetText),r=live.report();
+ live.plan(targets===undefined?r.tasks.map(t=>t.id):targets);
+ if(r.graphId!==a.nodes[a.root].session.graphId)throw Error('Incompatible mission');
+ const distance=Array(a.nodes.length).fill(Infinity);distance[a.root]=0;
+ for(let i=a.root;i>=0;i--)for(const l of a.nodes[i].links)distance[l.origin]=Math.min(distance[l.origin],distance[i]+1);
+ const proposals=[];
+ for(let i=0;i<a.nodes.length;i++){const n=a.nodes[i];for(const t of memoryReports(live,n.session,targets).tasks)if(t.decision==='PROPOSE_DRAFT')proposals.push({...t,origin:i,distance:distance[i]});}
+ proposals.sort((a,b)=>a.distance-b.distance||b.origin-a.origin||a.id.localeCompare(b.id));
+ return {schema:'rio-ancestry-search/1',graphId:r.graphId,examined:a.nodes.length,edges:a.nodes.reduce((n,x)=>n+x.links.length,0),proposals};
+}
+function captureAncestry(targetText,text,taskId,origin){const a=parseAncestry(text),i=origin===undefined?a.root:origin;if(!Number.isInteger(i)||i<0||i>=a.nodes.length)throw Error('Invalid ancestry origin');return {...captureReuse(targetText,JSON.stringify(a.nodes[i].session),taskId),ancestry:JSON.stringify(ancestrySubgraph(a.nodes,i))};}
+return {create,createGraph,createComparison,createObservational,createInstrument,parseComparison,parseObservational,restore,memory,createExperienceIndex,importExperienceIndex,captureReuse,recordReuse,genealogyBundle,importGenealogy,ancestryBundle,importAncestry,ancestryQuery,ancestrySearch,captureAncestry};})();
 if(typeof module!=='undefined'&&module.exports)module.exports=RioCollaboration;
 
 /* R015: scope-bound staffing proposals. Contract evidence is not human qualification. */
@@ -888,9 +900,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
  try{const text=JSON.stringify(collab.report());if(b.id==='ancestry-export'){download('rio-reuse-ancestry.json',RioCollaboration.ancestryBundle(text,collabGenealogy[collabGraph]),'application/json');return;}
  const source=$('ancestry-json').value;
  if(b.id==='ancestry-import'){const restored=RioCollaboration.importAncestry(source);if(restored.engine.report().graphId!==collabGraph)throw Error('Different mission');collabSessions[collabGraph]=restored.engine;collab=restored.engine;collabGenealogy[collabGraph]=restored.records;collabDraftSets[collabGraph]={};collabDrafts=collabDraftSets[collabGraph];collabFeedback=gl('Genealogía multigeneracional recuperada.','Multigeneration ancestry restored.');collabRefresh();return;}
- const report=collab.report(),q=RioCollaboration.ancestryQuery(text,source,[collabTargets[collabGraph]||report.tasks.at(-1).id]);
- if(b.id==='ancestry-query'){const n=RioCollaboration.importAncestry(source).summary;out.innerHTML=`<p>${gl('Nodos','Nodes')}: ${n.nodes} · ${gl('Enlaces','Links')}: ${n.edges}</p>`+q.tasks.filter(t=>t.decision==='PROPOSE_DRAFT').map(t=>`<p>${esc(t.id)} · ${esc(t.answer)} <button data-ancestry-use="${esc(t.id)}" data-ancestry-token="${esc(t.targetToken)}" data-ancestry-answer="${esc(t.answer)}">${gl('Usar como borrador','Use as draft')}</button></p>`).join('');msg.textContent=gl('Consulta sin aceptación.','Query without acceptance.');guideDecorate();return;}
- const t=q.tasks.find(t=>t.id===b.dataset.ancestryUse&&t.decision==='PROPOSE_DRAFT'&&t.targetToken===b.dataset.ancestryToken&&t.answer===b.dataset.ancestryAnswer),field=t&&$('collab-answer-'+t.id);if(!field||field.disabled||field.value!=='')throw Error('Unavailable draft');const origin=RioCollaboration.captureAncestry(text,source,t.id);field.value=t.answer;field.dispatchEvent(new Event('input',{bubbles:true}));collabDrafts[t.id].origin=origin;field.focus();out.textContent='';msg.textContent=gl('Borrador copiado con antecesores registrados.','Draft copied with recorded ancestors.');
+ const report=collab.report(),q=RioCollaboration.ancestrySearch(text,source,[collabTargets[collabGraph]||report.tasks.at(-1).id]);
+ if(b.id==='ancestry-query'){const ids=[...new Set(q.proposals.map(t=>t.id))];out.innerHTML=`<p>${gl('Nodos','Nodes')}: ${q.examined} · ${gl('Enlaces','Links')}: ${q.edges} · ${gl('Propuestas','Proposals')}: ${q.proposals.length}</p>`+ids.map(id=>{const candidates=q.proposals.filter(t=>t.id===id);return `<p>${esc(id)} <label>${gl('Origen registrado (distancia)','Recorded origin (distance)')} <select id="ancestry-origin-${esc(id)}">${candidates.map(t=>`<option value="${t.origin}">#${t.origin+1} · ${t.distance} · ${esc(t.answer)}</option>`).join('')}</select></label> <button data-ancestry-use="${esc(id)}" data-ancestry-token="${esc(candidates[0].targetToken)}">${gl('Usar como borrador','Use as draft')}</button></p>`;}).join('');msg.textContent=gl('Consulta sin aceptación. Distancia no equivale a evidencia.','Query without acceptance. Distance is not evidence.');guideDecorate();return;}
+ const selected=$('ancestry-origin-'+b.dataset.ancestryUse);const t=q.proposals.find(t=>t.id===b.dataset.ancestryUse&&selected&&String(t.origin)===selected.value&&t.targetToken===b.dataset.ancestryToken),field=t&&$('collab-answer-'+t.id);if(!field||field.disabled||field.value!=='')throw Error('Unavailable draft');const origin=RioCollaboration.captureAncestry(text,source,t.id,t.origin);field.value=t.answer;field.dispatchEvent(new Event('input',{bubbles:true}));collabDrafts[t.id].origin=origin;field.focus();out.textContent='';msg.textContent=gl('Borrador copiado con antecesores registrados.','Draft copied with recorded ancestors.');
  }catch{msg.textContent=gl('Operación rechazada; estado sin cambios.','Operation rejected; state unchanged.');}});
 
 document.addEventListener('input',e=>{if(e.target.id==='ancestry-json'&&$('ancestry-results')){$('ancestry-results').textContent='';$('ancestry-message').textContent='';}});

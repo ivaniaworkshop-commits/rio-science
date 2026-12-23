@@ -161,3 +161,8 @@ Genealogía local de reutilización, distinción COPIED/MODIFIED y aceptación/r
 ## R025 — Genealogía entre generaciones
 
 Añade grafo genealógico transgeneracional portable, validación de relaciones y rechazo de ciclos, importación y reexportación, y protección contra pérdida en el formato anterior. Base R024 a693bf6233bb76def0ff8abdba5e47bb35dba411, despliegue SUCCESS. Regresión: 289 pruebas deterministas, 31 scripts Chromium exit 0, 148 etiquetas PASS, 437 controles; 17 pruebas deterministas y siete grupos de navegador nuevos. SHA-256 HTML fdebfe4ecedc9721995d6bfedf8d4b0a7edc119474074a4adcee3b17e3a8a35a. Siete archivos reconstruidos exactamente desde parche. Los 75 archivos no documentales de R024 coinciden por Git; se preservan cinco documentos remotos y se actualiza manifiesto. Pruebas offline page.set_content, no verificación HTTP ni evaluación independiente. Despliegue R025 pendiente al corte.
+
+
+## R026 — Recuperación genealógica profunda
+
+Búsqueda profunda y selección explícita de antecedentes, 11 controles deterministas y cinco de navegador nuevos. Base R025 d8e4bbcaa46e486c2e3875b5a5f9f1af501a9f19, despliegue SUCCESS. Regresión: 300 pruebas deterministas, 32 scripts Chromium exit 0, 153 etiquetas PASS; 453 controles. Nuevas: 11 pruebas deterministas y cinco grupos de navegador. HTML SHA-256 6dc38bcd44a56f5433b405ebddb21b2b92d9b8291c34185bd86d5ea1496808bb. Reconstrucción de siete archivos desde parche: hashes coincidentes. Los 77 archivos no documentales coinciden por Git con R025; se conservan documentos remotos y se excluyen los dos scripts locales implement.py y package.py. Pruebas offline page.set_content, sin verificación HTTP ni evaluación independiente. Despliegue R026 pendiente al corte.
