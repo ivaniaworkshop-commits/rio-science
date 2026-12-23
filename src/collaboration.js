@@ -378,5 +378,31 @@ function forestReconcile(text){
  }
  return {schema:'rio-forest-reconciliation/1',pairs,independence:'UNKNOWN',limitation:'Contract-local comparison of replayed inputs, current outputs and recorded trace prefixes. No real source identity, authorship, scientific contradiction or authority established. Complementary coverage is not evidence independence. Supersession in replay is not cross-investigation authority.'};
 }
-return {create,createGraph,createComparison,createObservational,createInstrument,parseComparison,parseObservational,restore,memory,createExperienceIndex,importExperienceIndex,captureReuse,recordReuse,genealogyBundle,importGenealogy,ancestryBundle,importAncestry,ancestryQuery,ancestrySearch,captureAncestry,mergeAncestries,forestSummary,forestSearch,captureForest,forestReconcile};})();
+// R029: directed, finite projection. A count of positive binary originals is a sum,
+// not a rate. Preserve both replayed traces; never transfer acceptance or source identity.
+function semanticBridge(targetText,sourceText){
+ const target=restore(targetText).report(),source=restore(sourceText).report();
+ if(target.graphId!=='comparison'||source.graphId!=='observational')throw Error('Unsupported bridge direction');
+ const tasks=new Map(source.tasks.map(t=>[t.id,t]));
+ const audited=['V03','V04','V05'].every(id=>tasks.get(id).status==='ACCEPTED');
+ const originals=source.sources.records.value.filter(r=>!Object.hasOwn(r,'copyOf'));
+ const results=['A','B'].map((group,i)=>{
+  const rows=originals.filter(r=>r.group===group),values=rows.map(r=>r.outcome),t=target.tasks.find(x=>x.id===['U01','U02'][i]);
+  const info={group,taskId:t.id,originalIds:rows.map(r=>r.id),projectedValues:values,targetValues:target.sources[group].value,targetToken:t.token};
+  if(!audited)return {...info,decision:'SOURCE_NOT_CURRENT'};
+  if(values.includes(null))return {...info,decision:'MISSING_OUTCOME'};
+  if(!equalReport(values,info.targetValues))return {...info,decision:'PROJECTION_MISMATCH'};
+  const counts=tasks.get('V04').last.answer.split(',').map(Number),replica=tasks.get('V05').last.answer.split(',').map(Number),offset=i*3;
+  if(!equalReport(counts,replica)||counts[offset+1]!==0||counts[offset+2]!==values.length||counts[offset]!==sum(values))throw Error('Bridge invariant mismatch');
+  return {...info,sourceCount:counts[offset],sourceRevisions:Object.fromEntries(['V03','V04','V05'].map(id=>[id,tasks.get(id).last.revision])),decision:t.status==='ACCEPTED'?'TARGET_ALREADY_CURRENT':'PROPOSE_VALUE',answer:String(counts[offset])};
+ });
+ const receipt={schema:'rio-semantic-bridge/1',bridge:'OBS_BINARY_ORIGINALS_TO_INTEGER_SUM/1',source,target,results,independence:'UNKNOWN',limitation:'Directed count-to-sum projection over identical ordered complete binary originals; no rate, causal claim, real source identity, authorship, or acceptance transfer. Receipt records a proposal, not use.'};
+ if(JSON.stringify(receipt).length>INDEX_LIMIT)throw Error('Bridge receipt size limit');return receipt;
+}
+function verifyBridgeReceipt(text){
+ if(typeof text!=='string'||text.length>INDEX_LIMIT)throw Error('Bridge receipt size limit');const r=JSON.parse(text);
+ if(!r||r.schema!=='rio-semantic-bridge/1'||!r.source||!r.target)throw Error('Invalid bridge receipt');
+ const expected=semanticBridge(JSON.stringify(r.target),JSON.stringify(r.source));if(!equalReport(expected,r))throw Error('Bridge receipt mismatch');return expected;
+}
+return {create,createGraph,createComparison,createObservational,createInstrument,parseComparison,parseObservational,restore,memory,createExperienceIndex,importExperienceIndex,captureReuse,recordReuse,genealogyBundle,importGenealogy,ancestryBundle,importAncestry,ancestryQuery,ancestrySearch,captureAncestry,mergeAncestries,forestSummary,forestSearch,captureForest,forestReconcile,semanticBridge,verifyBridgeReceipt};})();
 if(typeof module!=='undefined'&&module.exports)module.exports=RioCollaboration;

@@ -205,3 +205,8 @@ En Aprender → Misión colaborativa por contratos → Conciliar múltiples gene
 ## R028 — Reconciliación semántica
 
 En Aprender → Misión colaborativa por contratos → Conciliar múltiples genealogías, consulta un bosque validado. La sección Reconciliación semántica muestra pares de raíces y relaciones por tarea. Exporta reconciliación semántica para guardar el informe JSON separado del bosque. No introducir datos personales. No se transfieren aceptaciones ni se declara independencia.
+
+
+## R029 — Puente semántico dirigido
+
+En Aprender → Misión colaborativa por contratos → Comparación de dos fuentes → Transferencia entre misiones, pega la traza observacional exportada. Consulta el puente; introduce manualmente el valor propuesto si corresponde y entrega bajo el contrato actual. Exporta el recibo si necesitas conservar la propuesta. No introduce aceptaciones ni modifica las sesiones. No introducir datos personales.

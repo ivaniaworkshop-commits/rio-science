@@ -388,7 +388,23 @@ PASS altered accepted result fails before semantic comparison
 PASS maximum root pairs deterministic and read-only
 15 reconciliation checks passed
 
-SHA-256 index.html: 20a7db68755156e76137a03ace14e0d10a0a1558f9fe716abeb368a83a495dc9
+=== node tests/bridge.test.cjs ===
+PASS complete binary originals map to sums; copies excluded
+PASS no state mutation or inherited acceptance
+PASS same sum but reordered vector rejected
+PASS same sum but changed cardinality rejected
+PASS missing group blocked without treating missing as zero; other group usable
+PASS unaccepted source counts blocked
+PASS source revision invalidates counts
+PASS target current is not proposed again
+PASS unsupported reverse and other missions rejected
+PASS receipt replay exact and tampering rejected
+PASS tampered source and target rejected by replay
+PASS only group-specific sum not rate or conclusion
+PASS exhaustive 196 binary vectors pairs through actual contracts
+13 bridge checks passed
+
+SHA-256 index.html: 69f4957a1f4eb92b1904239ac5d9554955ee9310a514aeb5c5d0a6f5af95bed6
 PASS suite completa seleccionada
 
 
@@ -412,6 +428,12 @@ PASS explicit alternative copied, then accepted
 PASS selected ancestor retained without unrelated descendant
 PASS ancestor-only proposal copied in real UI
 PASS mobile bilingual no JS errors
+
+=== bridge_browser (exit 0) ===
+PASS bridge query read-only with no draft or acceptance transfer
+PASS bridge receipt downloaded and replay verified byte-exact
+PASS invalid input rejects atomically and clears old proposal
+PASS English mobile bridge with no JavaScript errors
 
 === browser (exit 0) ===
 PASS Chromium offline: formulario, filtro, cálculo, puertas, exportación, importación, informe, ancho móvil y ausencia de errores JS
