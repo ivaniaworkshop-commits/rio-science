@@ -285,7 +285,25 @@ PASS array order preserved even if aggregate identical
 PASS valid user-source inputs compared through replay not default equality
 16 memory checks passed
 
-SHA-256 index.html: 6e8fbbe2ea2c827939711f19ebd6534ae68b16067bde1fac42fb42df6640e450
+=== node tests/experience.test.cjs ===
+PASS empty round trip
+PASS structural duplicate with whitespace and key order deduplicates
+PASS distinct histories preserved despite equal final answers
+PASS invalid trace rejected atomically
+PASS export import preserves traces and local IDs
+PASS tampered imported index rejected
+PASS duplicate and renamed IDs rejected
+PASS extraneous metadata rejected
+PASS mission and target scope; multiple local origins preserved
+PASS same aggregate different inputs not proposed
+PASS stale archive excluded; independent branch proposed
+PASS returned metadata and proposals do not mutate stored trace
+PASS query validates target with empty archive
+PASS 12 record capacity, duplicate remains idempotent
+PASS oversized input and aggregate size limit rejected atomically
+15 experience checks passed
+
+SHA-256 index.html: 0dd8f55a51a251c818f5e588896b48438558015ae1f5d4b4546263e04e5cb578
 PASS suite completa seleccionada
 
 
@@ -324,6 +342,14 @@ PASS undo redo
 PASS nonempty destination protected, no silent synchronization
 PASS deliberate new copy from current source, no support change
 PASS source removal preserves destination; no JS errors
+
+=== experience_browser.py (exit 0) ===
+PASS experience UI: dedup, distinct history, no session mutation
+PASS experience UI: two origins, draft protection, no implicit acceptance
+PASS experience UI: exact exported index readback
+PASS experience UI: fresh-page recovery and query
+PASS experience UI: tampered replacement rejected, dossier and other session untouched
+PASS experience UI: English, mobile and no JS errors
 
 === graph_browser.py (exit 0) ===
 PASS graph UI: alternative graph, independent branches, complete contract chain
@@ -472,3 +498,5 @@ PASS: cierre contra hipótesis preserva refutación
 PASS: invalidación y restauración de B
 PASS: ruta mixta en cuatro etapas
 PASS: exportación y lectura JSON; acciones 53
+
+TOTAL 258 deterministic checks; 29 browser scripts exit 0; 134 browser PASS labels.

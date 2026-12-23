@@ -152,7 +152,10 @@ function restore(text){
 // R022: memory proposals compare replay-validated local contract inputs, not revision IDs.
 // Both reports must reproduce from a trusted built-in genesis. No acceptance is copied.
 function memory(targetText,archiveText,targets){
- const live=restore(targetText),archive=restore(archiveText),t=live.report(),a=archive.report();
+ return memoryReports(restore(targetText),restore(archiveText).report(),targets);
+}
+function memoryReports(live,a,targets){
+ const t=live.report();
  if(t.graphId!==a.graphId)throw Error('Incompatible mission');
  const required=new Set(live.plan(targets===undefined?t.tasks.map(x=>x.id):targets).required);
  const tm=new Map(t.tasks.map(x=>[x.id,x])),am=new Map(a.tasks.map(x=>[x.id,x]));
@@ -172,5 +175,39 @@ function memory(targetText,archiveText,targets){
  });
  return {schema:'rio-guild-memory/1',graphId:t.graphId,tasks,limitation:'Same built-in contracts and structurally equal inputs, including transitive dependencies. Proposals only. No real-world source identity, authorship, or independent evidence established.'};
 }
-return {create,createGraph,createComparison,createObservational,createInstrument,parseComparison,parseObservational,restore,memory};})();
+// R023: bounded, explicitly exported experience index. Local IDs are not source identities.
+const INDEX_LIMIT=1000000, INDEX_COUNT=12;
+function createExperienceIndex(){
+ const records=[];
+ const snapshot=()=>({schema:'rio-experience-index/1',entries:records.map(r=>({id:r.id,trace:clone(r.trace)}))});
+ function add(text){
+  const trace=restore(text).report();
+  const existing=records.find(r=>equalReport(r.trace,trace));
+  if(existing)return {id:existing.id,added:false};
+  if(records.length>=INDEX_COUNT)throw Error('Index entry limit');
+  const id='E'+String(records.length+1).padStart(3,'0');
+  if(JSON.stringify({schema:'rio-experience-index/1',entries:[...records,{id,trace}]}).length>INDEX_LIMIT)throw Error('Index size limit');
+  records.push({id,trace});return {id,added:true};
+ }
+ function catalog(){return records.map(({id,trace:r})=>({id,graphId:r.graphId,sourceRevision:r.sourceRevision,events:r.trace.length,current:r.tasks.filter(t=>t.status==='ACCEPTED').map(t=>t.id),pending:r.tasks.filter(t=>t.status!=='ACCEPTED').map(t=>({id:t.id,status:t.status})),rejections:r.trace.filter(e=>e.event==='SUBMISSION'&&!e.accepted).map(e=>({id:e.id,reason:e.reason,sourceRevision:e.sourceRevision})),limitation:'Local replay-validated trace; no authentication or independent evidence.'}));}
+ function query(targetText,targets){
+  const live=restore(targetText),graphId=live.report().graphId;
+  // Validate even when there are no matching records.
+  live.plan(targets===undefined?live.report().tasks.map(t=>t.id):targets);
+  const matches=records.filter(r=>r.trace.graphId===graphId),proposals=[];
+  for(const r of matches){const result=memoryReports(live,r.trace,targets);for(const t of result.tasks)if(t.decision==='PROPOSE_DRAFT')proposals.push({...t,experienceId:r.id});}
+  return {schema:'rio-experience-query/1',graphId,examined:matches.length,excluded:records.length-matches.length,proposals};
+ }
+ return {add,catalog,query,export:()=>JSON.stringify(snapshot())};
+}
+function importExperienceIndex(text){
+ if(typeof text!=='string'||text.length>INDEX_LIMIT)throw Error('Invalid index size');
+ const saved=JSON.parse(text);
+ if(!saved||saved.schema!=='rio-experience-index/1'||!Array.isArray(saved.entries)||saved.entries.length>INDEX_COUNT)throw Error('Invalid index');
+ const next=createExperienceIndex();
+ for(const r of saved.entries){if(!r||typeof r.id!=='string'||!r.trace)throw Error('Invalid entry');const added=next.add(JSON.stringify(r.trace));if(!added.added||added.id!==r.id)throw Error('Duplicate or mismatched entry ID');}
+ if(!equalReport(JSON.parse(next.export()),saved))throw Error('Index replay mismatch');
+ return next;
+}
+return {create,createGraph,createComparison,createObservational,createInstrument,parseComparison,parseObservational,restore,memory,createExperienceIndex,importExperienceIndex};})();
 if(typeof module!=='undefined'&&module.exports)module.exports=RioCollaboration;

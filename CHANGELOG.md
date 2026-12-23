@@ -146,3 +146,8 @@ Importación explícita con reproducción de eventos, sustitución de sesión ú
 ## R022 — Memoria operativa por compatibilidad de contratos
 
 Consulta de memoria, rechazo de procedencia incompatible, copia explícita a borrador vacío y pruebas de no mutación. Base R021 2f3ef896bed092c61db47b13149905e7a05cce17, despliegue SUCCESS. 16 controles deterministas nuevos y 6 grupos de navegador nuevos. Regresión local: 243 pruebas deterministas, 28 scripts Chromium exit 0, 128 etiquetas PASS; 371 controles. SHA-256 del HTML final 6e8fbbe2ea2c827939711f19ebd6534ae68b16067bde1fac42fb42df6640e450. Se rechaza la transferencia de resultados con la misma suma y diferentes datos aun si coinciden las respuestas de los antecesores inmediatos. Se conserva la diferencia de orden de arrays y no se usa la igualdad de revisiones como prueba de equivalencia. Los 69 archivos no documentales de la base local coinciden por Git con R021; cinco documentos y manifiesto se toman de la base remota. Los tests de navegador usan page.set_content offline, no son verificación HTTP ni evaluación humana independiente. No hay persistencia automática de memoria ni agentes autónomos. Despliegue R022 pendiente al corte.
+
+
+## R023 — Índice de experiencias científicas
+
+Añade índice de experiencias, importación transaccional, exportación manual y búsqueda de borradores compatibles. 15 pruebas deterministas y seis grupos de navegador nuevos.

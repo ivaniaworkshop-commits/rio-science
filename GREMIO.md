@@ -77,3 +77,8 @@ Se recuperan los entregables vigentes y pendientes mediante replay y comparació
 ## R022 — Memoria operativa por compatibilidad de contratos
 
 Memoria conservadora por compatibilidad de entradas y cierre transitivo: propuesta de borrador, nunca acreditación. Los veinte roles y 26 contratos se conservan. Base R021 2f3ef896bed092c61db47b13149905e7a05cce17, despliegue SUCCESS. 16 controles deterministas nuevos y 6 grupos de navegador nuevos. Regresión local: 243 pruebas deterministas, 28 scripts Chromium exit 0, 128 etiquetas PASS; 371 controles. SHA-256 del HTML final 6e8fbbe2ea2c827939711f19ebd6534ae68b16067bde1fac42fb42df6640e450. Se rechaza la transferencia de resultados con la misma suma y diferentes datos aun si coinciden las respuestas de los antecesores inmediatos. Se conserva la diferencia de orden de arrays y no se usa la igualdad de revisiones como prueba de equivalencia. Los 69 archivos no documentales de la base local coinciden por Git con R021; cinco documentos y manifiesto se toman de la base remota. Los tests de navegador usan page.set_content offline, no son verificación HTTP ni evaluación humana independiente. No hay persistencia automática de memoria ni agentes autónomos. Despliegue R022 pendiente al corte.
+
+
+## R023 — Índice de experiencias científicas
+
+Índice rio-experience-index/1: conserva trazas completas revalidadas, deduplica reportes estructuralmente iguales y conserva historiales distintos aunque los resultados coincidan. Las propuestas están limitadas a misión, objetivo y entradas transitivas compatibles. IDs locales no autentican procedencia ni independencia; no se heredan aceptaciones ni se conserva todavía el vínculo persistente entre borrador reutilizado y aceptación. 20 roles y 26 contratos sin cambios.

@@ -467,3 +467,8 @@ En Aprender → Misión colaborativa por contratos, selecciona la misma misión,
 ## R022 — Memoria operativa por compatibilidad de contratos
 
 En Aprender → Misión colaborativa por contratos → Recuperar sesión exportada, pega una traza anterior de la misma misión y pulsa Consultar memoria del objetivo. No reemplaza la sesión. Se revalidan ambas trazas desde su génesis predeterminada (máximo 500 eventos y 1 000 000 de caracteres cada una), se comparan fuentes estructuralmente y dependencias transitivas vigentes con idénticos resultados. Una propuesta puede copiarse sólo a un borrador vacío tras verificar de nuevo la compatibilidad, y requiere una entrega explícita con el contrato actual. No se heredan aceptaciones. Un archivo de otra misión o alterado se rechaza. No introducir datos personales. La identidad de valores no prueba identidad de fuentes reales, independencia ni autoría; el origen del borrador no queda enlazado de forma persistente en la aceptación posterior.
+
+
+## R023 — Índice de experiencias científicas
+
+En Aprender → Misión colaborativa por contratos → Índice de experiencias, archiva la sesión actual o añade una traza anterior. Busca por objetivo y copia explícitamente una propuesta compatible a un borrador vacío; entrega para validar. Exporta el índice JSON y revalídalo al importarlo en una página nueva. No hay persistencia automática. Máximo 12 experiencias, 500 eventos por traza y un millón de caracteres en total. No introducir datos personales.
