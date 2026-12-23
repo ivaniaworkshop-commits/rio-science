@@ -594,5 +594,26 @@ function semanticRouteValue(source,target,traces={},firstReceipt=null,weights=CO
  const recommendations=valueFrontiers.length===1&&!classified.some(r=>r.cost.eligibility==='NO_NEW_TRANSFER_REQUIRED')?candidates.filter(r=>r.information.netCost===min).map(r=>r.bridges):[];
  return {...plan,schema:'rio-semantic-route-value/1',routes:classified,auditWeight,valueFrontiers,recommendations,limitation:'Minimize D,V,P,R and maximize A: distinct replayed intermediate contract links. A counts existing recorded audit coverage, not new acceptance, independent evidence, learning, or information entropy. Net cost is normative; prior four-dimensional Pareto remains separate. No execution.'};
 }
-return {create,createGraph,createComparison,createObservational,createInstrument,parseComparison,parseObservational,restore,memory,createExperienceIndex,importExperienceIndex,captureReuse,recordReuse,genealogyBundle,importGenealogy,ancestryBundle,importAncestry,ancestryQuery,ancestrySearch,captureAncestry,mergeAncestries,forestSummary,forestSearch,captureForest,forestReconcile,semanticBridge,bridgeCatalog,queryBridge,verifyBridgeReceipt,composeBridges,verifyBridgeChain,semanticRoutes,semanticRouteCosts,paretoFrontier,semanticRoutePareto,semanticRouteValue};})();
+// R036: marginal knowledge is relative to an explicit, replayed baseline, not global novelty.
+function knowledgeDelta(baselineText,currentText,receiptText=null){
+ if(typeof baselineText!=='string'||typeof currentText!=='string'||(receiptText!==null&&typeof receiptText!=='string')||baselineText.length+currentText.length+(receiptText?.length||0)>INDEX_LIMIT)throw Error('Knowledge evidence limit');
+ const raw=JSON.parse(baselineText);if(!Array.isArray(raw)||raw.length>INDEX_COUNT)throw Error('Invalid knowledge baseline');
+ const baseline=raw.map(r=>restore(JSON.stringify(r)).report()),current=restore(currentText).report();
+ function units(r){
+  const tasks=new Map(r.tasks.map(t=>[t.id,t])),memo=new Map();
+  function footprint(id){if(!memo.has(id)){const t=tasks.get(id);memo.set(id,[...new Set([...t.sourceKeys,...t.deps.flatMap(footprint)])].sort());}return memo.get(id);}
+  return r.tasks.filter(t=>t.status==='ACCEPTED').map(t=>({mission:r.graphId,taskId:t.id,sources:Object.fromEntries(footprint(t.id).map(k=>[k,r.graphId==='parity'&&k==='corpus'?r.sources:r.sources[k].value])),answer:t.last.answer}));
+ }
+ const prior=[];for(const [i,r] of baseline.entries())for(const unit of units(r)){const found=prior.find(x=>equalReport(x.unit,unit));if(found)found.baselineIndices.push(i);else prior.push({unit,baselineIndices:[i]});}
+ const prefix=(a,b)=>a.graphId===b.graphId&&a.trace.length<=b.trace.length&&a.trace.every((e,i)=>equalReport(e,b.trace[i]));
+ const derived=new Map();if(receiptText!==null){const receipt=verifyBridgeReceipt(receiptText),a=receipt.target;if(!prefix(a,current)||!equalReport(replay(currentText,a.trace.length).report(),a))throw Error('Knowledge receipt target mismatch');
+  const suffix=current.trace.slice(a.trace.length);for(const q of receipt.results){const task=current.tasks.find(t=>t.id===q.taskId);if(q.decision!=='PROPOSE_VALUE'||task.status!=='ACCEPTED'||task.last.answer!==q.answer||task.token!==q.targetToken)continue;
+   const i=suffix.findIndex(e=>e.event==='SUBMISSION'&&e.id===task.id&&e.accepted&&!e.idempotent&&e.revision===task.last.revision&&e.answer===q.answer);if(i>=0)derived.set(task.id,{bridge:receipt.bridge,submissionIndex:a.trace.length+i});}
+ }
+ const rows=units(current).map(unit=>{const match=prior.find(x=>equalReport(x.unit,unit)),task=current.tasks.find(t=>t.id===unit.taskId),retained=match?.baselineIndices.some(i=>prefix(baseline[i],current)&&baseline[i].tasks.find(t=>t.id===unit.taskId).last.revision===task.last.revision)??false;
+  return {unit,classification:retained?'BASELINE_AVAILABLE':match?'RECOVERY_COMPATIBLE':derived.has(unit.taskId)?'DERIVATION_COMPATIBLE':'NEW_TO_BASELINE',baselineIndices:match?.baselineIndices??[],derivation:derived.get(unit.taskId)??null};});
+ const counts=Object.fromEntries(['BASELINE_AVAILABLE','RECOVERY_COMPATIBLE','DERIVATION_COMPATIBLE','NEW_TO_BASELINE'].map(k=>[k,rows.filter(x=>x.classification===k).length]));
+ return {schema:'rio-knowledge-delta/1',baselineReports:baseline.length,baselineUnique:prior.length,currentUnique:rows.length,counts,marginalUnits:counts.DERIVATION_COMPATIBLE+counts.NEW_TO_BASELINE,baselineOnly:prior.filter(x=>!rows.some(y=>equalReport(x.unit,y.unit))).length,rows,newAcceptancesByQuery:0,scientificNovelty:null,independence:'UNKNOWN',limitation:'Only current accepted built-in contract units, compared to explicit replayed baseline. Recovery/derivation compatibility does not prove actual use. Local absence is not global novelty. Read-only.'};
+}
+return {create,createGraph,createComparison,createObservational,createInstrument,parseComparison,parseObservational,restore,memory,createExperienceIndex,importExperienceIndex,captureReuse,recordReuse,genealogyBundle,importGenealogy,ancestryBundle,importAncestry,ancestryQuery,ancestrySearch,captureAncestry,mergeAncestries,forestSummary,forestSearch,captureForest,forestReconcile,semanticBridge,bridgeCatalog,queryBridge,verifyBridgeReceipt,composeBridges,verifyBridgeChain,semanticRoutes,semanticRouteCosts,paretoFrontier,semanticRoutePareto,semanticRouteValue,knowledgeDelta};})();
 if(typeof module!=='undefined'&&module.exports)module.exports=RioCollaboration;
