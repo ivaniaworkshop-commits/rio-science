@@ -1,3 +1,4 @@
+R020 | candidato R019 | 211 controles Node PASS, 26 scripts Chromium exit 0 / 117 etiquetas PASS. HTML f5868b743eac72f1316a55abb506fadf83797662474ac71be8862652cc506ecb
 
 === /opt/pyvenv/bin/python build.py ===
 
@@ -232,7 +233,22 @@ INFO 1521 array pairs, 7605 accepted reference deliverables
 PASS exhaustive small signed arrays against BigInt oracle
 11/11 comparison input checks
 
-SHA-256 index.html: f58de5c78b01a74cc344cce74d9f50d2202c6adab15a463e30e92352f3bd0291
+=== node tests/observational_input.test.cjs ===
+INFO {"cases":1521,"completions":7056,"unequalDenominators":702,"strict":225,"notGuaranteed":1296,"naiveFalsePositive":20,"naiveFalseNegative":58,"acceptedDeliverables":12168}
+PASS all 1521 ordered small corpus pairs versus exhaustive BigInt completions
+PASS absolute counts give false positive: 2/3 versus 1/1
+PASS absolute counts give false negative: 1/1 versus 2/3
+PASS equality possible: 1/2..1 versus 2/4..3/4
+PASS direct duplicate excluded and copy may precede original
+PASS reject invalid ids, duplicate ids, missing groups, invalid outcomes and unknown keys
+PASS reject unresolved, cyclic, chained or contradictory copies
+PASS ID length cap matches submission limit and max 32 rows are supported
+PASS JSON parse bounded; null is preserved and invalid input rejected
+PASS revision atomic, stale and idempotent; correct revision preserves protocol
+PASS demo replacement handles custom corpus without B2
+11/11 observational input checks
+
+SHA-256 index.html: f5868b743eac72f1316a55abb506fadf83797662474ac71be8862652cc506ecb
 PASS suite completa seleccionada
 
 
@@ -322,6 +338,12 @@ PASS observational UI: correction preserves protocol branch and replans
 PASS observational UI: reconciled conclusion after data correction
 PASS observational UI: trace and staffing export readback
 PASS observational UI: language, separate graph sessions, mobile, scientific state intact
+
+=== observational_input_browser.py (exit 0) ===
+PASS observational input: invalid input atomic
+PASS observational input: unequal denominators, duplicate and count-only error rejected
+PASS observational input: no-op, selective revision and inverse count-only error
+PASS observational input: export, bilingual, mobile, isolated dossier
 
 === origin_browser.py (exit 0) ===
 PASS origen: hipótesis preservada, resultado distinto, vínculo explícito sin herencia de evidencia ni puertas

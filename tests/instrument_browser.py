@@ -9,7 +9,7 @@ with sync_playwright() as p:
  def submit(id,v):
   page.locator('#collab-answer-'+id).fill(v);page.locator('[data-collab-submit="'+id+'"]').click()
  first={'W01':'2:0,4:1,6:2,8:3','W02':'1,0,1,0,1,0','W03':'3,1,2,0','W04':'19,13,BINARY','W05':'10,INDEX','W06':'3,3,0','W07':'0,1,0','W08':'INDEX,1,FINITE_ONLY'}
- submit('W01',first['W01']);submit('W02','1,0,1,0,1,1');assert 'INCORRECT' in page.locator('#collab-content [role="status"]').inner_text()
+ submit('W01',first['W01']);submit('W02','1,0,1,0,1,1');assert 'INCORRECT' in page.locator('#collab-status').inner_text()
  for id,v in list(first.items())[1:]:submit(id,v)
  r1=page.evaluate('collab.report()');assert 'Objetivo vigente' in page.locator('#collab-plan').inner_text();print('PASS instrument UI: first revision completed after wrong output rejected',flush=True)
  page.locator('#collab-revise').click();r2=page.evaluate('collab.report()');assert len(r2['trace'][-1]['invalidated'])==7;assert 'Reutilizar: 1' in page.locator('#collab-plan').inner_text();assert r2['tasks'][0]['last']==r1['tasks'][0]['last'];print('PASS instrument UI: query revision preserves key mapping',flush=True)
