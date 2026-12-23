@@ -117,3 +117,8 @@ OBS_BINARY_ORIGINALS_TO_INTEGER_SUM/1: puente unidireccional observacional → c
 ## R030 — Catálogo de puentes semánticos
 
 Registro cerrado de dos puentes versionados: OBS_BINARY_ORIGINALS_TO_INTEGER_SUM/1 y LOOKUP_MEMBERSHIP_TO_INTEGER_SUM/1. El segundo proyecta bits de pertenencia ordenados de práctica (A) y transferencia (B), con W02/W03 vigentes y W07 adicional para B. Comprueba pertenencia exacta y concordancia con la réplica de transferencia, no valores de consulta ni costos. No transfiere aceptación, tasas, causalidad, aprendizaje humano ni identidad real. Recibo rio-semantic-bridge/1 revalidado por despacho de identificador; compatible con R029. Metadatos descriptivos, no código importado. Consulta de sólo lectura. 20 roles y 26 contratos conservados.
+
+
+## R031 — Composición verificable de puentes
+
+Tres puentes versionados, 20 roles y 26 contratos. El nuevo puente requiere U01/U02 y V01/V03 vigentes, excluye copias y conserva denominadores. La composición exige un prefijo exacto y ambas aceptaciones intermedias posteriores a la propuesta, sin revisiones intermedias. Reproduce los recibos y vínculos; no acredita uso humano, identidad externa, independencia, causalidad ni aceptación final. Se descartó paridad porque su corpus fijo no admite los vectores de pertenencia.
