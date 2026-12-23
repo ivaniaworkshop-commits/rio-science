@@ -522,3 +522,8 @@ En Aprender → Misión colaborativa por contratos, consulta el planificador de 
 ## R033 — Costo semántico multidimensional
 
 En Aprender → Misión colaborativa por contratos → Calculadora de rutas semánticas, elige origen, introduce las trazas requeridas y ajusta los cuatro pesos enteros (0–100, al menos uno positivo). Calcula la ruta para consultar sus dimensiones y restricciones. No introducir datos personales.
+
+
+## R034 — Alternativas y frontera de Pareto
+
+En Aprender → Misión colaborativa por contratos → Calculadora de rutas semánticas, elige origen, introduce las trazas requeridas y pulsa Comparar alternativas (Pareto). En una misión de observación también puedes seleccionar el nuevo puente directo. La consulta no modifica entregables ni crea observaciones. No introducir datos personales.

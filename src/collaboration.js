@@ -449,8 +449,33 @@ const BRIDGE_REGISTRY=[
  {id:BRIDGE_LOOKUP,source:'instrument',target:'comparison',label:['Pertenencia de búsqueda → suma','Lookup membership → sum'],input:['W02/W03 vigentes; B requiere W07 vigente','Current W02/W03; B requires current W07'],projection:['A = bits de práctica; B = bits de transferencia, en orden','A = practice bits; B = transfer bits, in order'],invariant:['Pertenencia exacta = vector comprobado; suma de bits','Exact membership = verified vector; sum of bits'],exclusions:['Sin costos, valores de consulta, aprendizaje ni aceptación','No costs, query values, learning or acceptance'],evaluate:lookupBridge},
  {id:BRIDGE_COUNTS,source:'comparison',target:'observational',label:['Sumas binarias → conteos descriptivos','Binary sums → descriptive counts'],input:['U01/U02 vigentes; V01/V03 vigentes; originales completos','Current U01/U02 and V01/V03; complete originals'],projection:['Igualdad de vectores A/B ordenados; positivos,0,total','Equal ordered A/B vectors; positives,0,total'],invariant:['Suma binaria = positivos; total = longitud','Binary sum = positives; total = length'],exclusions:['Sin generar observaciones, tasas, independencia ni aceptación','No generated observations, rates, independence or acceptance'],evaluate:countsBridge}
 ];
-function bridgeCatalog(){return clone(BRIDGE_REGISTRY.map(({evaluate,...metadata})=>metadata));}
-function queryBridge(id,targetText,sourceText){const entry=BRIDGE_REGISTRY.find(x=>x.id===id);if(!entry)throw Error('Unknown bridge');return entry.evaluate(targetText,sourceText);}
+// R034: an independently validated direct alternative; no intermediate acceptance is fabricated.
+const BRIDGE_DIRECT='LOOKUP_MEMBERSHIP_TO_OBS_COUNTS/1';
+function directLookupCounts(targetText,sourceText){
+ const target=restore(targetText).report(),source=restore(sourceText).report();
+ if(target.graphId!=='observational'||source.graphId!=='instrument')throw Error('Unsupported bridge direction');
+ const sm=new Map(source.tasks.map(t=>[t.id,t])),tm=new Map(target.tasks.map(t=>[t.id,t]));
+ const required=['W02','W03','W07'],cases=source.sources.cases.value,keys=source.sources.keys.value;
+ const rows=target.sources.records.value.filter(r=>!Object.hasOwn(r,'copyOf'));
+ const vectors=['A','B'].map(g=>rows.filter(r=>r.group===g).map(r=>r.outcome));
+ const queries=[...cases.practice,...cases.transfer],bits=queries.map(q=>Number(keys.includes(q)));
+ const expected=[bits.slice(0,cases.practice.length),bits.slice(cases.practice.length)];
+ const results=['V04','V05'].map(taskId=>{
+  const t=tm.get(taskId),info={taskId,targetToken:t.token,projectedValues:expected,targetValues:vectors,originalIds:rows.map(r=>r.id)};
+  if(!required.every(id=>sm.get(id).status==='ACCEPTED'))return {...info,decision:'SOURCE_NOT_CURRENT'};
+  if(!equalReport(bits,sm.get('W02').last.answer.split(',').map(Number))||!equalReport(expected[1],sm.get('W07').last.answer.split(',').map(Number)))throw Error('Bridge invariant mismatch');
+  if(vectors.some(v=>v.includes(null)))return {...info,decision:'MISSING_OUTCOME'};
+  if(!equalReport(vectors,expected))return {...info,decision:'PROJECTION_MISMATCH'};
+  if(t.status==='BLOCKED')return {...info,decision:'TARGET_DEPENDENCY_BLOCKED'};
+  return {...info,decision:t.status==='ACCEPTED'?'TARGET_ALREADY_CURRENT':'PROPOSE_VALUE',answer:expected.flatMap(v=>[sum(v),0,v.length]).join(','),sourceRevisions:Object.fromEntries(required.map(id=>[id,sm.get(id).last.revision]))};
+ });
+ const receipt={schema:'rio-semantic-bridge/1',bridge:BRIDGE_DIRECT,source,target,results,independence:'UNKNOWN',limitation:'Direct projection of verified lookup bits to counts of existing matching binary records. No generated observations, intermediate acceptance, rates, causality, authorship, independence or final acceptance. Receipt records a proposal, not use.'};
+ if(JSON.stringify(receipt).length>INDEX_LIMIT)throw Error('Bridge receipt size limit');return receipt;
+}
+const EXTENDED_BRIDGE_REGISTRY=[...BRIDGE_REGISTRY,{id:BRIDGE_DIRECT,source:'instrument',target:'observational',label:['Pertenencia → conteos directos','Lookup membership → direct counts'],input:['W02/W03/W07 y V01/V03 vigentes; originales completos','Current W02/W03/W07 and V01/V03; complete originals'],projection:['Comparar bits ordenados de práctica/transferencia con A/B; positivos,0,total','Match ordered practice/transfer bits to A/B; positives,0,total'],invariant:['Pertenencia exacta y réplica de transferencia; suma binaria y cardinalidad','Exact membership and transfer replication; binary sum and cardinality'],exclusions:['Sin crear observaciones ni aceptación intermedia o final','No generated observations or intermediate or final acceptance'],evaluate:directLookupCounts}];
+// The default catalog and planner preserve R030–R033 compatibility; opt in to alternatives.
+function bridgeCatalog(extended=false){return clone((extended?EXTENDED_BRIDGE_REGISTRY:BRIDGE_REGISTRY).map(({evaluate,...metadata})=>metadata));}
+function queryBridge(id,targetText,sourceText){const entry=EXTENDED_BRIDGE_REGISTRY.find(x=>x.id===id);if(!entry)throw Error('Unknown bridge');return entry.evaluate(targetText,sourceText);}
 function verifyBridgeReceipt(text){
  if(typeof text!=='string'||text.length>INDEX_LIMIT)throw Error('Bridge receipt size limit');const r=JSON.parse(text);
  if(!r||r.schema!=='rio-semantic-bridge/1'||!r.source||!r.target)throw Error('Invalid bridge receipt');
@@ -478,14 +503,14 @@ function composeBridges(firstText,secondText){
 }
 function verifyBridgeChain(text){if(typeof text!=='string'||text.length>INDEX_LIMIT)throw Error('Bridge chain size limit');const r=JSON.parse(text);if(!r||r.schema!=='rio-semantic-chain/1'||!Array.isArray(r.steps)||r.steps.length!==2)throw Error('Invalid bridge chain');const expected=composeBridges(...r.steps.map(x=>JSON.stringify(x)));if(!equalReport(expected,r))throw Error('Bridge chain mismatch');return expected;}
 // R032: finite simple routes; topology is not evidence of executability.
-function semanticRoutes(source,target,traces={},firstReceipt=null){
+function semanticRoutes(source,target,traces={},firstReceipt=null,extended=false){
  const missions=['parity','comparison','observational','instrument'];
  if(!missions.includes(source)||!missions.includes(target)||!traces||typeof traces!=='object'||Array.isArray(traces))throw Error('Invalid route request');
  const keys=Object.keys(traces);if(keys.some(k=>!missions.includes(k)||typeof traces[k]!=='string')||(firstReceipt!==null&&typeof firstReceipt!=='string')||keys.reduce((n,k)=>n+traces[k].length,0)+(firstReceipt?.length||0)>INDEX_LIMIT)throw Error('Route evidence limit');
  const reports=new Map();for(const k of keys){const r=restore(traces[k]).report();if(r.graphId!==k)throw Error('Route mission mismatch');reports.set(k,r);}
  const first=firstReceipt===null?null:verifyBridgeReceipt(firstReceipt);
  if(first&&(!reports.has(source)||!equalReport(first.source,reports.get(source))))throw Error('First receipt source mismatch');
- const paths=[];function visit(at,vertices,edges){if(at===target){if(edges.length)paths.push({vertices,edges});return;}for(const e of BRIDGE_REGISTRY.filter(e=>e.source===at)){if(!vertices.includes(e.target))visit(e.target,[...vertices,e.target],[...edges,e]);}}
+ const paths=[];function visit(at,vertices,edges){if(at===target){if(edges.length)paths.push({vertices,edges});return;}for(const e of (extended?EXTENDED_BRIDGE_REGISTRY:BRIDGE_REGISTRY).filter(e=>e.source===at)){if(!vertices.includes(e.target))visit(e.target,[...vertices,e.target],[...edges,e]);}}
  visit(source,[source],[]);
  const routes=paths.map(({vertices,edges})=>{const evaluated=edges.map(e=>{const missing=[e.source,e.target].filter(k=>!reports.has(k));const r=missing.length?null:queryBridge(e.id,traces[e.target],traces[e.source]);return {bridge:e.id,source:e.source,target:e.target,missing,decisions:r?r.results.map(x=>({taskId:x.taskId,decision:x.decision})):[],receipt:r};});
   let status='EVIDENCE_REQUIRED',chain=null;
@@ -503,13 +528,14 @@ const COST_WEIGHTS={D:1,V:1,P:1,R:1};
 const COST_MODEL={
  [BRIDGE_OBS]:{source:['V03','V04','V05'],target:[],outputs:['U01','U02'],omissions:['ROW_IDENTITY','WITHIN_GROUP_ORDER','RATES','CAUSAL_CLAIMS']},
  [BRIDGE_LOOKUP]:{source:['W02','W03','W07'],target:[],outputs:['U01','U02'],omissions:['QUERY_VALUES','KEY_IDENTITY','WITHIN_GROUP_ORDER','PROBE_COST','HUMAN_LEARNING']},
- [BRIDGE_COUNTS]:{source:['U01','U02'],target:['V01','V03'],outputs:['V04','V05'],omissions:['ROW_IDENTITY','WITHIN_GROUP_ORDER','RATES','CAUSAL_CLAIMS']}
+ [BRIDGE_COUNTS]:{source:['U01','U02'],target:['V01','V03'],outputs:['V04','V05'],omissions:['ROW_IDENTITY','WITHIN_GROUP_ORDER','RATES','CAUSAL_CLAIMS']},
+ [BRIDGE_DIRECT]:{source:['W02','W03','W07'],target:['V01','V03'],outputs:['V04','V05'],omissions:['QUERY_VALUES','KEY_IDENTITY','WITHIN_GROUP_ORDER','PROBE_COST','HUMAN_LEARNING','ROW_IDENTITY','RATES','CAUSAL_CLAIMS']}
 };
-function semanticRouteCosts(source,target,traces={},firstReceipt=null,weights=COST_WEIGHTS){
+function semanticRouteCosts(source,target,traces={},firstReceipt=null,weights=COST_WEIGHTS,extended=false){
  const dims=['D','V','P','R'];
  if(!weights||Object.getPrototypeOf(weights)!==Object.prototype||Object.keys(weights).length!==4||!dims.every(k=>Object.hasOwn(weights,k)&&Number.isInteger(weights[k])&&weights[k]>=0&&weights[k]<=100)||!dims.some(k=>weights[k]>0))throw Error('Invalid cost weights');
  const w=Object.fromEntries(dims.map(k=>[k,weights[k]||0]));
- const plan=semanticRoutes(source,target,traces,firstReceipt);
+ const plan=semanticRoutes(source,target,traces,firstReceipt,extended);
  // Replay validated inputs rather than using externally supplied status fields.
  const reports=new Map(Object.entries(traces).map(([k,v])=>[k,restore(v).report()]));
  const residual=['AUTHORSHIP_UNAUTHENTICATED','REAL_SOURCE_IDENTITY_UNKNOWN','INDEPENDENCE_UNKNOWN'];
@@ -531,5 +557,21 @@ function semanticRouteCosts(source,target,traces={},firstReceipt=null,weights=CO
  routes.sort((a,b)=>(a.cost.score===null?1:0)-(b.cost.score===null?1:0)||(a.cost.score??0)-(b.cost.score??0)||a.hops-b.hops||a.bridges.join('|').localeCompare(b.bridges.join('|')));
  return {...plan,schema:'rio-semantic-route-costs/1',weights:w,routes,recommendation:routes.find(r=>r.cost.eligibility==='NO_NEW_TRANSFER_REQUIRED')?null:routes.find(r=>r.cost.score!==null)?.bridges??null,limitation:'Abstract weighted decision model, not measured time, information entropy, probability of harm or scientific quality. Counts omissions in the projected output, not lost trace bytes. Unknown counts stay null even with zero weight. Blocked and incomplete routes are not ranked. No execution or acceptance.'};
 }
-return {create,createGraph,createComparison,createObservational,createInstrument,parseComparison,parseObservational,restore,memory,createExperienceIndex,importExperienceIndex,captureReuse,recordReuse,genealogyBundle,importGenealogy,ancestryBundle,importAncestry,ancestryQuery,ancestrySearch,captureAncestry,mergeAncestries,forestSummary,forestSearch,captureForest,forestReconcile,semanticBridge,bridgeCatalog,queryBridge,verifyBridgeReceipt,composeBridges,verifyBridgeChain,semanticRoutes,semanticRouteCosts};})();
+// Compare only eligible proposals for the same destination task set. Equal vectors survive.
+function paretoFrontier(vectors){
+ const dims=['D','V','P','R'];
+ if(!Array.isArray(vectors)||vectors.length>64||!vectors.every(v=>v&&Object.keys(v).length===4&&dims.every(k=>Object.hasOwn(v,k)&&Number.isSafeInteger(v[k])&&v[k]>=0)))throw Error('Invalid Pareto vectors');
+ return vectors.map((v,i)=>i).filter(i=>!vectors.some((v,j)=>i!==j&&dims.every(k=>v[k]<=vectors[i][k])&&dims.some(k=>v[k]<vectors[i][k])));
+}
+function semanticRoutePareto(source,target,traces={},firstReceipt=null,weights=COST_WEIGHTS){
+ const plan=semanticRouteCosts(source,target,traces,firstReceipt,weights,true);
+ const eligible=plan.routes.filter(r=>r.cost.eligibility==='ADMISSIBLE_PROPOSAL'&&r.cost.score!==null);
+ const groups=new Map();for(const r of eligible){const last=r.steps[r.steps.length-1];const objective=last.decisions.filter(d=>d.decision==='PROPOSE_VALUE').map(d=>d.taskId).sort().join(',');if(!groups.has(objective))groups.set(objective,[]);groups.get(objective).push(r);}
+ const frontiers=[];for(const [objective,rs] of groups){const indices=paretoFrontier(rs.map(r=>r.cost.counts));frontiers.push({objective:objective.split(','),routes:indices.map(i=>rs[i].bridges)});}
+ const routes=plan.routes.map(r=>({...r,pareto:!eligible.includes(r)?'EXCLUDED':frontiers.some(f=>f.routes.some(b=>equalReport(b,r.bridges)))?'NON_DOMINATED':'DOMINATED'}));
+ // Weighted recommendation is separate; equal vectors and alternate provenance remain visible.
+ const recommendation=frontiers.length===1&&!routes.some(r=>r.cost.eligibility==='NO_NEW_TRANSFER_REQUIRED')?routes.find(r=>r.pareto==='NON_DOMINATED')?.bridges??null:null;
+ return {...plan,schema:'rio-semantic-route-pareto/1',routes,frontiers,recommendation,limitation:'Pareto dominance over four abstract costs for the same pending destination tasks, not evidence quality. Routes with distinct output coverage are not compared. Intermediate audit history is not a scored dimension. No execution or acceptance.'};
+}
+return {create,createGraph,createComparison,createObservational,createInstrument,parseComparison,parseObservational,restore,memory,createExperienceIndex,importExperienceIndex,captureReuse,recordReuse,genealogyBundle,importGenealogy,ancestryBundle,importAncestry,ancestryQuery,ancestrySearch,captureAncestry,mergeAncestries,forestSummary,forestSearch,captureForest,forestReconcile,semanticBridge,bridgeCatalog,queryBridge,verifyBridgeReceipt,composeBridges,verifyBridgeChain,semanticRoutes,semanticRouteCosts,paretoFrontier,semanticRoutePareto};})();
 if(typeof module!=='undefined'&&module.exports)module.exports=RioCollaboration;
