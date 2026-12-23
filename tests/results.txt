@@ -404,7 +404,25 @@ PASS only group-specific sum not rate or conclusion
 PASS exhaustive 196 binary vectors pairs through actual contracts
 13 bridge checks passed
 
-SHA-256 index.html: 69f4957a1f4eb92b1904239ac5d9554955ee9310a514aeb5c5d0a6f5af95bed6
+=== node tests/bridge_catalog.test.cjs ===
+PASS catalog versioned and descriptive without executable payloads
+PASS lookup partitions transfer ordered bits, not queries
+PASS source and target unchanged and no acceptance inherited
+PASS same sum reordered vector refused
+PASS raw query values refused
+PASS same sum changed cardinality refused
+PASS missing transfer check blocks B only
+PASS no source acceptance means no proposal
+PASS source revision invalidates required current deliverables
+PASS revalidated revision changes B count
+PASS target current is not proposed again
+PASS closed registry rejects unknown identifiers and wrong directions
+PASS lookup receipt exact; changed bridge, vector or answer rejected
+PASS R029 receipt and API remain structurally identical through dispatcher
+PASS exhaustive finite vectors against both instrument revisions
+15 catalog checks passed
+
+SHA-256 index.html: 6865a2ec1e8a49cc6e6e444a4f51757ce2771381d876f56d9d6e821891666d65
 PASS suite completa seleccionada
 
 
@@ -434,6 +452,12 @@ PASS bridge query read-only with no draft or acceptance transfer
 PASS bridge receipt downloaded and replay verified byte-exact
 PASS invalid input rejects atomically and clears old proposal
 PASS English mobile bridge with no JavaScript errors
+
+=== bridge_catalog_browser (exit 0) ===
+PASS registered lookup bridge explicit and read-only
+PASS lookup receipt replay byte-exact
+PASS changing bridge clears proposals and wrong mission rejects
+PASS English mobile catalog preserves selection without JavaScript errors
 
 === browser (exit 0) ===
 PASS Chromium offline: formulario, filtro, cálculo, puertas, exportación, importación, informe, ancho móvil y ausencia de errores JS

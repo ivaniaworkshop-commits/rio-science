@@ -169,3 +169,8 @@ Base R027 198449053542f47797eb977ee79a5630636c51c8, despliegue SUCCESS. 328 prue
 ## R029 — Puente semántico dirigido
 
 Base R028 41e3737e0692a7a32fac87f54d7f385112008228, despliegue SUCCESS confirmado. 341 pruebas deterministas, 35 scripts Chromium exit 0, 167 etiquetas PASS; 508 controles. 13 pruebas deterministas nuevas (incluidos 196 pares de vectores binarios y 392 propuestas) y cuatro grupos de navegador nuevos. Registros completos recuperados de la ejecución anterior, sin afirmar una segunda ejecución integral. HTML SHA-256 69f4957a1f4eb92b1904239ac5d9554955ee9310a514aeb5c5d0a6f5af95bed6. Parche reconstruye 91 archivos de la distribución local, siete nuevos o modificados. 83 archivos no documentales de la base R028 coinciden por Git; documentación remota preservada. Pruebas offline page.set_content, no HTTP real ni evaluación independiente. Despliegue R029 pendiente al corte.
+
+
+## R030 — Catálogo de puentes semánticos
+
+Base R029 b1beb7bc6eabd28fa46c192e74fa4b36fff30eae, despliegue SUCCESS confirmado en ronda anterior. Regresión recuperada: 356 pruebas deterministas (excluye resumen), 36 scripts Chromium exit 0, 171 etiquetas PASS; 527 controles. 15 pruebas nuevas; 256 decisiones exhaustivas en dos revisiones del instrumento (32 propuestas, 224 rechazos esperados). Cuatro controles de navegador nuevos. HTML SHA-256 6865a2ec1e8a49cc6e6e444a4f51757ce2771381d876f56d9d6e821891666d65. Evidencia de ejecución anterior, no segunda regresión. Reconstrucción local desde R029: 93 archivos BYTE_EXACT, siete modificados/nuevos. 85 archivos no documentales de la base coinciden por Git. Pruebas offline page.set_content; no verificación HTTP ni evaluación independiente. Despliegue R030 pendiente al corte.

@@ -502,3 +502,8 @@ En Aprender → Misión colaborativa por contratos → Conciliar múltiples gene
 ## R029 — Puente semántico dirigido
 
 En Aprender → Misión colaborativa por contratos → Comparación de dos fuentes → Transferencia entre misiones, pega la traza observacional exportada. Consulta el puente; introduce manualmente el valor propuesto si corresponde y entrega bajo el contrato actual. Exporta el recibo si necesitas conservar la propuesta. No introduce aceptaciones ni modifica las sesiones. No introducir datos personales.
+
+
+## R030 — Catálogo de puentes semánticos
+
+En Aprender → Misión colaborativa por contratos → Comparación de dos fuentes → Transferencia entre misiones, selecciona uno de los dos puentes registrados y pega la traza de la misión de origen correspondiente. Consulta el puente y exporta su recibo. Introduce manualmente el valor propuesto y entrega bajo el contrato vigente. No se aceptan transformaciones ejecutables importadas. No introducir datos personales.

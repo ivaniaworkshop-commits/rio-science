@@ -1,0 +1,16 @@
+from pathlib import Path
+from playwright.sync_api import sync_playwright,expect
+import json
+root=Path(__file__).resolve().parents[1];html=(root/'index.html').read_text()
+with sync_playwright() as p:
+ b=p.chromium.launch(executable_path='/usr/bin/chromium',headless=True,args=['--no-sandbox']);page=b.new_page(offline=True,viewport={'width':1280,'height':900},accept_downloads=True);errors=[];page.on('pageerror',lambda e:errors.append(str(e)));page.set_default_timeout(7000);page.set_content(html)
+ page.locator('[data-area="learn"]').click();page.locator('#collab-panel > summary').click();page.locator('#collab-graph').select_option('comparison')
+ data=page.evaluate('''()=>{const g=RioCollaboration.createInstrument();for(const [id,a] of [['W01','2:0,4:1,6:2,8:3'],['W02','1,0,1,0,1,0'],['W03','3,1,2,0'],['W06','3,3,0'],['W07','0,1,0']])g.submit(id,a,g.report().tasks.find(t=>t.id===id).token);return JSON.stringify(g.report())}''')
+ for k,v in [('A','1,0,1'),('B','0,1,0')]:
+  page.locator('#comparison-values-'+k).fill(v);page.locator('[data-comparison-revise="'+k+'"]').click()
+ page.locator('#bridge-panel > summary').click();before=page.evaluate('JSON.stringify(collab.report())');science=page.evaluate('JSON.stringify(s)');kind=page.locator('#bridge-kind');out=page.locator('#bridge-results');assert kind.locator('option').count()==2;kind.select_option('LOOKUP_MEMBERSHIP_TO_INTEGER_SUM/1');expect(page.locator('#bridge-description')).to_contain_text('W07');page.locator('#bridge-json').fill(data);page.locator('#bridge-query').click();expect(out).to_contain_text('U01 · Propuesta de valor · 2');expect(out).to_contain_text('U02 · Propuesta de valor · 1');assert page.evaluate('JSON.stringify(collab.report())')==before;assert page.locator('#collab-answer-U01').input_value()=='';print('PASS registered lookup bridge explicit and read-only')
+ with page.expect_download() as d:page.locator('#bridge-export').click()
+ saved=Path(d.value.path()).read_text();assert json.loads(saved)['bridge']=='LOOKUP_MEMBERSHIP_TO_INTEGER_SUM/1';assert page.evaluate('(x)=>JSON.stringify(RioCollaboration.verifyBridgeReceipt(x))===x',saved);print('PASS lookup receipt replay byte-exact')
+ kind.select_option('OBS_BINARY_ORIGINALS_TO_INTEGER_SUM/1');expect(out).to_be_empty();page.locator('#bridge-query').click();expect(page.locator('#bridge-message')).to_contain_text('rechazada');assert page.evaluate('JSON.stringify(collab.report())')==before and page.evaluate('JSON.stringify(s)')==science;print('PASS changing bridge clears proposals and wrong mission rejects')
+ kind.select_option('LOOKUP_MEMBERSHIP_TO_INTEGER_SUM/1');page.locator('#guide-language').select_option('en');page.set_viewport_size({'width':390,'height':844});page.locator('#bridge-panel > summary').click() if not page.locator('#bridge-panel').evaluate('e=>e.open') else None;expect(page.locator('#bridge-kind')).to_have_value('LOOKUP_MEMBERSHIP_TO_INTEGER_SUM/1');page.locator('#bridge-json').fill(data);page.locator('#bridge-query').click();expect(page.locator('#bridge-results')).to_contain_text('Value proposal');assert page.evaluate('document.documentElement.scrollWidth<=innerWidth');assert not errors,errors;print('PASS English mobile catalog preserves selection without JavaScript errors')
+ b.close()
