@@ -1,0 +1,26 @@
+const A=require('node:assert/strict'),C=require('../src/collaboration.js');let n=0;
+const check=(name,f)=>{f();n++;console.log('PASS '+name)},j=g=>JSON.stringify(g.report()),sub=(g,id,a)=>A.equal(g.submit(id,a,g.report().tasks.find(t=>t.id===id).token).accepted,true);
+const LOOK='LOOKUP_MEMBERSHIP_TO_INTEGER_SUM/1',COUNTS='INTEGER_BINARY_SUMS_TO_OBS_COUNTS/1',OBS='OBS_BINARY_ORIGINALS_TO_INTEGER_SUM/1';
+const i=C.createInstrument();for(const [id,v] of [['W01','2:0,4:1,6:2,8:3'],['W02','1,0,1,0,1,0'],['W03','3,1,2,0'],['W06','3,3,0'],['W07','0,1,0']])sub(i,id,v);
+const m=C.createComparison();m.reviseValues('A',[1,0,1],1);m.reviseValues('B',[0,1,0],1);const pending=j(m),first=JSON.stringify(C.queryBridge(LOOK,pending,j(i)));sub(m,'U01','2');sub(m,'U02','1');
+const rows=[...[1,0,1].map((outcome,k)=>({id:'A'+k,group:'A',outcome})),...[0,1,0].map((outcome,k)=>({id:'B'+k,group:'B',outcome}))];
+function obs(rs=rows,ready=true){const g=C.createObservational();g.reviseRecords(rs,1);if(ready){sub(g,'V01','COMPARE_RATES');sub(g,'V03',rs.filter(x=>!x.copyOf).map(x=>x.id).sort().join(','));}return g;}
+const o=obs(),traces={instrument:j(i),comparison:j(m),observational:j(o)};const plan=(t=traces,r=null)=>C.semanticRoutes('instrument','observational',t,r),route=(t,r)=>plan(t,r).routes[0];
+const cost=(t=traces,r=first,w=undefined)=>C.semanticRouteCosts('instrument','observational',t,r,w).routes[0].cost;
+const DIRECT='LOOKUP_MEMBERSHIP_TO_OBS_COUNTS/1',direct=(t=o,s=i)=>C.queryBridge(DIRECT,j(t),j(s)),pareto=(t=traces,r=first,w=undefined)=>C.semanticRoutePareto('instrument','observational',t,r,w);
+const value=(t=traces,r=first,w=undefined,a=1)=>C.semanticRouteValue('instrument','observational',t,r,w,a);
+const find=(p,h)=>p.routes.find(r=>r.hops===h);
+check('two admissible alternatives survive audit-aware frontier',()=>{const p=value();A.equal(p.valueFrontiers[0].routes.length,2);A.ok(p.routes.every(r=>r.valuePareto==='NON_DOMINATED'));A.equal(find(p,1).information.A,0);A.equal(find(p,2).information.A,2)});
+check('existing audit links are not new knowledge',()=>{const p=value();A.deepEqual(find(p,2).information.recordedIntermediateContracts,['U01','U02']);A.ok(p.routes.every(r=>r.information.baselineNewAcceptances===0&&r.information.novelScientificKnowledge===null));A.deepEqual(find(p,2).information.potentialFinalOutputs,['V04','V05'])});
+check('default audit weight preserves both tied recommendations',()=>{const p=value();A.equal(find(p,1).information.netCost,14);A.equal(find(p,2).information.netCost,14);A.equal(p.recommendations.length,2)});
+check('zero audit weight recommends direct, frontier preserved',()=>{const p=value(traces,first,undefined,0);A.deepEqual(p.recommendations,[[DIRECT]]);A.equal(p.valueFrontiers[0].routes.length,2)});
+check('positive audit preference can recommend chain',()=>{const p=value(traces,first,undefined,2);A.deepEqual(p.recommendations,[[LOOK,COUNTS]]);A.equal(find(p,2).information.netCost,12)});
+check('sensitivity over all integer audit weights',()=>{for(let a=0;a<=100;a++){const p=value(traces,first,undefined,a);A.equal(find(p,2).information.netCost,16-2*a);A.equal(p.recommendations.length,a===1?2:1);if(a!==1)A.deepEqual(p.recommendations,[a===0?[DIRECT]:[LOOK,COUNTS]])}});
+check('no first receipt does not earn intermediate audit credit',()=>{const p=value(traces,null);A.equal(find(p,2).information.A,null);A.equal(find(p,2).information.netCost,null);A.deepEqual(p.recommendations,[[DIRECT]])});
+check('blocked input cannot buy eligibility with maximum audit weight',()=>{const z=obs(rows.map(x=>x.id==='A0'?{...x,outcome:0}:x.id==='A1'?{...x,outcome:1}:x));const p=value({...traces,observational:j(z)},first,undefined,100);A.deepEqual(p.recommendations,[]);A.ok(p.routes.every(r=>r.valuePareto==='EXCLUDED'&&r.information.A===null))});
+check('unknown traces remain unknown',()=>{const p=value({},null);A.ok(p.routes.every(r=>r.information.A===null&&r.information.netCost===null));A.deepEqual(p.valueFrontiers,[])});
+check('already current target does not earn transfer credit',()=>{const z=obs();sub(z,'V04','2,0,3,1,0,3');sub(z,'V05','2,0,3,1,0,3');const p=value({...traces,observational:j(z)},first);A.deepEqual(p.recommendations,[])});
+check('invalid audit weights rejected',()=>{for(const a of [-1,101,1.5,NaN,'1',null])A.throws(()=>value(traces,first,undefined,a))});
+check('no route and identity return empty frontier',()=>{for(const [a,b] of [['parity','instrument'],['instrument','instrument']]){const p=C.semanticRouteValue(a,b);A.deepEqual(p.valueFrontiers,[]);A.deepEqual(p.recommendations,[])}});
+check('value calculation does not mutate traces or historical Pareto',()=>{const before=JSON.stringify(traces),p=pareto();A.deepEqual(value(),value());A.equal(JSON.stringify(traces),before);A.deepEqual(pareto(),p);A.equal(o.report().tasks.find(t=>t.id==='V04').status,'READY')});
+console.log(n+' audit value checks passed');

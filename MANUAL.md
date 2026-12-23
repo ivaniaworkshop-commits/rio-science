@@ -527,3 +527,8 @@ En Aprender → Misión colaborativa por contratos → Calculadora de rutas sem�
 ## R034 — Alternativas y frontera de Pareto
 
 En Aprender → Misión colaborativa por contratos → Calculadora de rutas semánticas, elige origen, introduce las trazas requeridas y pulsa Comparar alternativas (Pareto). En una misión de observación también puedes seleccionar el nuevo puente directo. La consulta no modifica entregables ni crea observaciones. No introducir datos personales.
+
+
+## R035 — Valor de auditoría en rutas semánticas
+
+En Aprender → Misión colaborativa por contratos → Calculadora de rutas semánticas, consulta trazas y recibo, ajusta el peso de auditoría (entero 0–100) y pulsa Comparar valor de auditoría. El Pareto anterior se conserva. No introduce aceptaciones ni modifica la investigación. No introducir datos personales.

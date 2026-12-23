@@ -491,10 +491,26 @@ PASS new structural indirect inverse remains composition unsupported
 PASS comparison does not mutate target or source
 14 Pareto checks passed
 
-SHA-256 index.html: 72b8e8e8326e00e2fd1f3719916a43947efba3303ae487c1bf097006b82bdc5a
+=== node tests/semantic_value.test.cjs ===
+PASS two admissible alternatives survive audit-aware frontier
+PASS existing audit links are not new knowledge
+PASS default audit weight preserves both tied recommendations
+PASS zero audit weight recommends direct, frontier preserved
+PASS positive audit preference can recommend chain
+PASS sensitivity over all integer audit weights
+PASS no first receipt does not earn intermediate audit credit
+PASS blocked input cannot buy eligibility with maximum audit weight
+PASS unknown traces remain unknown
+PASS already current target does not earn transfer credit
+PASS invalid audit weights rejected
+PASS no route and identity return empty frontier
+PASS value calculation does not mutate traces or historical Pareto
+13 audit value checks passed
+
+SHA-256 index.html: 2a2668a05b7f3193983d5da84b363cfd5ba5c6b86ec1805d5ca6f778f13fa31f
 PASS suite completa seleccionada
 
-=== REGRESIÓN INTEGRAL DE NAVEGADOR (40/40 scripts) ===
+
 === accessibility_browser.py: exit 0 ===
 PASS accessibility: skip link, stable keyboard focus for area and module, pressed state, modal and focus return
 PASS localization: 10 exercises and feedback in English, English glossary search, Spanish canonical criteria language boundary
@@ -752,6 +768,14 @@ PASS composed route read-only with validated receipt
 PASS malformed receipt clears route without changing dossier
 PASS mobile English route and no browser errors
 
+=== semantic_value_browser.py: exit 0 ===
+PASS audit frontier and equal net costs
+PASS explicit audit preference sensitivity
+PASS missing receipt never earns credit
+PASS invalid weights and no mutation
+PASS historical Pareto mode unaffected
+PASS English mobile audit mode
+
 === shortcut_browser.py: exit 0 ===
 PASS atajo: ausencia inicial, fuente no verificada, acción explícita, teclado y ayuda; no cambia sustento
 PASS atajo: preserva referencias desconocidas y sincroniza deshacer/rehacer
@@ -770,4 +794,4 @@ PASS: invalidación y restauración de B
 PASS: ruta mixta en cuatro etapas
 PASS: exportación y lectura JSON; acciones 53
 
-Regresión integral de navegador: PASS (40/40; 189 etiquetas).
+Regresión integral de navegador: PASS (41/41; 201 etiquetas).
