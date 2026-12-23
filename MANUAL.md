@@ -547,3 +547,8 @@ En Aprender → Misión colaborativa por contratos → Ledger acumulativo de con
 ## R038 — Recuperación indexada de conocimiento histórico
 
 En Aprender → Misión colaborativa por contratos → Ledger acumulativo de conocimiento, registra o importa un ledger revalidado y pulsa Buscar conocimiento compatible. Selecciona una propuesta y copia a un borrador vacío. Entrega explícitamente para revalidar. La genealogía conserva el prefijo de aceptación recuperado. No introducir datos personales.
+
+
+## R039 — Índices semánticos secundarios
+
+En Aprender → Misión colaborativa por contratos → Ledger acumulativo de conocimiento, registra o importa un ledger validado. Introduce opcionalmente un ID de contrato y pulsa Explorar relaciones del ledger. El panel sólo inspecciona antecedentes; usa Buscar conocimiento compatible para obtener una propuesta revalidada. No introducir datos personales.
