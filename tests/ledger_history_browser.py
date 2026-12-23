@@ -1,0 +1,16 @@
+from pathlib import Path
+from playwright.sync_api import sync_playwright,expect
+root=Path(__file__).resolve().parents[1]
+with sync_playwright() as p:
+ b=p.chromium.launch(executable_path='/usr/bin/chromium',headless=True,args=['--no-sandbox']);page=b.new_page(offline=True,viewport={'width':1280,'height':900});page.set_default_timeout(8000);errors=[];page.on('pageerror',lambda e:errors.append(str(e)));page.set_content((root/'index.html').read_text())
+ page.locator('[data-area="learn"]').click();page.locator('#collab-panel > summary').click();page.locator('#collab-graph').select_option('comparison');science=page.evaluate('JSON.stringify(s)')
+ payload=page.evaluate('''()=>{const l=RioCollaboration.createKnowledgeLedger(),g=RioCollaboration.createComparison();const sub=()=>g.submit('U01','12',g.report().tasks[0].token);sub();l.append('A',JSON.stringify(g.report()));l.append('B',JSON.stringify(g.report()));g.reviseValues('A',[12],1);l.append('B',JSON.stringify(g.report()));g.reviseValues('A',[2,4,6],2);sub();for(let i=0;i<21;i++)sub();l.append('A',JSON.stringify(g.report()));return l.export()}''')
+ def panel():
+  q=page.locator('#knowledge-ledger-panel');q.locator('summary').click() if not q.evaluate('e=>e.open') else None
+ def history(track='',task='U01',n=1):
+  panel();page.locator('#ledger-explore-target').fill(task);page.locator('#ledger-rank-track').fill(track);page.locator('#ledger-rank-page').fill(str(n));page.locator('#ledger-history').click()
+ panel();page.locator('#ledger-json').fill(payload);page.locator('#ledger-import').click();before=page.evaluate('JSON.stringify(collab.report())');history('B');expect(page.locator('[data-ledger-occurrence]')).to_have_count(2);expect(page.locator('[data-ledger-occurrence]').first).to_contain_text('FIRST_ON_TRACK');expect(page.locator('[data-ledger-occurrence]').last).to_contain_text('INVALIDATED');print('PASS historical-only track occurrence retrieval',flush=True)
+ history('A');expect(page.locator('#ledger-message')).to_contain_text('Ocurrencias: 24');expect(page.locator('[data-ledger-occurrence]')).to_have_count(20);expect(page.locator('#ledger-message')).to_contain_text('Unidades únicas: 1');history('A',n=2);expect(page.locator('[data-ledger-occurrence]')).to_have_count(4);print('PASS occurrence pagination and unique count',flush=True)
+ page.locator('#ledger-query').click();expect(page.locator('[data-ledger-use="0"]')).to_be_visible();history();assert page.locator('[data-ledger-use]').count()==0;assert page.evaluate('ledgerProposals.length')==0;print('PASS occurrence inspection clears actionable proposals',flush=True)
+ history('BAD');expect(page.locator('#ledger-message')).to_contain_text('Historial rechazado');assert page.evaluate('knowledgeLedger.export()')==payload;assert page.evaluate('JSON.stringify(collab.report())')==before;print('PASS invalid filter transactional read only',flush=True)
+ page.locator('#guide-language').select_option('en');page.set_viewport_size({'width':390,'height':844});history();expect(page.locator('#ledger-message')).to_contain_text('Occurrences: 26');assert page.evaluate('document.documentElement.scrollWidth<=innerWidth');assert page.evaluate('JSON.stringify(s)')==science;assert not errors,errors;print('PASS bilingual mobile occurrence history',flush=True);b.close()

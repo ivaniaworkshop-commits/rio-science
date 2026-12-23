@@ -630,7 +630,7 @@ const KNOWLEDGE_FAMILIES=Object.freeze({
 const LEDGER_EXPLORE_LIMIT=100;
 
 function createKnowledgeLedger(){
- let entries=[],known=[],heads=new Map(),deltas=[],index=new Map(),currentIndex=new Map(),contractIndex=new Map(),familyIndex=new Map(),trackIndex=new Map();
+ let entries=[],known=[],heads=new Map(),deltas=[],occurrences=[],index=new Map(),currentIndex=new Map(),contractIndex=new Map(),familyIndex=new Map(),trackIndex=new Map();
  // R038: keys preserve array order and object structural equality. No hash collision shortcut.
  const stable=x=>x===null||typeof x!=='object'?JSON.stringify(x):Array.isArray(x)?'['+x.map(stable).join(',')+']':'{'+Object.keys(x).sort().map(k=>JSON.stringify(k)+':'+stable(x[k])).join(',')+'}';
  const key=u=>stable({mission:u.mission,taskId:u.taskId,sources:u.sources});
@@ -694,6 +694,16 @@ function createKnowledgeLedger(){
  }
  function capture(text,proposal){const q=query(text,[proposal.id]),p=q.proposals.find(x=>equalReport(x,proposal));if(!p)throw Error('Stale ledger proposal');const f=p.firstSeen,a=replay(JSON.stringify(entries[f.checkpoint-1].trace),f.eventIndex+1).report();return captureReuse(text,JSON.stringify(a),p.id);}
 
+ // R041: a derived event history, not a new source of authority. Checkpoint prefixes are not replayed as new occurrences.
+ function history(track=null,taskId=null,page=1,pageSize=20){
+  if(track!==null&&(typeof track!=='string'||!heads.has(track)))throw Error('Unknown ledger track');
+  if(taskId!==null&&(typeof taskId!=='string'||!Object.hasOwn(KNOWLEDGE_FAMILIES,taskId)))throw Error('Unknown ledger contract');
+  if(!Number.isInteger(page)||page<1||page>10000||!Number.isInteger(pageSize)||pageSize<1||pageSize>100)throw Error('Invalid occurrence page');
+  const selected=occurrences.filter(x=>(track===null||x.track===track)&&(taskId===null||x.unit.taskId===taskId));
+  const counts=Object.fromEntries(['FIRST_ACQUISITION','FIRST_ON_TRACK','REACCEPTED_ON_TRACK','INVALIDATED','IDEMPOTENT_CONFIRMATION'].map(k=>[k,selected.filter(x=>x.kind===k).length]));
+  const start=(page-1)*pageSize;
+  return clone({schema:'rio-ledger-occurrences/1',track,taskId,counts,total:selected.length,uniqueUnits:new Set(selected.map(x=>stable(x.unit))).size,page,pageSize,totalPages:Math.ceil(selected.length/pageSize),rows:selected.slice(start,start+pageSize),newAcceptancesByQuery:0,independence:'UNKNOWN',limitation:'Recorded event occurrences by local track. Repeated trace prefixes are not new events on the same track; identical traces under different labels may share an origin. No causal recovery, external chronology or independent evidence is established. Pages reflect current ledger.'});
+ }
  const encode=(es=entries)=>JSON.stringify({schema:LEDGER_SCHEMA,entries:es});
  const summary=()=>{const current=[];for(const [track,h] of heads)for(const u of h.units){let x=current.find(v=>equalReport(v.unit,u));if(!x){x={unit:u,tracks:[]};current.push(x);}x.tracks.push(track);}
   const rows=known.map(k=>({...k,currentTracks:current.find(x=>equalReport(x.unit,k.unit))?.tracks??[]}));
@@ -705,11 +715,17 @@ function createKnowledgeLedger(){
   if(entries.length>=INDEX_COUNT)throw Error('Ledger checkpoint limit');
   if(prev&&(prev.graphId!==saved?.graphId||!Array.isArray(saved.trace)||prev.trace.length>=saved.trace.length||!prev.trace.every((e,i)=>equalReport(e,saved.trace[i]))))throw Error('Ledger track must extend its previous trace');
   const proposed=[...entries,{track,trace:saved}];if(encode(proposed).length>INDEX_LIMIT)throw Error('Ledger size limit');
-  const nextKnown=known.slice(),fresh=[],observed=[],invalidations=[];let index=0,lastUnits=head?.units??[];
+  const nextKnown=known.slice(),fresh=[],observed=[],invalidations=[],newOccurrences=[];let index=0,lastUnits=head?.units??[];
+  const seenOnTrack=new Set(occurrences.filter(x=>x.track===track&&['FIRST_ACQUISITION','FIRST_ON_TRACK','REACCEPTED_ON_TRACK'].includes(x.kind)).map(x=>stable(x.unit)));
+  function occurrence(unit,kind,eventIndex,ev){newOccurrences.push({unit,kind,track,checkpoint:entries.length+1,eventIndex,event:ev.event,eventTaskOrSource:ev.id,sourceRevision:ev.sourceRevision,submissionRevision:ev.event==='SUBMISSION'?ev.revision??null:null});}
   const r=replay(text,undefined,(after,ev)=>{const eventIndex=index++;if(eventIndex<(prev?.trace.length??0))return;
    const now=knowledgeUnits(after);
-   for(const u of lastUnits)if(!now.some(x=>equalReport(x,u)))invalidations.push({taskId:u.taskId,eventIndex,reason:ev.event});
-   for(const u of now){if(!nextKnown.some(x=>equalReport(x.unit,u))){const item={unit:u,firstSeen:{track,checkpoint:entries.length+1,eventIndex}};nextKnown.push(item);fresh.push(item);}if(!lastUnits.some(x=>equalReport(x,u)))observed.push(u);}
+   for(const u of lastUnits)if(!now.some(x=>equalReport(x,u))){invalidations.push({taskId:u.taskId,eventIndex,reason:ev.event});occurrence(u,'INVALIDATED',eventIndex,ev);}
+   for(const u of now){const globallyKnown=nextKnown.some(x=>equalReport(x.unit,u)),k=stable(u);
+    if(!globallyKnown){const item={unit:u,firstSeen:{track,checkpoint:entries.length+1,eventIndex}};nextKnown.push(item);fresh.push(item);}
+    if(!lastUnits.some(x=>equalReport(x,u))){observed.push(u);occurrence(u,!globallyKnown?'FIRST_ACQUISITION':seenOnTrack.has(k)?'REACCEPTED_ON_TRACK':'FIRST_ON_TRACK',eventIndex,ev);seenOnTrack.add(k);}
+    else if(ev.event==='SUBMISSION'&&ev.accepted&&ev.idempotent&&ev.id===u.taskId)occurrence(u,'IDEMPOTENT_CONFIRMATION',eventIndex,ev);
+   }
    lastUnits=now;
   }).report();
   if(prev&&!equalReport(replay(text,prev.trace.length).report(),prev))throw Error('Ledger prefix mismatch');
@@ -721,9 +737,9 @@ function createKnowledgeLedger(){
   const conflicts=[];for(const item of fresh)for(const other of nextKnown){const a=item.unit,b=other.unit;if(a.mission===b.mission&&a.taskId===b.taskId&&equalReport(a.sources,b.sources)&&a.answer!==b.answer)conflicts.push({mission:a.mission,taskId:a.taskId,classification:'INVARIANT_CONFLICT'});}
   if(conflicts.length)throw Error('Ledger invariant conflict');
   const delta={status:'APPENDED',track,checkpoint:entries.length+1,newUnits:fresh.length,recoveredCurrent:recovered,retainedCurrent:retained,removedCurrent:removed,invalidations,distinctNewlyCurrent:observed.filter((u,i)=>observed.findIndex(x=>equalReport(x,u))===i).length,scientificNovelty:null};
-  entries=proposed;known=nextKnown;heads.set(track,{report:r,units:current});deltas.push(delta);refreshIndex();return clone(delta);
+  entries=proposed;known=nextKnown;occurrences.push(...newOccurrences);heads.set(track,{report:r,units:current});deltas.push(delta);refreshIndex();return clone(delta);
  }
- return {append,summary,query,capture,explore,relevance:(text,targets,track=null,page=1,pageSize=20)=>explore(text,targets,track,{page,pageSize}),export:()=>encode()};
+ return {append,summary,query,capture,explore,history,relevance:(text,targets,track=null,page=1,pageSize=20)=>explore(text,targets,track,{page,pageSize}),export:()=>encode()};
 }
 function importKnowledgeLedger(text){
  if(typeof text!=='string'||text.length>INDEX_LIMIT)throw Error('Ledger size limit');const data=JSON.parse(text);

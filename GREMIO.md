@@ -167,3 +167,8 @@ explore añade índices derivados en memoria por contrato, familia y procedencia
 ## R040 — Relevancia semántica multidimensional
 
 ledger.relevance(text,targets,track,page,pageSize): orden lexicográfico por categoría contractual, distancia mínima de dependencias locales, vigencia registrada y eventos de prefijo de origen exacto. Desconocidos se ordenan al final y serializan null; procedencia descriptiva, no independencia; valor marginal exacto cero respecto del histórico del ledger, resto desconocido. Filtra por primer origen o pertenencia vigente, no todas las ocurrencias históricas. Paginación 1–100 por página, 20 en UI, orden del conjunto completo antes de paginar; consulta y ledger deben mantenerse inalterados para estabilidad. 110 unidades recuperadas en páginas 100+10 sin duplicados. Explore/query/capture anteriores conservados. No acredita novedad, tiempo real, uso efectivo, identidad de fuente, independencia o aceptación; resultados INSPECT_ONLY.
+
+
+## R041 — Historial de ocurrencias de conocimiento
+
+ledger.history(track,taskId,page,pageSize) reconstruye cinco tipos de ocurrencias desde los sufijos de trazas revalidados: FIRST_ACQUISITION, FIRST_ON_TRACK, REACCEPTED_ON_TRACK, INVALIDATED e IDEMPOTENT_CONFIRMATION. Conserva unidad, etiqueta, checkpoint, eventIndex y revisiones cuando aplican. Una confirmación no incrementa conocimiento único. Filtro histórico incluye apariciones invalidadas. Páginas de 1–100, 20 por defecto; estabilidad con consulta y ledger inalterados. Se conserva formato rio-knowledge-ledger/1 y semántica anterior de relevancia. Orden de registro, no cronología externa autenticada. No prueba autoría, independencia, recuperación causal o novedad científica.
