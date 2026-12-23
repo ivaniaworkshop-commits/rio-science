@@ -474,10 +474,27 @@ PASS all 16 pairs retain original route classifications
 PASS weights cannot mutate original route or evidence
 14 semantic route cost checks passed
 
-SHA-256 index.html: df29c0f239a23bab74040b33a25bb5f64d5e08dde425c9af7468995e3116072e
+=== node tests/semantic_pareto.test.cjs ===
+PASS explicit extended catalog preserves legacy three bridges
+PASS direct projection equals final chain proposals on same target
+PASS both routes compete for identical pending target contracts
+PASS zero validation weight does not eliminate strict Pareto dominance
+PASS direct works without intermediate evidence or fabricated acceptance
+PASS no matching vectors cannot win with zero dependency weights
+PASS missing data and noncurrent source and destination are excluded
+PASS original IDs survive but copies excluded
+PASS tampered receipt cannot revalidate
+PASS both already-current outputs are not proposals
+PASS incomparable tradeoffs and tied vectors preserved by finite Pareto operator
+PASS Pareto vectors reject unknown and malformed values
+PASS new structural indirect inverse remains composition unsupported
+PASS comparison does not mutate target or source
+14 Pareto checks passed
+
+SHA-256 index.html: 72b8e8e8326e00e2fd1f3719916a43947efba3303ae487c1bf097006b82bdc5a
 PASS suite completa seleccionada
 
-=== REGRESIÓN INTEGRAL DE NAVEGADOR (39/39 scripts) ===
+=== REGRESIÓN INTEGRAL DE NAVEGADOR (40/40 scripts) ===
 === accessibility_browser.py: exit 0 ===
 PASS accessibility: skip link, stable keyboard focus for area and module, pressed state, modal and focus return
 PASS localization: 10 exercises and feedback in English, English glossary search, Spanish canonical criteria language boundary
@@ -719,6 +736,14 @@ PASS weight changes recompute without state mutation
 PASS invalid weight rejected atomically
 PASS mobile English cost and no browser errors
 
+=== semantic_pareto_browser.py: exit 0 ===
+PASS two real alternatives and dominance
+PASS equal weighted cost does not erase dominance
+PASS direct route without intermediate and no mutation
+PASS new direct bridge explicitly selectable
+PASS legacy planner and scientific dossier unchanged
+PASS Pareto English mobile and no browser errors
+
 === semantic_routes_browser.py: exit 0 ===
 PASS route distinguishes no path and identity
 PASS topology without evidence does not certify route
@@ -745,4 +770,4 @@ PASS: invalidación y restauración de B
 PASS: ruta mixta en cuatro etapas
 PASS: exportación y lectura JSON; acciones 53
 
-Regresión integral de navegador: PASS (39/39; 183 etiquetas). Una tanda agotó el tiempo de herramienta; se completaron sólo los scripts pendientes.
+Regresión integral de navegador: PASS (40/40; 189 etiquetas).

@@ -189,3 +189,8 @@ Base R031 10aa1e6487e1bc306051ccd4c0a8de92de8e6eb9, despliegue SUCCESS confirmad
 ## R033 — Costo semántico multidimensional
 
 Base R032 044b1aada74d8d8bf7cb35b2a3f32f04c86048be, despliegue SUCCESS observado. Regresión ejecutada: 399 controles deterministas (excluye resumen) y 39/39 scripts Chromium exit 0, 183 etiquetas PASS, total 582. Una tanda agotó el tiempo de herramienta; los recorridos pendientes se completaron por separado. HTML SHA-256 df29c0f239a23bab74040b33a25bb5f64d5e08dde425c9af7468995e3116072e. Reconstrucción exacta de 99 archivos locales, siete nuevos o modificados. 91 archivos no documentales de la base coinciden por Git; documentación remota preservada. Pruebas offline page.set_content, no HTTP real ni evaluación independiente. Despliegue R033 pendiente al corte.
+
+
+## R034 — Alternativas y frontera de Pareto
+
+Base R033 887c3c58241af5364e8c9551636acb5a6db92506, despliegue SUCCESS observado. Regresión ejecutada: 413 controles deterministas (excluye resumen), 40/40 scripts Chromium exit 0, 189 etiquetas PASS, total 602. 14 deterministas y seis de navegador nuevos. Una prueba inicial incluyó por error el ID de una copia en lista de originales; se corrigió el fixture y se reejecutó. HTML SHA-256 72b8e8e8326e00e2fd1f3719916a43947efba3303ae487c1bf097006b82bdc5a. Reconstrucción exacta 101 archivos locales, siete modificados/nuevos. 93 archivos no documentales de la base coinciden por Git; se preservan documentos remotos. Pruebas offline page.set_content; sin HTTP real ni evaluación independiente. Despliegue R034 pendiente al corte.
