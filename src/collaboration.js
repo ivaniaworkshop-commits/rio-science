@@ -477,5 +477,26 @@ function composeBridges(firstText,secondText){
  if(JSON.stringify(receipt).length>INDEX_LIMIT)throw Error('Bridge chain size limit');return receipt;
 }
 function verifyBridgeChain(text){if(typeof text!=='string'||text.length>INDEX_LIMIT)throw Error('Bridge chain size limit');const r=JSON.parse(text);if(!r||r.schema!=='rio-semantic-chain/1'||!Array.isArray(r.steps)||r.steps.length!==2)throw Error('Invalid bridge chain');const expected=composeBridges(...r.steps.map(x=>JSON.stringify(x)));if(!equalReport(expected,r))throw Error('Bridge chain mismatch');return expected;}
-return {create,createGraph,createComparison,createObservational,createInstrument,parseComparison,parseObservational,restore,memory,createExperienceIndex,importExperienceIndex,captureReuse,recordReuse,genealogyBundle,importGenealogy,ancestryBundle,importAncestry,ancestryQuery,ancestrySearch,captureAncestry,mergeAncestries,forestSummary,forestSearch,captureForest,forestReconcile,semanticBridge,bridgeCatalog,queryBridge,verifyBridgeReceipt,composeBridges,verifyBridgeChain};})();
+// R032: finite simple routes; topology is not evidence of executability.
+function semanticRoutes(source,target,traces={},firstReceipt=null){
+ const missions=['parity','comparison','observational','instrument'];
+ if(!missions.includes(source)||!missions.includes(target)||!traces||typeof traces!=='object'||Array.isArray(traces))throw Error('Invalid route request');
+ const keys=Object.keys(traces);if(keys.some(k=>!missions.includes(k)||typeof traces[k]!=='string')||(firstReceipt!==null&&typeof firstReceipt!=='string')||keys.reduce((n,k)=>n+traces[k].length,0)+(firstReceipt?.length||0)>INDEX_LIMIT)throw Error('Route evidence limit');
+ const reports=new Map();for(const k of keys){const r=restore(traces[k]).report();if(r.graphId!==k)throw Error('Route mission mismatch');reports.set(k,r);}
+ const first=firstReceipt===null?null:verifyBridgeReceipt(firstReceipt);
+ if(first&&(!reports.has(source)||!equalReport(first.source,reports.get(source))))throw Error('First receipt source mismatch');
+ const paths=[];function visit(at,vertices,edges){if(at===target){if(edges.length)paths.push({vertices,edges});return;}for(const e of BRIDGE_REGISTRY.filter(e=>e.source===at)){if(!vertices.includes(e.target))visit(e.target,[...vertices,e.target],[...edges,e]);}}
+ visit(source,[source],[]);
+ const routes=paths.map(({vertices,edges})=>{const evaluated=edges.map(e=>{const missing=[e.source,e.target].filter(k=>!reports.has(k));const r=missing.length?null:queryBridge(e.id,traces[e.target],traces[e.source]);return {bridge:e.id,source:e.source,target:e.target,missing,decisions:r?r.results.map(x=>({taskId:x.taskId,decision:x.decision})):[],receipt:r};});
+  let status='EVIDENCE_REQUIRED',chain=null;
+  if(evaluated.every(e=>e.receipt)){const decisions=evaluated.flatMap(e=>e.decisions.map(x=>x.decision));const admissible=d=>d==='PROPOSE_VALUE'||d==='TARGET_ALREADY_CURRENT';
+   if(edges.length===1)status=decisions.every(d=>d==='TARGET_ALREADY_CURRENT')?'ALREADY_CURRENT':decisions.every(admissible)?'DIRECT_PROPOSAL':decisions.some(admissible)?'PARTIAL_PROPOSAL':'BLOCKED';
+   else if(edges.length===2&&edges[0].id===BRIDGE_LOOKUP&&edges[1].id===BRIDGE_COUNTS){if(!decisions.every(admissible))status='BLOCKED';else if(!first)status='INTERMEDIATE_RECEIPT_REQUIRED';else {try{chain=composeBridges(firstReceipt,JSON.stringify(evaluated[1].receipt));status='REVALIDATED_PROPOSAL_CHAIN';}catch{status='CHAIN_PRECONDITION_FAILED';}}}
+   else status='COMPOSITION_UNSUPPORTED';
+  }
+  return {vertices,bridges:edges.map(e=>e.id),hops:edges.length,steps:evaluated.map(({receipt,...step})=>step),status,chain};
+ }).sort((a,b)=>a.hops-b.hops||a.bridges.join('|').localeCompare(b.bridges.join('|')));
+ return {schema:'rio-semantic-routes/1',source,target,status:source===target?'IDENTITY_NO_TRANSFER':routes.length?'ROUTES_FOUND':'NO_ROUTE',routes,independence:'UNKNOWN',limitation:'Simple directed routes in the closed registry. Hop count is not time or scientific quality. No automatic execution, observations or acceptance; no inferred lossless inverse.'};
+}
+return {create,createGraph,createComparison,createObservational,createInstrument,parseComparison,parseObservational,restore,memory,createExperienceIndex,importExperienceIndex,captureReuse,recordReuse,genealogyBundle,importGenealogy,ancestryBundle,importAncestry,ancestryQuery,ancestrySearch,captureAncestry,mergeAncestries,forestSummary,forestSearch,captureForest,forestReconcile,semanticBridge,bridgeCatalog,queryBridge,verifyBridgeReceipt,composeBridges,verifyBridgeChain,semanticRoutes};})();
 if(typeof module!=='undefined'&&module.exports)module.exports=RioCollaboration;
