@@ -209,3 +209,8 @@ Base R035 b0a0f9739040de994e09d55d30921c1daac8c7e3, despliegue SUCCESS observado
 ## R037 — Ledger acumulativo de conocimiento
 
 Base R036 8d154cdb24765caaa1ee8fca90fde31c0a065fd0, despliegue SUCCESS observado. Regresión: 457 controles deterministas (excluye resumen), 43 scripts Chromium exit 0, 211 etiquetas de navegador; 668 combinados. 16 deterministas y cinco controles de navegador nuevos; incremento +21 frente a R036 (647). HTML SHA-256 79fa2b2fbce65b31525b7703af6746f6e2fe2753cf6d13b779505e1f710edd4e. Reconstrucción exacta 107 archivos locales, siete nuevos o modificados; 99 archivos no documentales de la base coinciden por Git. Documentación remota preservada. Pruebas offline page.set_content, no HTTP real ni evaluación independiente. Despliegue R037 pendiente al corte.
+
+
+## R038 — Recuperación indexada de conocimiento histórico
+
+Base R037 3199d87df24fbdf39d9eef1519451f3f4ded1a07, despliegue SUCCESS observado. Regresión: 469 controles deterministas (excluye resumen), 44 scripts Chromium exit 0, 216 etiquetas PASS o PASS: de navegador; total 685. Nuevos: 12 deterministas y cinco de navegador, incremento +17 respecto a 668. Prueba de 12 huellas distintas con misma suma: 12 consultas con un candidato y una con cero. Reducción 91.67% de candidatos examinados respecto a revisar 12 unidades en una búsqueda compatible; no mide tiempo ni costo de construir el índice. HTML SHA-256 c46b7ee8cfbc6b7a2dffa04d42f99509c75e972f46c1564677ef1b5e96b649ae. Reconstrucción exacta 109 archivos locales, siete nuevos/modificados. 101 archivos no documentales de la base coinciden por Git; documentación remota preservada. Pruebas offline page.set_content, sin HTTP real ni evaluación independiente. Despliegue R038 pendiente al corte.

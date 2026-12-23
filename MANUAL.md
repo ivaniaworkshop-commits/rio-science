@@ -542,3 +542,8 @@ En Aprender → Misión colaborativa por contratos → Valor marginal del conoci
 ## R037 — Ledger acumulativo de conocimiento
 
 En Aprender → Misión colaborativa por contratos → Ledger acumulativo de conocimiento, registra la traza actual bajo una etiqueta local (1–24 caracteres ASCII alfanuméricos, guion o guion bajo). Repite la etiqueta sólo si la investigación extiende la traza anterior. Consulta, exporta o revalida un ledger JSON para reemplazar el actual. El archivo conserva trazas, no métricas confiadas. No introducir datos personales.
+
+
+## R038 — Recuperación indexada de conocimiento histórico
+
+En Aprender → Misión colaborativa por contratos → Ledger acumulativo de conocimiento, registra o importa un ledger revalidado y pulsa Buscar conocimiento compatible. Selecciona una propuesta y copia a un borrador vacío. Entrega explícitamente para revalidar. La genealogía conserva el prefijo de aceptación recuperado. No introducir datos personales.

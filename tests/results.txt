@@ -544,7 +544,22 @@ PASS limits and idempotence at capacity
 PASS summary returned as detached data
 16 knowledge ledger checks passed
 
-SHA-256 index.html: 79fa2b2fbce65b31525b7703af6746f6e2fe2753cf6d13b779505e1f710edd4e
+=== node tests/ledger_query.test.cjs ===
+PASS empty lookup preserves no match and blocks dependent tasks
+PASS current proposal with first seen provenance and no mutation
+PASS historical transient origin retrieved at exact acceptance prefix
+PASS equal sum different ordered source rejected
+PASS only requested dependency closure searched
+PASS cross mission excludes all candidates
+PASS current accepted unit is not a draft
+PASS revisions invalidate a previously displayed proposal
+PASS altered answer or origin rejected
+PASS restored index deterministic and membership updated
+PASS index matches reference replay across 12 distinct footprints
+PASS detached proposal and invalid target cannot mutate ledger
+12 ledger query checks passed
+
+SHA-256 index.html: c46b7ee8cfbc6b7a2dffa04d42f99509c75e972f46c1564677ef1b5e96b649ae
 PASS suite completa seleccionada
 
 === accessibility_browser.py ===
@@ -734,6 +749,15 @@ PASS shared unit and distinct track membership
 PASS failed import leaves ledger and research unchanged
 PASS portable ledger restores and reexports byte exact
 PASS English mobile view and ledger survives language change
+
+EXIT=0
+
+=== ledger_query_browser.py ===
+PASS indexed historical proposal read-only
+PASS existing draft protected
+PASS explicit acceptance preserves historical prefix genealogy
+PASS accepted unit excluded and ledger unchanged
+PASS English mobile view
 
 EXIT=0
 
