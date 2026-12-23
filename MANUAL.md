@@ -557,3 +557,8 @@ En Aprender → Misión colaborativa por contratos → Ledger acumulativo de con
 ## R040 — Relevancia semántica multidimensional
 
 En Aprender → Misión colaborativa por contratos → Ledger acumulativo de conocimiento, registra o importa un ledger validado. Selecciona contrato y procedencia opcionales; consulta la relevancia y navega las páginas. Para recuperar un borrador utiliza Buscar conocimiento compatible. La relevancia sólo autoriza inspección. No introducir datos personales.
+
+
+## R041 — Historial de ocurrencias de conocimiento
+
+En Aprender → Misión colaborativa por contratos → Ledger acumulativo de conocimiento, consulta el historial de ocurrencias, con filtros de etiqueta y contrato y páginas de resultados. La inspección no autoriza copia ni entrega. No introducir datos personales.
