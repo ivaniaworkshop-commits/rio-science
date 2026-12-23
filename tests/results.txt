@@ -441,10 +441,26 @@ PASS altered receipt or intermediate linkage rejected
 PASS size guard and malformed chain
 16 chain checks passed
 
-SHA-256 index.html: 6a4510f76a3e1516398595d70dfdb2723287bedb5d7d8c72f98d17342f28090c
+=== node tests/semantic_routes.test.cjs ===
+PASS all sixteen ordered mission pairs match directed registry
+PASS simple path excludes observational-comparison cycles
+PASS structural route needs traces, no implied execution
+PASS partial evidence localizes missing intermediate
+PASS current intermediate without receipt cannot certify chain
+PASS valid first receipt and exact replay produce chain
+PASS pending intermediate blocks second transition
+PASS different target vector blocks even with valid receipt
+PASS same values with different middle history cannot certify chain
+PASS direct route distinguishes proposals and current results
+PASS direct route preserves compatible half without calling whole ready
+PASS malformed, wrong mission, tampered and oversize evidence rejected
+PASS read-only deterministic route report
+13 semantic route checks passed
+
+SHA-256 index.html: 6c4795d74e42037d50d555f1ae1f961a9a4dbf0a2f67d9b02f9fec1c226be0f9
 PASS suite completa seleccionada
 
-=== REGRESIÓN INTEGRAL DE NAVEGADOR (37/37 scripts) ===
+=== REGRESIÓN INTEGRAL DE NAVEGADOR (38/38 scripts) ===
 === accessibility_browser: exit 0 ===
 PASS accessibility: skip link, stable keyboard focus for area and module, pressed state, modal and focus return
 PASS localization: 10 exercises and feedback in English, English glossary search, Spanish canonical criteria language boundary
@@ -678,6 +694,14 @@ PASS editing reopens review; explicit action can mark again
 PASS final step does not wrap or implicitly mark other steps
 PASS English label, contextual help binding, mobile width and no JS errors
 
+=== semantic_routes_browser: exit 0 ===
+PASS route distinguishes no path and identity
+PASS topology without evidence does not certify route
+PASS blocked and missing receipt distinguished
+PASS composed route read-only with validated receipt
+PASS malformed receipt clears route without changing dossier
+PASS mobile English route and no browser errors
+
 === shortcut_browser: exit 0 ===
 PASS atajo: ausencia inicial, fuente no verificada, acción explícita, teclado y ayuda; no cambia sustento
 PASS atajo: preserva referencias desconocidas y sincroniza deshacer/rehacer
@@ -696,4 +720,4 @@ PASS: invalidación y restauración de B
 PASS: ruta mixta en cuatro etapas
 PASS: exportación y lectura JSON; acciones 53
 
-543 controles: 372 deterministas + 171 etiquetas de navegador. R030: 165 etiquetas históricas, no 171; corrección de conteo.
+Regresión integral de navegador: PASS (38/38; 177 etiquetas). Dos ejecuciones por lotes agotaron el tiempo de herramienta; se completaron sólo los scripts pendientes.

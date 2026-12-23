@@ -122,3 +122,8 @@ Registro cerrado de dos puentes versionados: OBS_BINARY_ORIGINALS_TO_INTEGER_SUM
 ## R031 — Composición verificable de puentes
 
 Tres puentes versionados, 20 roles y 26 contratos. El nuevo puente requiere U01/U02 y V01/V03 vigentes, excluye copias y conserva denominadores. La composición exige un prefijo exacto y ambas aceptaciones intermedias posteriores a la propuesta, sin revisiones intermedias. Reproduce los recibos y vínculos; no acredita uso humano, identidad externa, independencia, causalidad ni aceptación final. Se descartó paridad porque su corpus fijo no admite los vectores de pertenencia.
+
+
+## R032 — Calculadora de rutas semánticas
+
+semanticRoutes enumera rutas simples del catálogo cerrado de tres puentes y cuatro misiones: 16 pares ordenados, cuatro rutas no triviales, cuatro identidades y ocho sin ruta. Excluye ciclos; paridad permanece aislada. Ordena por número de saltos, no costo observado. Revalida trazas opcionales con límite agregado de un millón de caracteres; expone bloqueos y propuestas parciales. La única cadena de dos saltos exige primer recibo y composeBridges. No crea observaciones, no transfiere aceptación, no prueba uso humano, autoría ni independencia. No exporta un formato de ruta adicional. Conserva 20 roles y 26 contratos.

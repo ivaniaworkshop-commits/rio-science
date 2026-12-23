@@ -512,3 +512,8 @@ En Aprender → Misión colaborativa por contratos → Comparación de dos fuent
 ## R031 — Composición verificable de puentes
 
 El catálogo incorpora INTEGER_BINARY_SUMS_TO_OBS_COUNTS/1 y la composición fija instrumento → comparación → observación. Utiliza trazas exportadas y aceptaciones intermedias explícitas; verifica el recibo compuesto. Los registros observacionales deben existir previamente y ser binarios completos, con vectores ordenados iguales. No se crean observaciones. No introducir datos personales.
+
+
+## R032 — Calculadora de rutas semánticas
+
+En Aprender → Misión colaborativa por contratos, consulta el planificador de rutas semánticas. Elige la misión de origen y utiliza la misión activa como destino. Las trazas opcionales y el primer recibo permiten revalidar las transiciones. Una ruta estructural no demuestra ejecución ni aceptación. No introducir datos personales.
