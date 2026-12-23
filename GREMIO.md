@@ -97,3 +97,8 @@ Grafo portable rio-reuse-ancestry/1: cada nodo preserva sesión y vínculos a an
 ## R026 — Recuperación genealógica profunda
 
 ancestrySearch conserva candidatos distintos aunque coincidan las respuestas. Reutiliza memoryReports y valida todos los nodos. La función anterior ancestryQuery continúa limitada a la raíz para mantener compatibilidad. captureAncestry acepta un origen opcional; preserva su subgrafo. Se comprobó una respuesta disponible sólo a distancia dos y la selección de un origen alternativo. No hereda aceptación ni acredita independencia. Límites R025 y 20 roles/26 contratos sin cambios; persistencia manual.
+
+
+## R027 — Conciliación de múltiples genealogías
+
+Bosque portable rio-reuse-forest/1: hasta 12 paquetes raíz, 64 nodos y 128 relaciones agregadas; un millón de caracteres, límites de sesión y profundidad R025. Deduplicación de nodos por sesión y enlaces remapeados, preservando raíces distintas. Consulta todos los nodos de misión compatible; una propuesta por nodo/tarea y raíces de pertenencia. Captura el subgrafo seleccionado. Divergencias entre respuestas aceptadas de raíces comparables por misión y contrato se marcan DIVERGENT_RESULTS_CONTEXT_REQUIRED, no contradicción; independencia UNKNOWN. Exportación manual, sin autoridad ni autenticación de fuentes. 20 roles y 26 contratos conservados.

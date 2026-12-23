@@ -1,0 +1,20 @@
+const A=require('node:assert/strict'),C=require('../src/collaboration.js');let n=0;
+const check=(name,f)=>{f();n++;console.log('PASS '+name)};
+const j=g=>JSON.stringify(g.report()),sub=(g,id,v)=>g.submit(id,v,g.report().tasks.find(t=>t.id===id).token),pack=(g,r=[])=>C.ancestryBundle(j(g),r);
+const leaf=C.createComparison();sub(leaf,'U01','12');sub(leaf,'U02','9');const l=pack(leaf);
+function branch(id,answer,revise=false){const g=C.createComparison();if(revise)g.reviseValues('B',[8],1);const c=C.captureAncestry(j(g),l,id);sub(g,id,answer);return {g,b:pack(g,[C.recordReuse(c,j(g))])};}
+const p=branch('U01','12'),q=branch('U02','9');const f=C.mergeAncestries([p.b,q.b]),sum=C.forestSummary(f),target=C.createComparison();
+check('shared ancestor stored once; roots preserved',()=>{A.equal(sum.nodes,3);A.equal(sum.edges,2);A.deepEqual(sum.roots,[1,2]);A.deepEqual(sum.shared,[{id:0,roots:[1,2]}]);A.equal(sum.independence,'UNKNOWN')});
+check('duplicate input idempotent',()=>A.equal(C.mergeAncestries([p.b,q.b,p.b]),f));
+check('a root can also be an ancestor of another root',()=>{const r=C.forestSummary(C.mergeAncestries([p.b,l]));A.deepEqual(r.roots,[1,0]);A.deepEqual(r.shared,[{id:0,roots:[1,0]}])});
+check('shared node yields one proposal with two root memberships',()=>{const r=C.forestSearch(j(target),f,['U01']);A.equal(r.proposals.length,2);A.deepEqual(r.proposals[0].roots,[1,2]);A.equal(r.proposals[0].origin,0)});
+check('capture selects precise subgraph and preserves ancestor',()=>{const g=C.createComparison(),c=C.captureForest(j(g),f,'U01',1);sub(g,'U01','12');const r=JSON.parse(pack(g,[C.recordReuse(c,j(g))]));A.equal(r.nodes.length,3);A.equal(r.nodes[2].links[0].origin,1)});
+check('identical session different links remain distinct',()=>{const a=C.createComparison();sub(a,'U01','12');const r=C.forestSummary(C.mergeAncestries([p.b,pack(a)]));A.equal(r.nodes,3);A.equal(r.roots.length,2)});
+check('different accepted answers preserved as contextual divergence',()=>{const a=C.createComparison(),b=C.createComparison();sub(a,'U02','9');b.reviseValues('B',[8],1);sub(b,'U02','8');const r=C.forestSummary(C.mergeAncestries([pack(a),pack(b)]));A.deepEqual(r.divergences,[{graphId:'comparison',taskId:'U02',roots:[0,1],answers:['9','8'],status:'DIVERGENT_RESULTS_CONTEXT_REQUIRED'}]);A.equal(r.independence,'UNKNOWN')});
+check('mixed missions isolated in query',()=>{const r=C.forestSearch(j(target),C.mergeAncestries([p.b,pack(C.create())]),['U01']);A.equal(r.examined,2);A.equal(r.excluded,1)});
+check('equal sum with different sources excluded',()=>{const a=C.createComparison();a.reviseValues('A',[12],1);A.equal(C.forestSearch(j(a),f,['U01']).proposals.length,0)});
+check('invalid and unreachable nodes rejected',()=>{let x=JSON.parse(f);x.nodes[0].session.tasks[0].last.answer='99';A.throws(()=>C.forestSummary(JSON.stringify(x)));x=JSON.parse(f);x.roots=[1];A.throws(()=>C.forestSummary(JSON.stringify(x)));x=JSON.parse(f);x.nodes[0].extra=true;A.throws(()=>C.forestSummary(JSON.stringify(x)))});
+check('cycle and duplicated roots rejected',()=>{let x=JSON.parse(f);x.nodes[1].links[0].origin=1;A.throws(()=>C.forestSummary(JSON.stringify(x)));x=JSON.parse(f);x.roots.push(1);A.throws(()=>C.forestSummary(JSON.stringify(x)))});
+check('invalid inputs and limits rejected',()=>{A.throws(()=>C.mergeAncestries([]));A.throws(()=>C.mergeAncestries(Array(13).fill(l)));A.throws(()=>C.mergeAncestries([l,'{}']));A.throws(()=>C.captureForest(j(target),f,'U01',99));A.throws(()=>C.forestSearch(j(target),f,['UNKNOWN']))});
+check('query read-only and deterministic',()=>{const before=j(target);A.deepEqual(C.forestSearch(before,f),C.forestSearch(before,f));A.equal(j(target),before)});
+console.log(n+' forest checks passed');

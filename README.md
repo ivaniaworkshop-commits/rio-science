@@ -195,3 +195,8 @@ En Aprender → Misión colaborativa por contratos → Genealogía entre generac
 ## R026 — Recuperación genealógica profunda
 
 En Aprender → Misión colaborativa por contratos → Genealogía entre generaciones, pega un paquete registrado y consulta los antecesores. El selector muestra todos los orígenes compatibles por entregable, ordenados por distancia mínima desde la raíz y posición canónica descendente. Elige el origen y copia al borrador vacío; entrega explícitamente para revalidar. El nuevo paquete conserva el subgrafo del origen elegido, no sus descendientes. La distancia no mide calidad de evidencia, verdad ni tiempo. No introducir datos personales.
+
+
+## R027 — Conciliación de múltiples genealogías
+
+En Aprender → Misión colaborativa por contratos → Conciliar múltiples genealogías, pega un array JSON de paquetes multigeneracionales o un bosque exportado. Concilia y consulta el objetivo; inspecciona nodos compartidos, raíces y divergencias. Elige el origen registrado y copia a un borrador vacío; entrega explícitamente para validar. Exporta el bosque para conservarlo. Las divergencias necesitan contexto y no prueban contradicción. No introducir datos personales.

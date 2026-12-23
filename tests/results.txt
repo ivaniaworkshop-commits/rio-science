@@ -354,16 +354,32 @@ PASS different mission rejected
 PASS query deterministic
 11 ancestry search checks passed
 
-SHA-256 index.html: 6dc38bcd44a56f5433b405ebddb21b2b92d9b8291c34185bd86d5ea1496808bb
+=== node tests/forest.test.cjs ===
+PASS shared ancestor stored once; roots preserved
+PASS duplicate input idempotent
+PASS a root can also be an ancestor of another root
+PASS shared node yields one proposal with two root memberships
+PASS capture selects precise subgraph and preserves ancestor
+PASS identical session different links remain distinct
+PASS different accepted answers preserved as contextual divergence
+PASS mixed missions isolated in query
+PASS equal sum with different sources excluded
+PASS invalid and unreachable nodes rejected
+PASS cycle and duplicated roots rejected
+PASS invalid inputs and limits rejected
+PASS query read-only and deterministic
+13 forest checks passed
+
+SHA-256 index.html: eeb9466e0cd994fdc50f0d9dd4aa4544cb9fa81f142c2da7eaef3de2bcb1126f
 PASS suite completa seleccionada
 
 
-=== accessibility_browser.log (exit 0) ===
+=== accessibility_browser (exit 0) ===
 PASS accessibility: skip link, stable keyboard focus for area and module, pressed state, modal and focus return
 PASS localization: 10 exercises and feedback in English, English glossary search, Spanish canonical criteria language boundary
 PASS localization: language roundtrip preserves original scientific dossier, zero observed JS errors
 
-=== ancestry_browser.log (exit 0) ===
+=== ancestry_browser (exit 0) ===
 PASS copy explicit, first generation archived
 PASS three generations in separate pages with equal reports kept apart
 PASS full restore and byte-exact export; unrelated states unchanged
@@ -372,17 +388,17 @@ PASS legacy export refuses loss of deeper ancestry
 PASS edited source invalidates visible proposals
 PASS bilingual, mobile and no JS errors
 
-=== ancestry_search_browser.log (exit 0) ===
+=== ancestry_search_browser (exit 0) ===
 PASS all-node query; nearest recommended, ancestor-only answer available
 PASS explicit alternative copied, then accepted
 PASS selected ancestor retained without unrelated descendant
 PASS ancestor-only proposal copied in real UI
 PASS mobile bilingual no JS errors
 
-=== browser.log (exit 0) ===
+=== browser (exit 0) ===
 PASS Chromium offline: formulario, filtro, cálculo, puertas, exportación, importación, informe, ancho móvil y ausencia de errores JS
 
-=== calibration_browser.log (exit 0) ===
+=== calibration_browser (exit 0) ===
 PASS Chromium: comparación, kappa y métricas invariantes
 PASS Chromium: captura de revisión sin modificar evaluación
 PASS Chromium: cierre de lección exige evidencia
@@ -390,19 +406,19 @@ PASS Chromium: exportación, informe y readback
 PASS Chromium: importación inválida conserva expediente
 PASS Chromium: vista móvil y ausencia de errores JS
 
-=== collaboration_browser.log (exit 0) ===
+=== collaboration_browser (exit 0) ===
 PASS collaboration UI: rejection, source order, dependencies
 PASS collaboration UI: complete first workflow, bilingual draft preservation
 PASS collaboration UI: revision, invalidation, reconciliation
 PASS collaboration UI: export readback, isolation, mobile width and no JS errors
 
-=== comparison_input_browser.log (exit 0) ===
+=== comparison_input_browser (exit 0) ===
 PASS comparison input UI: invalid edit has no effects
 PASS comparison input UI: custom signed arrays complete original five contracts
 PASS comparison input UI: no-op, selective revalidation and preserved history
 PASS comparison input UI: export, language, isolated state and mobile width
 
-=== context_reuse_browser.log (exit 0) ===
+=== context_reuse_browser (exit 0) ===
 PASS no copy if source absent
 PASS explicit keyboard copy only changes destination, literal characters preserved, focus restored
 PASS undo redo
@@ -410,7 +426,7 @@ PASS nonempty destination protected, no silent synchronization
 PASS deliberate new copy from current source, no support change
 PASS source removal preserves destination; no JS errors
 
-=== experience_browser.log (exit 0) ===
+=== experience_browser (exit 0) ===
 PASS experience UI: dedup, distinct history, no session mutation
 PASS experience UI: two origins, draft protection, no implicit acceptance
 PASS experience UI: exact exported index readback
@@ -418,7 +434,15 @@ PASS experience UI: fresh-page recovery and query
 PASS experience UI: tampered replacement rejected, dossier and other session untouched
 PASS experience UI: English, mobile and no JS errors
 
-=== genealogy_browser.log (exit 0) ===
+=== forest_browser (exit 0) ===
+PASS merge shared ancestor and read-only query
+PASS forest export contains unique nodes and both roots
+PASS explicit selected proposal and accepted lineage
+PASS selected subgraph excludes unrelated branch
+PASS altered forest rejected without changing session or dossier
+PASS bilingual mobile without JS errors
+
+=== genealogy_browser (exit 0) ===
 PASS explicit indexed copy, acceptance and historical origin
 PASS edited draft rejection retains provenance
 PASS portable bundle preserves full source after index replacement
@@ -427,13 +451,13 @@ PASS tampered import rejected atomically
 PASS clearing copied draft discards unsubmitted origin
 PASS mobile, English and no JS errors
 
-=== graph_browser.log (exit 0) ===
+=== graph_browser (exit 0) ===
 PASS graph UI: alternative graph, independent branches, complete contract chain
 PASS graph UI: selective invalidation, retained acceptance, corrected conclusion
 PASS graph UI: isolated missions, bilingual navigation, draft preservation
 PASS graph UI: export readback, dossier isolation, mobile and no JS errors
 
-=== guide_browser.log (exit 0) ===
+=== guide_browser (exit 0) ===
 PASS guía: ruta inicial, divulgación progresiva, siguiente/anterior, marcas independientes y conservación de datos
 PASS guía: 10 pasos, todas sus herramientas, ayudas en botones y campos renderizados
 PASS guía: 150 ejemplos, búsqueda, diálogo de ayuda por teclado y Escape
@@ -443,20 +467,20 @@ PASS guía: niveles, navegación e instrucciones bilingües, ancho móvil, cero 
 PASS guía: cobertura estructural en 12 módulos con fixtures poblados; 3521 controles/indicadores inspeccionados (instancias, no únicos)
 PASS guía: evento de concurrencia simulado suspende guardado y conserva la copia anterior
 
-=== guild_browser.log (exit 0) ===
+=== guild_browser (exit 0) ===
 PASS guild UI: evidence-scoped role proposal and catalog
 PASS guild UI: partial target, reuse, and blocked descendants
 PASS guild UI: JSON export readback
 PASS guild UI: bilingual continuity, mobile width, scientific state unchanged
 
-=== instrument_browser.log (exit 0) ===
+=== instrument_browser (exit 0) ===
 PASS instrument UI: scoped role mapping and blocked synthesis
 PASS instrument UI: first revision completed after wrong output rejected
 PASS instrument UI: query revision preserves key mapping
 PASS instrument UI: revised contract, trace and staffing export readback
 PASS instrument UI: language, isolated sessions, mobile width and scientific state
 
-=== integrity_browser.log (exit 0) ===
+=== integrity_browser (exit 0) ===
 PASS Chromium: importación rechazada sin sobrescribir expediente: duplicado
 PASS Chromium: importación rechazada sin sobrescribir expediente: referencia
 PASS Chromium: importación rechazada sin sobrescribir expediente: estado
@@ -464,7 +488,7 @@ PASS Chromium: importación rechazada sin sobrescribir expediente: puntuación
 PASS Chromium: Iris, 150 fichas, 8 decisiones G02 conservadas, JSON equivalente, Markdown completo
 PASS Chromium: duplicado editado suspende métricas y exportación; recuperación tras corregir
 
-=== memory_browser.log (exit 0) ===
+=== memory_browser (exit 0) ===
 PASS memory UI: read-only query proposes two ready roots
 PASS memory UI: existing draft protected
 PASS memory UI: explicit draft copy and separate submission
@@ -472,13 +496,13 @@ PASS memory UI: dependent reuse requires accepted compatible inputs
 PASS memory UI: changed archive and incompatible mission rejected atomically
 PASS memory UI: equal sum does not collapse origins; dossier, other session, English and mobile preserved
 
-=== missions_browser.log (exit 0) ===
+=== missions_browser (exit 0) ===
 PASS missions UI: incorrect submission, focus, bilingual continuity
 PASS missions UI: six produced deliverables, no multiple choice
 PASS missions UI: draft changes distinguished from last evaluated submission
 PASS missions UI: JSON readback, isolation, reset, mobile width and no JS errors
 
-=== observational_browser.log (exit 0) ===
+=== observational_browser (exit 0) ===
 PASS observational UI: new graph, scoped role proposals and blocked descendants
 PASS observational UI: complete first mission, duplicate and causal rejection
 PASS observational UI: correction preserves protocol branch and replans
@@ -486,43 +510,43 @@ PASS observational UI: reconciled conclusion after data correction
 PASS observational UI: trace and staffing export readback
 PASS observational UI: language, separate graph sessions, mobile, scientific state intact
 
-=== observational_input_browser.log (exit 0) ===
+=== observational_input_browser (exit 0) ===
 PASS observational input: invalid input atomic
 PASS observational input: unequal denominators, duplicate and count-only error rejected
 PASS observational input: no-op, selective revision and inverse count-only error
 PASS observational input: export, bilingual, mobile, isolated dossier
 
-=== origin_browser.log (exit 0) ===
+=== origin_browser (exit 0) ===
 PASS origen: hipótesis preservada, resultado distinto, vínculo explícito sin herencia de evidencia ni puertas
 PASS origen: borrado de origen impedido, corrección explícita con histórico, deshacer y rehacer
 PASS origen: readback JSON, informe, ausencia de errores JavaScript
 
-=== picker_browser.log (exit 0) ===
+=== picker_browser (exit 0) ===
 PASS selector: búsqueda por título, ningún cambio al buscar, estados sincronizados y ayuda contextual
 PASS selector: teclado, altas y bajas explícitas, referencias desconocidas conservadas y corregibles
 PASS selector: evita proponer autorreferencia, deshacer/rehacer y exportación sin cambios colaterales
 
-=== planner_browser.log (exit 0) ===
+=== planner_browser (exit 0) ===
 PASS planner UI: scoped objective, recommendation and keyboard focus
 PASS planner UI: reuse and replan after explicit acceptance
 PASS planner UI: selective revision and preserved independent target
 PASS planner UI: language, independent sessions, scientific state unchanged and mobile
 
-=== priority_browser.log (exit 0) ===
+=== priority_browser (exit 0) ===
 PASS Chromium: cola, impacto transitivo y brecha sin estimar
 PASS Chromium: recalcula cola sin perder edición
 PASS Chromium: exportación, informe y readback
 PASS Chromium: importación inválida no sobrescribe cola
 PASS Chromium: vista móvil y ausencia de errores JS
 
-=== profiles_browser.log (exit 0) ===
+=== profiles_browser (exit 0) ===
 PASS Chromium: perfiles mixtos, deduplicación y métricas invariantes
 PASS Chromium: exportación de selección, justificación y orientaciones
 PASS Chromium: readback de perfiles sobre expediente Iris
 PASS Chromium: rechazo de perfil inválido sin sobrescribir expediente
 PASS Chromium: vista móvil y ausencia de errores JS
 
-=== refutation_browser.log (exit 0) ===
+=== refutation_browser (exit 0) ===
 PASS Chromium: contraste nuevo UNKNOWN y rama independiente intacta
 PASS Chromium: objeción material propaga bloqueo
 PASS Chromium: reconciliación documentada recupera puertas
@@ -530,25 +554,25 @@ PASS Chromium: exportación JSON, informe y readback del contraste
 PASS Chromium: referencia inválida no sobrescribe expediente
 PASS Chromium: vista móvil y ausencia de errores JS
 
-=== relations_browser.log (exit 0) ===
+=== relations_browser (exit 0) ===
 PASS Chromium: invalidar raíz restringe descendientes y conserva rama independiente
 PASS Chromium: ciclo editado suspende exportación y se recupera al corregirlo
 PASS Chromium: exportación de relaciones, igualdad JSON, rechazo de ciclo genealógico sin sobrescribir
 PASS Chromium: vista de relaciones móvil sin errores JS
 
-=== release_browser.log (exit 0) ===
+=== release_browser (exit 0) ===
 PASS Chromium: HTML generado offline, 12 pestañas, módulos combinados, sin solicitudes HTTP(S) observadas
 PASS Chromium: objeto no textual rechazado, expediente activo conservado
 PASS Chromium: informe estructurado y roundtrip del expediente integrado
 
-=== restore_browser.log (exit 0) ===
+=== restore_browser (exit 0) ===
 PASS restore UI: exported partial session resumes in fresh page
 PASS restore UI: tampered checkpoint leaves active state untouched
 PASS restore UI: other mission rejected without side effects
 PASS restore UI: continue only stale tasks, preserve dossier and other mission
 PASS restore UI: bilingual and mobile layout, no JavaScript errors
 
-=== review_continue_browser.log (exit 0) ===
+=== review_continue_browser (exit 0) ===
 PASS advance without marking remains available
 PASS explicit keyboard action marks only current step, advances and focuses workspace
 PASS undo/redo preserves scientific data
@@ -557,17 +581,17 @@ PASS editing reopens review; explicit action can mark again
 PASS final step does not wrap or implicitly mark other steps
 PASS English label, contextual help binding, mobile width and no JS errors
 
-=== shortcut_browser.log (exit 0) ===
+=== shortcut_browser (exit 0) ===
 PASS atajo: ausencia inicial, fuente no verificada, acción explícita, teclado y ayuda; no cambia sustento
 PASS atajo: preserva referencias desconocidas y sincroniza deshacer/rehacer
 PASS atajo: múltiples fuentes conservan selector general y vínculo anterior, sin errores JS
 
-=== training_browser.log (exit 0) ===
+=== training_browser (exit 0) ===
 PASS adaptive UI: wrong answer, keyboard focus, help, bilingual state continuity
 PASS adaptive UI: all six competencies, distinct transfer cases, delayed reference feedback
 PASS adaptive UI: JSON readback, dossier byte identity, navigation, reset, mobile width and no JS errors
 
-=== transfer_browser.log (exit 0) ===
+=== transfer_browser (exit 0) ===
 PASS: copia no satisface E4; dos raíces declaradas distintas y aviso no demuestra independencia
 PASS: contradicción material bloquea sólo rama afectada
 PASS: cierre contra hipótesis preserva refutación
