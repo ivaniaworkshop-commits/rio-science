@@ -552,3 +552,8 @@ En Aprender → Misión colaborativa por contratos → Ledger acumulativo de con
 ## R039 — Índices semánticos secundarios
 
 En Aprender → Misión colaborativa por contratos → Ledger acumulativo de conocimiento, registra o importa un ledger validado. Introduce opcionalmente un ID de contrato y pulsa Explorar relaciones del ledger. El panel sólo inspecciona antecedentes; usa Buscar conocimiento compatible para obtener una propuesta revalidada. No introducir datos personales.
+
+
+## R040 — Relevancia semántica multidimensional
+
+En Aprender → Misión colaborativa por contratos → Ledger acumulativo de conocimiento, registra o importa un ledger validado. Selecciona contrato y procedencia opcionales; consulta la relevancia y navega las páginas. Para recuperar un borrador utiliza Buscar conocimiento compatible. La relevancia sólo autoriza inspección. No introducir datos personales.
