@@ -274,3 +274,7 @@ En Aprender → Misión colaborativa por contratos → Ledger acumulativo de con
 ## R042 — Guardado local en origen real
 
 En Archivos, guardado y recuperación, si otra pestaña cambia o borra la copia local, el guardado se suspende y el botón pasa a Reactivar guardado local. Recuperar copia local usa siempre la copia vigente. Una copia que esta versión no puede leer se conserva hasta que la sustituyas o la borres. No introducir datos personales.
+
+## R043 — Almacenamiento lleno o bloqueado y Firefox
+
+Si el navegador no puede guardar, por falta de espacio o por bloqueo, aparece un aviso visible en la página y el botón indica Guardado local con error. Exporta JSON antes de cerrar o recargar: sólo se conserva la última copia que sí se guardó. No introducir datos personales.
