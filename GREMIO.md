@@ -176,3 +176,7 @@ ledger.history(track,taskId,page,pageSize) reconstruye cinco tipos de ocurrencia
 ## R042 — Guardado local en origen real
 
 Procedimiento adquirido: una función que depende del navegador se prueba en un origen real, no sólo con un sustituto en memoria. El Storage simulado conservaba 740 controles aprobados mientras existían cinco fallos entre pestañas. Releer el estado compartido antes de sustituirlo o recuperarlo, y tratar lo ilegible como desconocido, no como ausente. Límite: roles emulados, sin evaluación independiente.
+
+## R043 — Almacenamiento lleno o bloqueado y Firefox
+
+Procedimiento adquirido: un indicador de éxito debe derivar del resultado de la operación, no de la intención de activarla, y un aviso de posible pérdida debe verse sin abrir un panel. Provocar el fallo real, agotando la cuota, reveló un estado «activo» falso que las rutas normales no mostraban. Límite: roles emulados, sin evaluación independiente.

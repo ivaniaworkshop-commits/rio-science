@@ -1,4 +1,4 @@
-=== R042 · python build.py · RC=0 ===
+=== R043 · python build.py · RC=0 ===
 
 === node tests/ancestry_search.test.cjs · RC=0 · PASS=11 ===
 PASS ancestor-only answer recovered
@@ -927,6 +927,12 @@ PASS origen real: una copia ilegible se anuncia, se conserva y sólo se sustituy
 PASS origen real: cambiar idioma en otra pestaña no desactiva el guardado
 PASS origen real: borrar en otra pestaña no se revierte y conserva el expediente abierto
 
+=== python tests/storage_quota_browser.py · RC=0 · PASS=4 ===
+PASS cuota chromium: sin espacio no se declara activo; se activa al liberar espacio
+PASS cuota chromium: el fallo queda visible con el panel cerrado, conserva la copia y se recupera solo
+PASS cuota chromium: con almacenamiento bloqueado se informa y se puede seguir editando
+PASS cuota chromium: el conflicto entre pestañas también se avisa fuera del panel
+
 === python tests/training_browser.py · RC=0 · PASS=3 ===
 PASS adaptive UI: wrong answer, keyboard focus, help, bilingual state continuity
 PASS adaptive UI: all six competencies, distinct transfer cases, delayed reference feedback
@@ -940,5 +946,5 @@ PASS: invalidación y restauración de B
 PASS: ruta mixta en cuatro etapas
 PASS: exportación y lectura JSON; acciones 53
 
-SHA-256 index.html: b37400a952d453b79a6cdce524a5995270b55ca7fc112dfbbd29792db1f2a529
-TOTAL R042: 746 controles; 32 scripts deterministas y 48 de navegador; 0 fallos
+SHA-256 index.html: c9e44394b2846c91ce4999fe63dd8a1dee288ba7bf8765c0ea62ae6c2edf14b8
+TOTAL R043: 750 controles; 32 scripts deterministas y 49 de navegador; 0 fallos

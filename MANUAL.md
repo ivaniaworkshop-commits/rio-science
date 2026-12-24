@@ -566,3 +566,7 @@ En Aprender → Misión colaborativa por contratos → Ledger acumulativo de con
 ## R042 — Guardado local en origen real
 
 Con varias pestañas abiertas sólo una debe guardar. Si aparece «Guardado suspendido»: exporta JSON si necesitas conservar el expediente abierto; después usa Recuperar copia local para cargar la copia vigente, o Reactivar guardado local para sustituirla por el expediente abierto, previa confirmación. Recuperar no reactiva el guardado y puede deshacerse. Si se anuncia una copia ilegible, no se modifica hasta que confirmes su sustitución o su borrado. El guardado local no es una copia de seguridad: exporta JSON.
+
+## R043 — Almacenamiento lleno o bloqueado y Firefox
+
+Aviso «Tus cambios no se están guardando»: si menciona la escritura, exporta JSON y libera espacio del sitio en el navegador; la siguiente edición intentará guardar de nuevo. Si menciona integridad, corrige el error señalado en el expediente. Si menciona otra pestaña, consulta las instrucciones de R042. Al recargar se recupera la última copia guardada, sin las ediciones posteriores al fallo.
