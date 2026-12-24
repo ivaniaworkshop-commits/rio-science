@@ -1,7 +1,126 @@
+=== R042 · python build.py · RC=0 ===
 
-=== /opt/pyvenv/bin/python build.py ===
+=== node tests/ancestry_search.test.cjs · RC=0 · PASS=11 ===
+PASS ancestor-only answer recovered
+PASS equal answers preserve all three distinct origins
+PASS explicit selected origin retains only its ancestors
+PASS selected leaf does not inherit unrelated descendants
+PASS different same-sum source rejected
+PASS accepted and out-of-scope tasks not proposed
+PASS search does not mutate target
+PASS invalid targets and origins rejected
+PASS altered ancestor rejected
+PASS different mission rejected
+PASS query deterministic
+11 ancestry search checks passed
 
-=== node tests/core.test.cjs ===
+=== node tests/ancestry.test.cjs · RC=0 · PASS=17 ===
+PASS three generations preserve identical reports as distinct nodes when lineage differs
+PASS round trip canonical byte identity
+PASS shared ancestry deduplicated without loss of links
+PASS different lineage with equal report stays separate
+PASS legacy immediate links migrate; missing deeper lineage stays unknown
+PASS source change blocks capture
+PASS source change after capture blocks linkage
+PASS forward self and negative edges rejected
+PASS tampered relation and acceptance rejected
+PASS tampered ancestor report rejected
+PASS unreachable node rejected
+PASS duplicate and wrong root rejected
+PASS mismatched ancestry attached to record rejected
+PASS query does not accept or mutate
+PASS depth limit rejects seventeenth edge
+PASS oversize graph rejected before parse
+PASS legacy export refuses to discard deeper ancestry
+17 ancestry checks passed
+
+=== node tests/bridge_catalog.test.cjs · RC=0 · PASS=15 ===
+PASS catalog versioned and descriptive without executable payloads
+PASS lookup partitions transfer ordered bits, not queries
+PASS source and target unchanged and no acceptance inherited
+PASS same sum reordered vector refused
+PASS raw query values refused
+PASS same sum changed cardinality refused
+PASS missing transfer check blocks B only
+PASS no source acceptance means no proposal
+PASS source revision invalidates required current deliverables
+PASS revalidated revision changes B count
+PASS target current is not proposed again
+PASS closed registry rejects unknown identifiers and wrong directions
+PASS lookup receipt exact; changed bridge, vector or answer rejected
+PASS R029 receipt and API remain structurally identical through dispatcher
+PASS exhaustive finite vectors against both instrument revisions
+15 catalog checks passed
+
+=== node tests/bridge_chain.test.cjs · RC=0 · PASS=16 ===
+PASS existing binary originals map to full count tuple, copies excluded
+PASS two step composition records both intermediate acceptances
+PASS receipt does not prove use or mutate sessions
+PASS proposal alone cannot satisfy intermediate acceptance
+PASS one accepted sum insufficient
+PASS same numerical totals but different order rejected
+PASS missing outcome never becomes zero
+PASS target dependencies must be current
+PASS revised and reverted middle source requires new receipt
+PASS different trace prefix rejected despite equal values
+PASS already accepted first target not a new proposal
+PASS target already current not a new complete chain
+PASS wrong direction and cycles unsupported
+PASS both receipt and chain replay exact
+PASS altered receipt or intermediate linkage rejected
+PASS size guard and malformed chain
+16 chain checks passed
+
+=== node tests/bridge.test.cjs · RC=0 · PASS=13 ===
+PASS complete binary originals map to sums; copies excluded
+PASS no state mutation or inherited acceptance
+PASS same sum but reordered vector rejected
+PASS same sum but changed cardinality rejected
+PASS missing group blocked without treating missing as zero; other group usable
+PASS unaccepted source counts blocked
+PASS source revision invalidates counts
+PASS target current is not proposed again
+PASS unsupported reverse and other missions rejected
+PASS receipt replay exact and tampering rejected
+PASS tampered source and target rejected by replay
+PASS only group-specific sum not rate or conclusion
+PASS exhaustive 196 binary vectors pairs through actual contracts
+13 bridge checks passed
+
+=== node tests/collaboration.test.cjs · RC=0 · PASS=15 ===
+PASS dependency blocks premature work
+PASS duplicate root rejected
+PASS accept sources
+PASS fan-out ready
+PASS wrong calculation rejected
+PASS join blocked until both inputs
+PASS counterexample and finite result
+PASS rejected retry retains current accepted work
+PASS idempotent resubmission
+PASS source revision invalidates entire graph without erasure
+PASS old contract rejected
+PASS new source accepted and stale branches
+PASS old calculation rejected
+PASS new finite conclusion
+PASS report detached
+15/15 collaboration checks
+
+=== node tests/comparison_input.test.cjs · RC=0 · PASS=11 ===
+PASS parse signed integers and normalize negative zero
+PASS reject empty, malformed, fractional, exponential, excessive and noninteger input
+PASS factory rejects bad typed data
+PASS bounded maximum totals exact
+PASS input mutation cannot change graph
+PASS invalid source revision is atomic
+PASS stale source revision rejected without mutation
+PASS same source idempotent
+PASS new B preserves A, rejects stale token, reconciles new data
+PASS new A preserves B
+INFO 1521 array pairs, 7605 accepted reference deliverables
+PASS exhaustive small signed arrays against BigInt oracle
+11/11 comparison input checks
+
+=== node tests/core.test.cjs · RC=0 · PASS=76 ===
 PASS catálogo: 150 IDs únicos, 141 unidades y criticidad
 PASS expediente nuevo: incertidumbre y denominador conservador
 PASS documentar carencias no suma D
@@ -80,7 +199,394 @@ PASS origen declarado: no permite duplicar la misma proposición por cambiar de 
 PASS historial de corrección: readback, tipos y justificación obligatorios
 76 pruebas superadas
 
-=== node tests/training.test.cjs ===
+=== node tests/experience.test.cjs · RC=0 · PASS=15 ===
+PASS empty round trip
+PASS structural duplicate with whitespace and key order deduplicates
+PASS distinct histories preserved despite equal final answers
+PASS invalid trace rejected atomically
+PASS export import preserves traces and local IDs
+PASS tampered imported index rejected
+PASS duplicate and renamed IDs rejected
+PASS extraneous metadata rejected
+PASS mission and target scope; multiple local origins preserved
+PASS same aggregate different inputs not proposed
+PASS stale archive excluded; independent branch proposed
+PASS returned metadata and proposals do not mutate stored trace
+PASS query validates target with empty archive
+PASS 12 record capacity, duplicate remains idempotent
+PASS oversized input and aggregate size limit rejected atomically
+15 experience checks passed
+
+=== node tests/forest.test.cjs · RC=0 · PASS=13 ===
+PASS shared ancestor stored once; roots preserved
+PASS duplicate input idempotent
+PASS a root can also be an ancestor of another root
+PASS shared node yields one proposal with two root memberships
+PASS capture selects precise subgraph and preserves ancestor
+PASS identical session different links remain distinct
+PASS different accepted answers preserved as contextual divergence
+PASS mixed missions isolated in query
+PASS equal sum with different sources excluded
+PASS invalid and unreachable nodes rejected
+PASS cycle and duplicated roots rejected
+PASS invalid inputs and limits rejected
+PASS query read-only and deterministic
+13 forest checks passed
+
+=== node tests/genealogy.test.cjs · RC=0 · PASS=14 ===
+PASS capture is read only; no implied acceptance
+PASS copy accepted; origin snapshot survives index replacement
+PASS modified wrong answer preserves rejection
+PASS normalized equivalent is not claimed as raw identity
+PASS same sum different sources rejected
+PASS changed contract invalidates draft lineage
+PASS unrelated branch accepted between copy and submit
+PASS different target history rejected
+PASS later source change preserves historical link
+PASS two links share one exact origin
+PASS tampered link and archive rejected
+PASS duplicate link and extra archive rejected
+PASS plain trace compatibility remains
+PASS bounds and unknown index id
+14 genealogy checks passed
+
+=== node tests/graph.test.cjs · RC=0 · PASS=16 ===
+PASS independent ready roots and blocked join
+PASS first graph complete
+PASS source B change only affects its dependency closure
+PASS stale B token rejected
+PASS unchanged A token remains valid and idempotent
+PASS second graph complete with one preserved acceptance
+PASS unknown dependency rejected
+PASS cycle rejected
+PASS duplicate task rejected
+PASS unknown source rejected
+PASS cyclic source rejected
+PASS graph token separates graphs
+PASS source stale lease rejected, no mutation
+PASS source no-op idempotent
+PASS contract gets detached source and only declared dependencies
+PASS topological order independent of declaration order
+16/16 graph checks
+
+=== node tests/guild.test.cjs · RC=0 · PASS=10 ===
+PASS 20 unique roles, reported status separate from contract evidence
+PASS scope selects only necessary role
+PASS two ready tasks share one role proposal without collapsing tasks
+PASS parity selects archivist not mathematics
+PASS accepted work reused not reassigned
+PASS complete plan no new proposals
+PASS source change preserves A staffing reuse
+PASS unknown graph no cross-domain transfer even identical task ID
+PASS inconsistent input rejected
+PASS report and catalog unchanged by mutation of output
+10/10 guild checks
+
+=== node tests/instrument.test.cjs · RC=0 · PASS=14 ===
+PASS eight scoped contracts, all twenty roles mapped
+PASS dependency blocks premature synthesis
+PASS zero-based key relations reject wrong positions
+PASS binary vector differs from naive parity on false positive
+PASS calibration retains false positive
+PASS probe accounting includes absent queries
+PASS index setup cost included
+PASS practice and transfer separated by value
+PASS transfer requires its own answer
+PASS bounded conclusion not universal
+PASS query revision conserves key mapping only
+PASS revised reference produces four hits, no parity false positive
+PASS history preserved and no new staffing on complete plan
+PASS all eight new bindings use scoped evidence path
+14/14 instrument checks
+
+=== node tests/knowledge_delta.test.cjs · RC=0 · PASS=15 ===
+PASS explicit empty baseline counts only current accepted units
+PASS same report and duplicate reference reports yield zero marginal
+PASS strict prefix retains previous acceptance and counts new output only
+PASS distinct history matching same inputs and result is recovery compatible only
+PASS same sum with different ordered inputs is not a known unit
+PASS unrelated source changes preserve previously accepted unit
+PASS reversion and reacceptance never earn new knowledge for same inputs
+PASS stale baseline and rejected attempts do not count
+PASS parity sources and cross mission separation
+PASS receipt alone gives no marginal accepted units
+PASS replayed receipt and later acceptance support compatible derivation
+PASS known unit takes precedence over compatible derivation
+PASS revision invalidates receipt token even after returning to same data
+PASS altered baseline or receipt and unrelated target rejected
+PASS bounds and explicit baseline validation, query idempotent and read only
+15 knowledge delta checks passed
+
+=== node tests/knowledge_ledger.test.cjs · RC=0 · PASS=16 ===
+PASS empty ledger explicit and read only
+PASS append acceptance then exact repeat idempotent
+PASS strict extension increments only new units
+PASS source revision invalidates without erasing history
+PASS reverted source and reacceptance recover not rediscover
+PASS transient acceptance recovered from entire replay, not only final state
+PASS same sum different sources not deduplicated
+PASS different labels preserve membership without duplicate units
+PASS fork and rollback rejected without mutation
+PASS cross mission label collision rejected
+PASS rejected attempts never earn units
+PASS tampered report rejected transactionally
+PASS export import deterministic and summary equal
+PASS duplicate checkpoint or forged metadata rejected
+PASS limits and idempotence at capacity
+PASS summary returned as detached data
+16 knowledge ledger checks passed
+
+=== node tests/ledger_explore.test.cjs · RC=0 · PASS=14 ===
+PASS empty index and read only
+PASS exact footprint distinct from draft authorization
+PASS same sum different ordered context never promoted
+PASS cross mission family match is related only
+PASS direct and transitive prerequisites explicit
+PASS reverse dependency is not a prerequisite
+PASS registered bridge is hypothesis only
+PASS bridge not inferred in unsupported direction
+PASS track filter preserves first and current provenance
+PASS invalidated origin remains visible under first track
+PASS multiple index matches deduplicate units not relations
+PASS import reconstructs indexes exactly and results detached
+PASS invalid target and altered trace reject transactionally
+PASS bounded exploration reports truncation without hiding total
+14 ledger exploration checks passed
+
+=== node tests/ledger_history.test.cjs · RC=0 · PASS=13 ===
+PASS empty history and no mutation
+PASS first acquisition and repeat checkpoint
+PASS idempotent submission is confirmation not acquisition
+PASS invalidation and reacceptance in single checkpoint
+PASS strict extension preserves prior occurrence indices
+PASS second historical track remains discoverable after invalidation
+PASS same sum different context remains separate
+PASS unrelated revision and rejected attempt do not create occurrences
+PASS transitive invalidations retain each unit event
+PASS restore reconstructs exact occurrences without serializing derived data
+PASS failed append leaves occurrence history unchanged
+PASS pagination and filters preserve recorded order
+PASS invalid filters and pagination rejected; detached rows
+13 ledger occurrence checks passed
+
+=== node tests/ledger_query.test.cjs · RC=0 · PASS=12 ===
+PASS empty lookup preserves no match and blocks dependent tasks
+PASS current proposal with first seen provenance and no mutation
+PASS historical transient origin retrieved at exact acceptance prefix
+PASS equal sum different ordered source rejected
+PASS only requested dependency closure searched
+PASS cross mission excludes all candidates
+PASS current accepted unit is not a draft
+PASS revisions invalidate a previously displayed proposal
+PASS altered answer or origin rejected
+PASS restored index deterministic and membership updated
+PASS index matches reference replay across 12 distinct footprints
+PASS detached proposal and invalid target cannot mutate ledger
+12 ledger query checks passed
+
+=== node tests/ledger_relevance.test.cjs · RC=0 · PASS=12 ===
+PASS empty relevance is explicit
+PASS hard compatibility tier before recorded currency
+PASS actual shortest dependency hops
+PASS cross mission distances and cost unknown
+PASS exact origin event count and marginal known
+PASS bridge remains hypothesis with no credit
+PASS provenance filter and counts descriptive
+PASS pages rank full population before slicing
+PASS page bounds rejected
+PASS replay yields identical ranking and detached rows
+PASS rank queries never mutate state or replace exact query
+PASS altered trace and unknown filter reject
+12 ledger relevance checks passed
+
+=== node tests/memory.test.cjs · RC=0 · PASS=16 ===
+PASS matching direct inputs produce draft, not acceptance
+PASS current and out-of-scope tasks excluded
+PASS same revision number cannot substitute different source
+PASS identical values at different revisions remain compatible
+PASS same sum from different inputs cannot propagate reuse
+PASS transitive provenance mismatch blocks final reuse despite identical immediate answers
+PASS accepted compatible ancestors enable dependent proposal
+PASS stale archive result never proposed
+PASS unrelated source change preserves direct compatible proposal
+PASS parity wrapper sources evaluated without collapsing revisions
+PASS observational protocol reusable independently of records
+PASS instrument keys reusable independently of cases
+PASS cross-mission and tampered reports rejected
+PASS proposed answer can be submitted with target token, old token cannot cross revisions
+PASS array order preserved even if aggregate identical
+PASS valid user-source inputs compared through replay not default equality
+16 memory checks passed
+
+=== node tests/missions.test.cjs · RC=0 · PASS=14 ===
+PASS mission: six unique bilingual missions
+PASS mission: M01 independent reference example
+PASS mission: M02 independent reference example
+PASS mission: M03 independent reference example
+PASS mission: M04 independent reference example
+PASS mission: M05 independent reference example
+PASS mission: M06 independent reference example
+PASS mission: all fields required and malformed input rejected
+PASS mission: partial answers and wrong epistemic state fail
+PASS mission: duplicates, fractions not reduced, noninteger and overflow rejected
+PASS mission: set ordering and harmless whitespace normalized
+PASS mission: missed closure stays pending
+PASS mission: wrong attempt preserved and recovery does not erase trace
+PASS mission: session and returned values isolated
+14 mission checks passed
+
+=== node tests/observational_input.test.cjs · RC=0 · PASS=11 ===
+INFO {"cases":1521,"completions":7056,"unequalDenominators":702,"strict":225,"notGuaranteed":1296,"naiveFalsePositive":20,"naiveFalseNegative":58,"acceptedDeliverables":12168}
+PASS all 1521 ordered small corpus pairs versus exhaustive BigInt completions
+PASS absolute counts give false positive: 2/3 versus 1/1
+PASS absolute counts give false negative: 1/1 versus 2/3
+PASS equality possible: 1/2..1 versus 2/4..3/4
+PASS direct duplicate excluded and copy may precede original
+PASS reject invalid ids, duplicate ids, missing groups, invalid outcomes and unknown keys
+PASS reject unresolved, cyclic, chained or contradictory copies
+PASS ID length cap matches submission limit and max 32 rows are supported
+PASS JSON parse bounded; null is preserved and invalid input rejected
+PASS revision atomic, stale and idempotent; correct revision preserves protocol
+PASS demo replacement handles custom corpus without B2
+11/11 observational input checks
+
+=== node tests/observational.test.cjs · RC=0 · PASS=16 ===
+PASS observational graph has eight scoped tasks, seven records, six originals
+PASS initial role proposals are researcher and librarian
+PASS blocked dependent cannot bypass missing inputs
+PASS research objective and design are explicit contracts
+PASS copy excluded, missing originals retained and order normalized
+PASS missing is not zero, denominators include missing
+PASS replicator must submit its own correct counts
+PASS auditor requires full missing bounds
+PASS nonrandomized descriptive case rejects causal claim
+PASS exhaustive completions independently confirm initial bounds and strict comparison
+PASS data correction preserves protocol branch and invalidates exact descendants
+PASS replan proposes librarian, not an unrelated role
+PASS revised corpus requires recalculation and rejects previous conclusion
+PASS exhaustive revised case admits equality, not a reversed ordering
+PASS observational bindings retain scoped release and published evidence
+PASS history preserved, completed plan has no new staffing proposal
+16/16 observational checks
+
+=== node tests/planner.test.cjs · RC=0 · PASS=11 ===
+PASS read-only plan and full closure
+PASS partial target excludes independent work
+PASS multiple targets deduplicate shared ancestors
+PASS reject invalid targets
+PASS valid acceptance reusable
+PASS reject incorrect result without changing plan
+PASS full completion reuses every result
+PASS revision preserves unrelated target and replans descendants
+PASS old plan token rejected after source revision
+PASS priority uses distinct pending descendants
+PASS parity original facade supports plan
+11/11 planner checks
+
+=== node tests/reconciliation.test.cjs · RC=0 · PASS=15 ===
+PASS complementary coverage only for exclusive current tasks in identical mission inputs
+PASS same context and equivalent result do not merge histories
+PASS equal numeric answer with different source is not equivalent
+PASS transitive sources differentiate equal derived sum
+PASS trace extension records supersession only after invalidation and reacceptance
+PASS reverse input preserves supersession direction
+PASS reverted input remains historical supersession with equal answer
+PASS stale acceptance not counted as current
+PASS unrelated source revision does not supersede valid branch
+PASS different inputs do not qualify complementary coverage
+PASS mixed missions comparability unknown
+PASS parity source representation supported
+PASS identical trace with different genealogy stays separate
+PASS altered accepted result fails before semantic comparison
+PASS maximum root pairs deterministic and read-only
+15 reconciliation checks passed
+
+=== node tests/restore.test.cjs · RC=0 · PASS=16 ===
+PASS all four empty default sessions restore
+PASS comparison history, stale descendants and current A survive replay
+PASS continuation produces identical reports
+PASS parity revision and rejected submissions restore
+PASS instrument revision restores
+PASS observational custom records restore
+PASS stale-token rejection and idempotent submission restore
+PASS tampered accepted value rejected
+PASS tampered event rejected
+PASS tampered invalidation rejected
+PASS truncated, reordered and inserted events rejected
+PASS invalid source revision rejected
+PASS unknown schema, graph and malformed JSON rejected
+PASS size and event budgets enforced
+PASS non-default genesis not silently accepted
+PASS key ordering is irrelevant but unknown fields rejected
+16 restore checks passed
+
+=== node tests/semantic_costs.test.cjs · RC=0 · PASS=14 ===
+PASS valid chain cost is 0+5+8+3, not elapsed time
+PASS weighted score recalculates with explicit units
+PASS non-transferred categories are unioned rather than duplicated
+PASS unknown evidence is null, not free even with zero weights
+PASS pending intermediate dependencies counted once across path
+PASS transitive source dependencies included once
+PASS target preconditions count missing V01 V03
+PASS partial route cannot win even with zero penalty for missing dependencies
+PASS complete direct proposal has modeled score 11
+PASS already current is no new transfer required, not a competing score
+PASS missing first receipt cannot be scored with complete traces
+PASS weights reject fractional negative huge empty and unexpected values
+PASS all 16 pairs retain original route classifications
+PASS weights cannot mutate original route or evidence
+14 semantic route cost checks passed
+
+=== node tests/semantic_pareto.test.cjs · RC=0 · PASS=14 ===
+PASS explicit extended catalog preserves legacy three bridges
+PASS direct projection equals final chain proposals on same target
+PASS both routes compete for identical pending target contracts
+PASS zero validation weight does not eliminate strict Pareto dominance
+PASS direct works without intermediate evidence or fabricated acceptance
+PASS no matching vectors cannot win with zero dependency weights
+PASS missing data and noncurrent source and destination are excluded
+PASS original IDs survive but copies excluded
+PASS tampered receipt cannot revalidate
+PASS both already-current outputs are not proposals
+PASS incomparable tradeoffs and tied vectors preserved by finite Pareto operator
+PASS Pareto vectors reject unknown and malformed values
+PASS new structural indirect inverse remains composition unsupported
+PASS comparison does not mutate target or source
+14 Pareto checks passed
+
+=== node tests/semantic_routes.test.cjs · RC=0 · PASS=13 ===
+PASS all sixteen ordered mission pairs match directed registry
+PASS simple path excludes observational-comparison cycles
+PASS structural route needs traces, no implied execution
+PASS partial evidence localizes missing intermediate
+PASS current intermediate without receipt cannot certify chain
+PASS valid first receipt and exact replay produce chain
+PASS pending intermediate blocks second transition
+PASS different target vector blocks even with valid receipt
+PASS same values with different middle history cannot certify chain
+PASS direct route distinguishes proposals and current results
+PASS direct route preserves compatible half without calling whole ready
+PASS malformed, wrong mission, tampered and oversize evidence rejected
+PASS read-only deterministic route report
+13 semantic route checks passed
+
+=== node tests/semantic_value.test.cjs · RC=0 · PASS=13 ===
+PASS two admissible alternatives survive audit-aware frontier
+PASS existing audit links are not new knowledge
+PASS default audit weight preserves both tied recommendations
+PASS zero audit weight recommends direct, frontier preserved
+PASS positive audit preference can recommend chain
+PASS sensitivity over all integer audit weights
+PASS no first receipt does not earn intermediate audit credit
+PASS blocked input cannot buy eligibility with maximum audit weight
+PASS unknown traces remain unknown
+PASS already current target does not earn transfer credit
+PASS invalid audit weights rejected
+PASS no route and identity return empty frontier
+PASS value calculation does not mutate traces or historical Pareto
+13 audit value checks passed
+
+=== node tests/training.test.cjs · RC=0 · PASS=17 ===
 PASS training: 6 domains, 30 unique bilingual cases and disjoint splits
 PASS training: diagnosis covers all domains before remediation
 PASS training: perfect policy reaches 6 thresholds in 12 attempts
@@ -100,524 +606,12 @@ PASS training: critical dependency unknown prevents G02 despite E3
 PASS training: arithmetic of observed agreement and conservative uncertainty interval
 17 training checks passed
 
-=== node tests/missions.test.cjs ===
-PASS mission: six unique bilingual missions
-PASS mission: M01 independent reference example
-PASS mission: M02 independent reference example
-PASS mission: M03 independent reference example
-PASS mission: M04 independent reference example
-PASS mission: M05 independent reference example
-PASS mission: M06 independent reference example
-PASS mission: all fields required and malformed input rejected
-PASS mission: partial answers and wrong epistemic state fail
-PASS mission: duplicates, fractions not reduced, noninteger and overflow rejected
-PASS mission: set ordering and harmless whitespace normalized
-PASS mission: missed closure stays pending
-PASS mission: wrong attempt preserved and recovery does not erase trace
-PASS mission: session and returned values isolated
-14 mission checks passed
-
-=== node tests/collaboration.test.cjs ===
-PASS dependency blocks premature work
-PASS duplicate root rejected
-PASS accept sources
-PASS fan-out ready
-PASS wrong calculation rejected
-PASS join blocked until both inputs
-PASS counterexample and finite result
-PASS rejected retry retains current accepted work
-PASS idempotent resubmission
-PASS source revision invalidates entire graph without erasure
-PASS old contract rejected
-PASS new source accepted and stale branches
-PASS old calculation rejected
-PASS new finite conclusion
-PASS report detached
-15/15 collaboration checks
-
-=== node tests/graph.test.cjs ===
-PASS independent ready roots and blocked join
-PASS first graph complete
-PASS source B change only affects its dependency closure
-PASS stale B token rejected
-PASS unchanged A token remains valid and idempotent
-PASS second graph complete with one preserved acceptance
-PASS unknown dependency rejected
-PASS cycle rejected
-PASS duplicate task rejected
-PASS unknown source rejected
-PASS cyclic source rejected
-PASS graph token separates graphs
-PASS source stale lease rejected, no mutation
-PASS source no-op idempotent
-PASS contract gets detached source and only declared dependencies
-PASS topological order independent of declaration order
-16/16 graph checks
-
-=== node tests/planner.test.cjs ===
-PASS read-only plan and full closure
-PASS partial target excludes independent work
-PASS multiple targets deduplicate shared ancestors
-PASS reject invalid targets
-PASS valid acceptance reusable
-PASS reject incorrect result without changing plan
-PASS full completion reuses every result
-PASS revision preserves unrelated target and replans descendants
-PASS old plan token rejected after source revision
-PASS priority uses distinct pending descendants
-PASS parity original facade supports plan
-11/11 planner checks
-
-=== node tests/guild.test.cjs ===
-PASS 20 unique roles, reported status separate from contract evidence
-PASS scope selects only necessary role
-PASS two ready tasks share one role proposal without collapsing tasks
-PASS parity selects archivist not mathematics
-PASS accepted work reused not reassigned
-PASS complete plan no new proposals
-PASS source change preserves A staffing reuse
-PASS unknown graph no cross-domain transfer even identical task ID
-PASS inconsistent input rejected
-PASS report and catalog unchanged by mutation of output
-10/10 guild checks
-
-=== node tests/observational.test.cjs ===
-PASS observational graph has eight scoped tasks, seven records, six originals
-PASS initial role proposals are researcher and librarian
-PASS blocked dependent cannot bypass missing inputs
-PASS research objective and design are explicit contracts
-PASS copy excluded, missing originals retained and order normalized
-PASS missing is not zero, denominators include missing
-PASS replicator must submit its own correct counts
-PASS auditor requires full missing bounds
-PASS nonrandomized descriptive case rejects causal claim
-PASS exhaustive completions independently confirm initial bounds and strict comparison
-PASS data correction preserves protocol branch and invalidates exact descendants
-PASS replan proposes librarian, not an unrelated role
-PASS revised corpus requires recalculation and rejects previous conclusion
-PASS exhaustive revised case admits equality, not a reversed ordering
-PASS observational bindings retain scoped release and published evidence
-PASS history preserved, completed plan has no new staffing proposal
-16/16 observational checks
-
-=== node tests/instrument.test.cjs ===
-PASS eight scoped contracts, all twenty roles mapped
-PASS dependency blocks premature synthesis
-PASS zero-based key relations reject wrong positions
-PASS binary vector differs from naive parity on false positive
-PASS calibration retains false positive
-PASS probe accounting includes absent queries
-PASS index setup cost included
-PASS practice and transfer separated by value
-PASS transfer requires its own answer
-PASS bounded conclusion not universal
-PASS query revision conserves key mapping only
-PASS revised reference produces four hits, no parity false positive
-PASS history preserved and no new staffing on complete plan
-PASS all eight new bindings use scoped evidence path
-14/14 instrument checks
-
-=== node tests/comparison_input.test.cjs ===
-PASS parse signed integers and normalize negative zero
-PASS reject empty, malformed, fractional, exponential, excessive and noninteger input
-PASS factory rejects bad typed data
-PASS bounded maximum totals exact
-PASS input mutation cannot change graph
-PASS invalid source revision is atomic
-PASS stale source revision rejected without mutation
-PASS same source idempotent
-PASS new B preserves A, rejects stale token, reconciles new data
-PASS new A preserves B
-INFO 1521 array pairs, 7605 accepted reference deliverables
-PASS exhaustive small signed arrays against BigInt oracle
-11/11 comparison input checks
-
-=== node tests/observational_input.test.cjs ===
-INFO {"cases":1521,"completions":7056,"unequalDenominators":702,"strict":225,"notGuaranteed":1296,"naiveFalsePositive":20,"naiveFalseNegative":58,"acceptedDeliverables":12168}
-PASS all 1521 ordered small corpus pairs versus exhaustive BigInt completions
-PASS absolute counts give false positive: 2/3 versus 1/1
-PASS absolute counts give false negative: 1/1 versus 2/3
-PASS equality possible: 1/2..1 versus 2/4..3/4
-PASS direct duplicate excluded and copy may precede original
-PASS reject invalid ids, duplicate ids, missing groups, invalid outcomes and unknown keys
-PASS reject unresolved, cyclic, chained or contradictory copies
-PASS ID length cap matches submission limit and max 32 rows are supported
-PASS JSON parse bounded; null is preserved and invalid input rejected
-PASS revision atomic, stale and idempotent; correct revision preserves protocol
-PASS demo replacement handles custom corpus without B2
-11/11 observational input checks
-
-=== node tests/restore.test.cjs ===
-PASS all four empty default sessions restore
-PASS comparison history, stale descendants and current A survive replay
-PASS continuation produces identical reports
-PASS parity revision and rejected submissions restore
-PASS instrument revision restores
-PASS observational custom records restore
-PASS stale-token rejection and idempotent submission restore
-PASS tampered accepted value rejected
-PASS tampered event rejected
-PASS tampered invalidation rejected
-PASS truncated, reordered and inserted events rejected
-PASS invalid source revision rejected
-PASS unknown schema, graph and malformed JSON rejected
-PASS size and event budgets enforced
-PASS non-default genesis not silently accepted
-PASS key ordering is irrelevant but unknown fields rejected
-16 restore checks passed
-
-=== node tests/memory.test.cjs ===
-PASS matching direct inputs produce draft, not acceptance
-PASS current and out-of-scope tasks excluded
-PASS same revision number cannot substitute different source
-PASS identical values at different revisions remain compatible
-PASS same sum from different inputs cannot propagate reuse
-PASS transitive provenance mismatch blocks final reuse despite identical immediate answers
-PASS accepted compatible ancestors enable dependent proposal
-PASS stale archive result never proposed
-PASS unrelated source change preserves direct compatible proposal
-PASS parity wrapper sources evaluated without collapsing revisions
-PASS observational protocol reusable independently of records
-PASS instrument keys reusable independently of cases
-PASS cross-mission and tampered reports rejected
-PASS proposed answer can be submitted with target token, old token cannot cross revisions
-PASS array order preserved even if aggregate identical
-PASS valid user-source inputs compared through replay not default equality
-16 memory checks passed
-
-=== node tests/experience.test.cjs ===
-PASS empty round trip
-PASS structural duplicate with whitespace and key order deduplicates
-PASS distinct histories preserved despite equal final answers
-PASS invalid trace rejected atomically
-PASS export import preserves traces and local IDs
-PASS tampered imported index rejected
-PASS duplicate and renamed IDs rejected
-PASS extraneous metadata rejected
-PASS mission and target scope; multiple local origins preserved
-PASS same aggregate different inputs not proposed
-PASS stale archive excluded; independent branch proposed
-PASS returned metadata and proposals do not mutate stored trace
-PASS query validates target with empty archive
-PASS 12 record capacity, duplicate remains idempotent
-PASS oversized input and aggregate size limit rejected atomically
-15 experience checks passed
-
-=== node tests/genealogy.test.cjs ===
-PASS capture is read only; no implied acceptance
-PASS copy accepted; origin snapshot survives index replacement
-PASS modified wrong answer preserves rejection
-PASS normalized equivalent is not claimed as raw identity
-PASS same sum different sources rejected
-PASS changed contract invalidates draft lineage
-PASS unrelated branch accepted between copy and submit
-PASS different target history rejected
-PASS later source change preserves historical link
-PASS two links share one exact origin
-PASS tampered link and archive rejected
-PASS duplicate link and extra archive rejected
-PASS plain trace compatibility remains
-PASS bounds and unknown index id
-14 genealogy checks passed
-
-=== node tests/ancestry.test.cjs ===
-PASS three generations preserve identical reports as distinct nodes when lineage differs
-PASS round trip canonical byte identity
-PASS shared ancestry deduplicated without loss of links
-PASS different lineage with equal report stays separate
-PASS legacy immediate links migrate; missing deeper lineage stays unknown
-PASS source change blocks capture
-PASS source change after capture blocks linkage
-PASS forward self and negative edges rejected
-PASS tampered relation and acceptance rejected
-PASS tampered ancestor report rejected
-PASS unreachable node rejected
-PASS duplicate and wrong root rejected
-PASS mismatched ancestry attached to record rejected
-PASS query does not accept or mutate
-PASS depth limit rejects seventeenth edge
-PASS oversize graph rejected before parse
-PASS legacy export refuses to discard deeper ancestry
-17 ancestry checks passed
-
-=== node tests/ancestry_search.test.cjs ===
-PASS ancestor-only answer recovered
-PASS equal answers preserve all three distinct origins
-PASS explicit selected origin retains only its ancestors
-PASS selected leaf does not inherit unrelated descendants
-PASS different same-sum source rejected
-PASS accepted and out-of-scope tasks not proposed
-PASS search does not mutate target
-PASS invalid targets and origins rejected
-PASS altered ancestor rejected
-PASS different mission rejected
-PASS query deterministic
-11 ancestry search checks passed
-
-=== node tests/forest.test.cjs ===
-PASS shared ancestor stored once; roots preserved
-PASS duplicate input idempotent
-PASS a root can also be an ancestor of another root
-PASS shared node yields one proposal with two root memberships
-PASS capture selects precise subgraph and preserves ancestor
-PASS identical session different links remain distinct
-PASS different accepted answers preserved as contextual divergence
-PASS mixed missions isolated in query
-PASS equal sum with different sources excluded
-PASS invalid and unreachable nodes rejected
-PASS cycle and duplicated roots rejected
-PASS invalid inputs and limits rejected
-PASS query read-only and deterministic
-13 forest checks passed
-
-=== node tests/reconciliation.test.cjs ===
-PASS complementary coverage only for exclusive current tasks in identical mission inputs
-PASS same context and equivalent result do not merge histories
-PASS equal numeric answer with different source is not equivalent
-PASS transitive sources differentiate equal derived sum
-PASS trace extension records supersession only after invalidation and reacceptance
-PASS reverse input preserves supersession direction
-PASS reverted input remains historical supersession with equal answer
-PASS stale acceptance not counted as current
-PASS unrelated source revision does not supersede valid branch
-PASS different inputs do not qualify complementary coverage
-PASS mixed missions comparability unknown
-PASS parity source representation supported
-PASS identical trace with different genealogy stays separate
-PASS altered accepted result fails before semantic comparison
-PASS maximum root pairs deterministic and read-only
-15 reconciliation checks passed
-
-=== node tests/bridge.test.cjs ===
-PASS complete binary originals map to sums; copies excluded
-PASS no state mutation or inherited acceptance
-PASS same sum but reordered vector rejected
-PASS same sum but changed cardinality rejected
-PASS missing group blocked without treating missing as zero; other group usable
-PASS unaccepted source counts blocked
-PASS source revision invalidates counts
-PASS target current is not proposed again
-PASS unsupported reverse and other missions rejected
-PASS receipt replay exact and tampering rejected
-PASS tampered source and target rejected by replay
-PASS only group-specific sum not rate or conclusion
-PASS exhaustive 196 binary vectors pairs through actual contracts
-13 bridge checks passed
-
-=== node tests/bridge_catalog.test.cjs ===
-PASS catalog versioned and descriptive without executable payloads
-PASS lookup partitions transfer ordered bits, not queries
-PASS source and target unchanged and no acceptance inherited
-PASS same sum reordered vector refused
-PASS raw query values refused
-PASS same sum changed cardinality refused
-PASS missing transfer check blocks B only
-PASS no source acceptance means no proposal
-PASS source revision invalidates required current deliverables
-PASS revalidated revision changes B count
-PASS target current is not proposed again
-PASS closed registry rejects unknown identifiers and wrong directions
-PASS lookup receipt exact; changed bridge, vector or answer rejected
-PASS R029 receipt and API remain structurally identical through dispatcher
-PASS exhaustive finite vectors against both instrument revisions
-15 catalog checks passed
-
-=== node tests/bridge_chain.test.cjs ===
-PASS existing binary originals map to full count tuple, copies excluded
-PASS two step composition records both intermediate acceptances
-PASS receipt does not prove use or mutate sessions
-PASS proposal alone cannot satisfy intermediate acceptance
-PASS one accepted sum insufficient
-PASS same numerical totals but different order rejected
-PASS missing outcome never becomes zero
-PASS target dependencies must be current
-PASS revised and reverted middle source requires new receipt
-PASS different trace prefix rejected despite equal values
-PASS already accepted first target not a new proposal
-PASS target already current not a new complete chain
-PASS wrong direction and cycles unsupported
-PASS both receipt and chain replay exact
-PASS altered receipt or intermediate linkage rejected
-PASS size guard and malformed chain
-16 chain checks passed
-
-=== node tests/semantic_routes.test.cjs ===
-PASS all sixteen ordered mission pairs match directed registry
-PASS simple path excludes observational-comparison cycles
-PASS structural route needs traces, no implied execution
-PASS partial evidence localizes missing intermediate
-PASS current intermediate without receipt cannot certify chain
-PASS valid first receipt and exact replay produce chain
-PASS pending intermediate blocks second transition
-PASS different target vector blocks even with valid receipt
-PASS same values with different middle history cannot certify chain
-PASS direct route distinguishes proposals and current results
-PASS direct route preserves compatible half without calling whole ready
-PASS malformed, wrong mission, tampered and oversize evidence rejected
-PASS read-only deterministic route report
-13 semantic route checks passed
-
-=== node tests/semantic_costs.test.cjs ===
-PASS valid chain cost is 0+5+8+3, not elapsed time
-PASS weighted score recalculates with explicit units
-PASS non-transferred categories are unioned rather than duplicated
-PASS unknown evidence is null, not free even with zero weights
-PASS pending intermediate dependencies counted once across path
-PASS transitive source dependencies included once
-PASS target preconditions count missing V01 V03
-PASS partial route cannot win even with zero penalty for missing dependencies
-PASS complete direct proposal has modeled score 11
-PASS already current is no new transfer required, not a competing score
-PASS missing first receipt cannot be scored with complete traces
-PASS weights reject fractional negative huge empty and unexpected values
-PASS all 16 pairs retain original route classifications
-PASS weights cannot mutate original route or evidence
-14 semantic route cost checks passed
-
-=== node tests/semantic_pareto.test.cjs ===
-PASS explicit extended catalog preserves legacy three bridges
-PASS direct projection equals final chain proposals on same target
-PASS both routes compete for identical pending target contracts
-PASS zero validation weight does not eliminate strict Pareto dominance
-PASS direct works without intermediate evidence or fabricated acceptance
-PASS no matching vectors cannot win with zero dependency weights
-PASS missing data and noncurrent source and destination are excluded
-PASS original IDs survive but copies excluded
-PASS tampered receipt cannot revalidate
-PASS both already-current outputs are not proposals
-PASS incomparable tradeoffs and tied vectors preserved by finite Pareto operator
-PASS Pareto vectors reject unknown and malformed values
-PASS new structural indirect inverse remains composition unsupported
-PASS comparison does not mutate target or source
-14 Pareto checks passed
-
-=== node tests/semantic_value.test.cjs ===
-PASS two admissible alternatives survive audit-aware frontier
-PASS existing audit links are not new knowledge
-PASS default audit weight preserves both tied recommendations
-PASS zero audit weight recommends direct, frontier preserved
-PASS positive audit preference can recommend chain
-PASS sensitivity over all integer audit weights
-PASS no first receipt does not earn intermediate audit credit
-PASS blocked input cannot buy eligibility with maximum audit weight
-PASS unknown traces remain unknown
-PASS already current target does not earn transfer credit
-PASS invalid audit weights rejected
-PASS no route and identity return empty frontier
-PASS value calculation does not mutate traces or historical Pareto
-13 audit value checks passed
-
-=== node tests/knowledge_delta.test.cjs ===
-PASS explicit empty baseline counts only current accepted units
-PASS same report and duplicate reference reports yield zero marginal
-PASS strict prefix retains previous acceptance and counts new output only
-PASS distinct history matching same inputs and result is recovery compatible only
-PASS same sum with different ordered inputs is not a known unit
-PASS unrelated source changes preserve previously accepted unit
-PASS reversion and reacceptance never earn new knowledge for same inputs
-PASS stale baseline and rejected attempts do not count
-PASS parity sources and cross mission separation
-PASS receipt alone gives no marginal accepted units
-PASS replayed receipt and later acceptance support compatible derivation
-PASS known unit takes precedence over compatible derivation
-PASS revision invalidates receipt token even after returning to same data
-PASS altered baseline or receipt and unrelated target rejected
-PASS bounds and explicit baseline validation, query idempotent and read only
-15 knowledge delta checks passed
-
-=== node tests/knowledge_ledger.test.cjs ===
-PASS empty ledger explicit and read only
-PASS append acceptance then exact repeat idempotent
-PASS strict extension increments only new units
-PASS source revision invalidates without erasing history
-PASS reverted source and reacceptance recover not rediscover
-PASS transient acceptance recovered from entire replay, not only final state
-PASS same sum different sources not deduplicated
-PASS different labels preserve membership without duplicate units
-PASS fork and rollback rejected without mutation
-PASS cross mission label collision rejected
-PASS rejected attempts never earn units
-PASS tampered report rejected transactionally
-PASS export import deterministic and summary equal
-PASS duplicate checkpoint or forged metadata rejected
-PASS limits and idempotence at capacity
-PASS summary returned as detached data
-16 knowledge ledger checks passed
-
-=== node tests/ledger_query.test.cjs ===
-PASS empty lookup preserves no match and blocks dependent tasks
-PASS current proposal with first seen provenance and no mutation
-PASS historical transient origin retrieved at exact acceptance prefix
-PASS equal sum different ordered source rejected
-PASS only requested dependency closure searched
-PASS cross mission excludes all candidates
-PASS current accepted unit is not a draft
-PASS revisions invalidate a previously displayed proposal
-PASS altered answer or origin rejected
-PASS restored index deterministic and membership updated
-PASS index matches reference replay across 12 distinct footprints
-PASS detached proposal and invalid target cannot mutate ledger
-12 ledger query checks passed
-
-=== node tests/ledger_explore.test.cjs ===
-PASS empty index and read only
-PASS exact footprint distinct from draft authorization
-PASS same sum different ordered context never promoted
-PASS cross mission family match is related only
-PASS direct and transitive prerequisites explicit
-PASS reverse dependency is not a prerequisite
-PASS registered bridge is hypothesis only
-PASS bridge not inferred in unsupported direction
-PASS track filter preserves first and current provenance
-PASS invalidated origin remains visible under first track
-PASS multiple index matches deduplicate units not relations
-PASS import reconstructs indexes exactly and results detached
-PASS invalid target and altered trace reject transactionally
-PASS bounded exploration reports truncation without hiding total
-14 ledger exploration checks passed
-
-=== node tests/ledger_relevance.test.cjs ===
-PASS empty relevance is explicit
-PASS hard compatibility tier before recorded currency
-PASS actual shortest dependency hops
-PASS cross mission distances and cost unknown
-PASS exact origin event count and marginal known
-PASS bridge remains hypothesis with no credit
-PASS provenance filter and counts descriptive
-PASS pages rank full population before slicing
-PASS page bounds rejected
-PASS replay yields identical ranking and detached rows
-PASS rank queries never mutate state or replace exact query
-PASS altered trace and unknown filter reject
-12 ledger relevance checks passed
-
-=== node tests/ledger_history.test.cjs ===
-PASS empty history and no mutation
-PASS first acquisition and repeat checkpoint
-PASS idempotent submission is confirmation not acquisition
-PASS invalidation and reacceptance in single checkpoint
-PASS strict extension preserves prior occurrence indices
-PASS second historical track remains discoverable after invalidation
-PASS same sum different context remains separate
-PASS unrelated revision and rejected attempt do not create occurrences
-PASS transitive invalidations retain each unit event
-PASS restore reconstructs exact occurrences without serializing derived data
-PASS failed append leaves occurrence history unchanged
-PASS pagination and filters preserve recorded order
-PASS invalid filters and pagination rejected; detached rows
-13 ledger occurrence checks passed
-
-SHA-256 index.html: 69277245d64a42ac782971eb57652d6b50b16e948489bed2ebd195e0a8bf3b1f
-PASS suite completa seleccionada
-
-=== NAVEGADOR: sólo procesos con salida 0 observada ===
-
-=== accessibility_browser.py · RC=0 · PASS=3 ===
+=== python tests/accessibility_browser.py · RC=0 · PASS=3 ===
 PASS accessibility: skip link, stable keyboard focus for area and module, pressed state, modal and focus return
 PASS localization: 10 exercises and feedback in English, English glossary search, Spanish canonical criteria language boundary
 PASS localization: language roundtrip preserves original scientific dossier, zero observed JS errors
 
-=== ancestry_browser.py · RC=0 · PASS=7 ===
+=== python tests/ancestry_browser.py · RC=0 · PASS=7 ===
 PASS copy explicit, first generation archived
 PASS three generations in separate pages with equal reports kept apart
 PASS full restore and byte-exact export; unrelated states unchanged
@@ -626,26 +620,26 @@ PASS legacy export refuses loss of deeper ancestry
 PASS edited source invalidates visible proposals
 PASS bilingual, mobile and no JS errors
 
-=== ancestry_search_browser.py · RC=0 · PASS=5 ===
+=== python tests/ancestry_search_browser.py · RC=0 · PASS=5 ===
 PASS all-node query; nearest recommended, ancestor-only answer available
 PASS explicit alternative copied, then accepted
 PASS selected ancestor retained without unrelated descendant
 PASS ancestor-only proposal copied in real UI
 PASS mobile bilingual no JS errors
 
-=== bridge_browser.py · RC=0 · PASS=4 ===
+=== python tests/bridge_browser.py · RC=0 · PASS=4 ===
 PASS bridge query read-only with no draft or acceptance transfer
 PASS bridge receipt downloaded and replay verified byte-exact
 PASS invalid input rejects atomically and clears old proposal
 PASS English mobile bridge with no JavaScript errors
 
-=== bridge_catalog_browser.py · RC=0 · PASS=4 ===
+=== python tests/bridge_catalog_browser.py · RC=0 · PASS=4 ===
 PASS registered lookup bridge explicit and read-only
 PASS lookup receipt replay byte-exact
 PASS changing bridge clears proposals and wrong mission rejects
 PASS English mobile catalog preserves selection without JavaScript errors
 
-=== bridge_chain_browser.py · RC=0 · PASS=6 ===
+=== python tests/bridge_chain_browser.py · RC=0 · PASS=6 ===
 PASS observational target bridge produces descriptive count tuple without acceptance
 PASS chain rejects intermediate proposal without acceptance
 PASS chain composition read-only with two replayed intermediate acceptances
@@ -653,10 +647,10 @@ PASS composed receipt exported and replayed byte-exact
 PASS malformed receipt rejected and prior results cleared
 PASS English mobile chain and isolated scientific dossier
 
-=== browser.py · RC=0 · PASS=1 ===
+=== python tests/browser.py · RC=0 · PASS=1 ===
 PASS Chromium offline: formulario, filtro, cálculo, puertas, exportación, importación, informe, ancho móvil y ausencia de errores JS
 
-=== calibration_browser.py · RC=0 · PASS=6 ===
+=== python tests/calibration_browser.py · RC=0 · PASS=6 ===
 PASS Chromium: comparación, kappa y métricas invariantes
 PASS Chromium: captura de revisión sin modificar evaluación
 PASS Chromium: cierre de lección exige evidencia
@@ -664,19 +658,19 @@ PASS Chromium: exportación, informe y readback
 PASS Chromium: importación inválida conserva expediente
 PASS Chromium: vista móvil y ausencia de errores JS
 
-=== collaboration_browser.py · RC=0 · PASS=4 ===
+=== python tests/collaboration_browser.py · RC=0 · PASS=4 ===
 PASS collaboration UI: rejection, source order, dependencies
 PASS collaboration UI: complete first workflow, bilingual draft preservation
 PASS collaboration UI: revision, invalidation, reconciliation
 PASS collaboration UI: export readback, isolation, mobile width and no JS errors
 
-=== comparison_input_browser.py · RC=0 · PASS=4 ===
+=== python tests/comparison_input_browser.py · RC=0 · PASS=4 ===
 PASS comparison input UI: invalid edit has no effects
 PASS comparison input UI: custom signed arrays complete original five contracts
 PASS comparison input UI: no-op, selective revalidation and preserved history
 PASS comparison input UI: export, language, isolated state and mobile width
 
-=== context_reuse_browser.py · RC=0 · PASS=6 ===
+=== python tests/context_reuse_browser.py · RC=0 · PASS=6 ===
 PASS no copy if source absent
 PASS explicit keyboard copy only changes destination, literal characters preserved, focus restored
 PASS undo redo
@@ -684,7 +678,7 @@ PASS nonempty destination protected, no silent synchronization
 PASS deliberate new copy from current source, no support change
 PASS source removal preserves destination; no JS errors
 
-=== experience_browser.py · RC=0 · PASS=6 ===
+=== python tests/experience_browser.py · RC=0 · PASS=6 ===
 PASS experience UI: dedup, distinct history, no session mutation
 PASS experience UI: two origins, draft protection, no implicit acceptance
 PASS experience UI: exact exported index readback
@@ -692,7 +686,7 @@ PASS experience UI: fresh-page recovery and query
 PASS experience UI: tampered replacement rejected, dossier and other session untouched
 PASS experience UI: English, mobile and no JS errors
 
-=== forest_browser.py · RC=0 · PASS=6 ===
+=== python tests/forest_browser.py · RC=0 · PASS=6 ===
 PASS merge shared ancestor and read-only query
 PASS forest export contains unique nodes and both roots
 PASS explicit selected proposal and accepted lineage
@@ -700,7 +694,7 @@ PASS selected subgraph excludes unrelated branch
 PASS altered forest rejected without changing session or dossier
 PASS bilingual mobile without JS errors
 
-=== genealogy_browser.py · RC=0 · PASS=7 ===
+=== python tests/genealogy_browser.py · RC=0 · PASS=7 ===
 PASS explicit indexed copy, acceptance and historical origin
 PASS edited draft rejection retains provenance
 PASS portable bundle preserves full source after index replacement
@@ -709,13 +703,13 @@ PASS tampered import rejected atomically
 PASS clearing copied draft discards unsubmitted origin
 PASS mobile, English and no JS errors
 
-=== graph_browser.py · RC=0 · PASS=4 ===
+=== python tests/graph_browser.py · RC=0 · PASS=4 ===
 PASS graph UI: alternative graph, independent branches, complete contract chain
 PASS graph UI: selective invalidation, retained acceptance, corrected conclusion
 PASS graph UI: isolated missions, bilingual navigation, draft preservation
 PASS graph UI: export readback, dossier isolation, mobile and no JS errors
 
-=== guide_browser.py · RC=0 · PASS=8 ===
+=== python tests/guide_browser.py · RC=0 · PASS=8 ===
 PASS guía: ruta inicial, divulgación progresiva, siguiente/anterior, marcas independientes y conservación de datos
 PASS guía: 10 pasos, todas sus herramientas, ayudas en botones y campos renderizados
 PASS guía: 150 ejemplos, búsqueda, diálogo de ayuda por teclado y Escape
@@ -725,20 +719,20 @@ PASS guía: niveles, navegación e instrucciones bilingües, ancho móvil, cero 
 PASS guía: cobertura estructural en 12 módulos con fixtures poblados; 3521 controles/indicadores inspeccionados (instancias, no únicos)
 PASS guía: evento de concurrencia simulado suspende guardado y conserva la copia anterior
 
-=== guild_browser.py · RC=0 · PASS=4 ===
+=== python tests/guild_browser.py · RC=0 · PASS=4 ===
 PASS guild UI: evidence-scoped role proposal and catalog
 PASS guild UI: partial target, reuse, and blocked descendants
 PASS guild UI: JSON export readback
 PASS guild UI: bilingual continuity, mobile width, scientific state unchanged
 
-=== instrument_browser.py · RC=0 · PASS=5 ===
+=== python tests/instrument_browser.py · RC=0 · PASS=5 ===
 PASS instrument UI: scoped role mapping and blocked synthesis
 PASS instrument UI: first revision completed after wrong output rejected
 PASS instrument UI: query revision preserves key mapping
 PASS instrument UI: revised contract, trace and staffing export readback
 PASS instrument UI: language, isolated sessions, mobile width and scientific state
 
-=== integrity_browser.py · RC=0 · PASS=6 ===
+=== python tests/integrity_browser.py · RC=0 · PASS=6 ===
 PASS Chromium: importación rechazada sin sobrescribir expediente: duplicado
 PASS Chromium: importación rechazada sin sobrescribir expediente: referencia
 PASS Chromium: importación rechazada sin sobrescribir expediente: estado
@@ -746,42 +740,42 @@ PASS Chromium: importación rechazada sin sobrescribir expediente: puntuación
 PASS Chromium: Iris, 150 fichas, 8 decisiones G02 conservadas, JSON equivalente, Markdown completo
 PASS Chromium: duplicado editado suspende métricas y exportación; recuperación tras corregir
 
-=== knowledge_delta_browser.py · RC=0 · PASS=5 ===
+=== python tests/knowledge_delta_browser.py · RC=0 · PASS=5 ===
 PASS baseline deduplication and marginal count
 PASS repeated query yields zero marginal against updated baseline
 PASS explicit empty baseline distinct from missing evidence
 PASS tampered baseline rejected atomically
 PASS English mobile marginal view
 
-=== knowledge_ledger_browser.py · RC=0 · PASS=5 ===
+=== python tests/knowledge_ledger_browser.py · RC=0 · PASS=5 ===
 PASS record and idempotent append
 PASS shared unit and distinct track membership
 PASS failed import leaves ledger and research unchanged
 PASS portable ledger restores and reexports byte exact
 PASS English mobile view and ledger survives language change
 
-=== ledger_explore_browser.py · RC=0 · PASS=5 ===
+=== python tests/ledger_explore_browser.py · RC=0 · PASS=5 ===
 PASS exact and secondary relations separated in UI
 PASS exploration clears actionable proposals
 PASS invalid target preserves state
 PASS bridge hypothesis is inspection only
 PASS mobile bilingual exploration
 
-=== ledger_history_browser.py · RC=0 · PASS=5 ===
+=== python tests/ledger_history_browser.py · RC=0 · PASS=5 ===
 PASS historical-only track occurrence retrieval
 PASS occurrence pagination and unique count
 PASS occurrence inspection clears actionable proposals
 PASS invalid filter transactional read only
 PASS bilingual mobile occurrence history
 
-=== ledger_query_browser.py · RC=0 · PASS=5 ===
+=== python tests/ledger_query_browser.py · RC=0 · PASS=5 ===
 PASS indexed historical proposal read-only
 PASS existing draft protected
 PASS explicit acceptance preserves historical prefix genealogy
 PASS accepted unit excluded and ledger unchanged
 PASS English mobile view
 
-=== ledger_relevance_browser.py · RC=0 · PASS=6 ===
+=== python tests/ledger_relevance_browser.py · RC=0 · PASS=6 ===
 PASS ranked first page with exact historical result
 PASS next page without silent truncation
 PASS provenance filter and unknown dimensions
@@ -789,7 +783,7 @@ PASS invalid filter preserves ledger and research
 PASS rank inspection clears actionable proposals
 PASS bilingual mobile ranking
 
-=== memory_browser.py · RC=0 · PASS=6 ===
+=== python tests/memory_browser.py · RC=0 · PASS=6 ===
 PASS memory UI: read-only query proposes two ready roots
 PASS memory UI: existing draft protected
 PASS memory UI: explicit draft copy and separate submission
@@ -797,13 +791,13 @@ PASS memory UI: dependent reuse requires accepted compatible inputs
 PASS memory UI: changed archive and incompatible mission rejected atomically
 PASS memory UI: equal sum does not collapse origins; dossier, other session, English and mobile preserved
 
-=== missions_browser.py · RC=0 · PASS=4 ===
+=== python tests/missions_browser.py · RC=0 · PASS=4 ===
 PASS missions UI: incorrect submission, focus, bilingual continuity
 PASS missions UI: six produced deliverables, no multiple choice
 PASS missions UI: draft changes distinguished from last evaluated submission
 PASS missions UI: JSON readback, isolation, reset, mobile width and no JS errors
 
-=== observational_browser.py · RC=0 · PASS=6 ===
+=== python tests/observational_browser.py · RC=0 · PASS=6 ===
 PASS observational UI: new graph, scoped role proposals and blocked descendants
 PASS observational UI: complete first mission, duplicate and causal rejection
 PASS observational UI: correction preserves protocol branch and replans
@@ -811,49 +805,49 @@ PASS observational UI: reconciled conclusion after data correction
 PASS observational UI: trace and staffing export readback
 PASS observational UI: language, separate graph sessions, mobile, scientific state intact
 
-=== observational_input_browser.py · RC=0 · PASS=4 ===
+=== python tests/observational_input_browser.py · RC=0 · PASS=4 ===
 PASS observational input: invalid input atomic
 PASS observational input: unequal denominators, duplicate and count-only error rejected
 PASS observational input: no-op, selective revision and inverse count-only error
 PASS observational input: export, bilingual, mobile, isolated dossier
 
-=== origin_browser.py · RC=0 · PASS=3 ===
+=== python tests/origin_browser.py · RC=0 · PASS=3 ===
 PASS origen: hipótesis preservada, resultado distinto, vínculo explícito sin herencia de evidencia ni puertas
 PASS origen: borrado de origen impedido, corrección explícita con histórico, deshacer y rehacer
 PASS origen: readback JSON, informe, ausencia de errores JavaScript
 
-=== picker_browser.py · RC=0 · PASS=3 ===
+=== python tests/picker_browser.py · RC=0 · PASS=3 ===
 PASS selector: búsqueda por título, ningún cambio al buscar, estados sincronizados y ayuda contextual
 PASS selector: teclado, altas y bajas explícitas, referencias desconocidas conservadas y corregibles
 PASS selector: evita proponer autorreferencia, deshacer/rehacer y exportación sin cambios colaterales
 
-=== planner_browser.py · RC=0 · PASS=4 ===
+=== python tests/planner_browser.py · RC=0 · PASS=4 ===
 PASS planner UI: scoped objective, recommendation and keyboard focus
 PASS planner UI: reuse and replan after explicit acceptance
 PASS planner UI: selective revision and preserved independent target
 PASS planner UI: language, independent sessions, scientific state unchanged and mobile
 
-=== priority_browser.py · RC=0 · PASS=5 ===
+=== python tests/priority_browser.py · RC=0 · PASS=5 ===
 PASS Chromium: cola, impacto transitivo y brecha sin estimar
 PASS Chromium: recalcula cola sin perder edición
 PASS Chromium: exportación, informe y readback
 PASS Chromium: importación inválida no sobrescribe cola
 PASS Chromium: vista móvil y ausencia de errores JS
 
-=== profiles_browser.py · RC=0 · PASS=5 ===
+=== python tests/profiles_browser.py · RC=0 · PASS=5 ===
 PASS Chromium: perfiles mixtos, deduplicación y métricas invariantes
 PASS Chromium: exportación de selección, justificación y orientaciones
 PASS Chromium: readback de perfiles sobre expediente Iris
 PASS Chromium: rechazo de perfil inválido sin sobrescribir expediente
 PASS Chromium: vista móvil y ausencia de errores JS
 
-=== reconciliation_browser.py · RC=0 · PASS=4 ===
+=== python tests/reconciliation_browser.py · RC=0 · PASS=4 ===
 PASS semantic reconciliation displays complementary coverage and recorded supersession
 PASS semantic report export preserves trace direction and invalidation evidence
 PASS invalid forest clears stale results and preserves both sessions
 PASS English and mobile semantic report without JS errors
 
-=== refutation_browser.py · RC=0 · PASS=6 ===
+=== python tests/refutation_browser.py · RC=0 · PASS=6 ===
 PASS Chromium: contraste nuevo UNKNOWN y rama independiente intacta
 PASS Chromium: objeción material propaga bloqueo
 PASS Chromium: reconciliación documentada recupera puertas
@@ -861,25 +855,25 @@ PASS Chromium: exportación JSON, informe y readback del contraste
 PASS Chromium: referencia inválida no sobrescribe expediente
 PASS Chromium: vista móvil y ausencia de errores JS
 
-=== relations_browser.py · RC=0 · PASS=4 ===
+=== python tests/relations_browser.py · RC=0 · PASS=4 ===
 PASS Chromium: invalidar raíz restringe descendientes y conserva rama independiente
 PASS Chromium: ciclo editado suspende exportación y se recupera al corregirlo
 PASS Chromium: exportación de relaciones, igualdad JSON, rechazo de ciclo genealógico sin sobrescribir
 PASS Chromium: vista de relaciones móvil sin errores JS
 
-=== release_browser.py · RC=0 · PASS=3 ===
+=== python tests/release_browser.py · RC=0 · PASS=3 ===
 PASS Chromium: HTML generado offline, 12 pestañas, módulos combinados, sin solicitudes HTTP(S) observadas
 PASS Chromium: objeto no textual rechazado, expediente activo conservado
 PASS Chromium: informe estructurado y roundtrip del expediente integrado
 
-=== restore_browser.py · RC=0 · PASS=5 ===
+=== python tests/restore_browser.py · RC=0 · PASS=5 ===
 PASS restore UI: exported partial session resumes in fresh page
 PASS restore UI: tampered checkpoint leaves active state untouched
 PASS restore UI: other mission rejected without side effects
 PASS restore UI: continue only stale tasks, preserve dossier and other mission
 PASS restore UI: bilingual and mobile layout, no JavaScript errors
 
-=== review_continue_browser.py · RC=0 · PASS=7 ===
+=== python tests/review_continue_browser.py · RC=0 · PASS=7 ===
 PASS advance without marking remains available
 PASS explicit keyboard action marks only current step, advances and focuses workspace
 PASS undo/redo preserves scientific data
@@ -888,7 +882,7 @@ PASS editing reopens review; explicit action can mark again
 PASS final step does not wrap or implicitly mark other steps
 PASS English label, contextual help binding, mobile width and no JS errors
 
-=== semantic_costs_browser.py · RC=0 · PASS=6 ===
+=== python tests/semantic_costs_browser.py · RC=0 · PASS=6 ===
 PASS cost unknown remains unscored
 PASS zero weight cannot bypass contractual block
 PASS valid chain cost and dimensions
@@ -896,7 +890,7 @@ PASS weight changes recompute without state mutation
 PASS invalid weight rejected atomically
 PASS mobile English cost and no browser errors
 
-=== semantic_pareto_browser.py · RC=0 · PASS=6 ===
+=== python tests/semantic_pareto_browser.py · RC=0 · PASS=6 ===
 PASS two real alternatives and dominance
 PASS equal weighted cost does not erase dominance
 PASS direct route without intermediate and no mutation
@@ -904,7 +898,7 @@ PASS new direct bridge explicitly selectable
 PASS legacy planner and scientific dossier unchanged
 PASS Pareto English mobile and no browser errors
 
-=== semantic_routes_browser.py · RC=0 · PASS=6 ===
+=== python tests/semantic_routes_browser.py · RC=0 · PASS=6 ===
 PASS route distinguishes no path and identity
 PASS topology without evidence does not certify route
 PASS blocked and missing receipt distinguished
@@ -912,7 +906,7 @@ PASS composed route read-only with validated receipt
 PASS malformed receipt clears route without changing dossier
 PASS mobile English route and no browser errors
 
-=== semantic_value_browser.py · RC=0 · PASS=6 ===
+=== python tests/semantic_value_browser.py · RC=0 · PASS=6 ===
 PASS audit frontier and equal net costs
 PASS explicit audit preference sensitivity
 PASS missing receipt never earns credit
@@ -920,17 +914,25 @@ PASS invalid weights and no mutation
 PASS historical Pareto mode unaffected
 PASS English mobile audit mode
 
-=== shortcut_browser.py · RC=0 · PASS=3 ===
+=== python tests/shortcut_browser.py · RC=0 · PASS=3 ===
 PASS atajo: ausencia inicial, fuente no verificada, acción explícita, teclado y ayuda; no cambia sustento
 PASS atajo: preserva referencias desconocidas y sincroniza deshacer/rehacer
 PASS atajo: múltiples fuentes conservan selector general y vínculo anterior, sin errores JS
 
-=== training_browser.py · RC=0 · PASS=3 ===
+=== python tests/storage_origin_browser.py · RC=0 · PASS=6 ===
+PASS origen real: guardado voluntario y recuperación tras recargar
+PASS origen real: una pestaña antigua detecta la copia ajena y avisa antes de sustituirla
+PASS origen real: el conflicto no sobrescribe, recupera la copia vigente y se reactiva con aviso
+PASS origen real: una copia ilegible se anuncia, se conserva y sólo se sustituye con aviso
+PASS origen real: cambiar idioma en otra pestaña no desactiva el guardado
+PASS origen real: borrar en otra pestaña no se revierte y conserva el expediente abierto
+
+=== python tests/training_browser.py · RC=0 · PASS=3 ===
 PASS adaptive UI: wrong answer, keyboard focus, help, bilingual state continuity
 PASS adaptive UI: all six competencies, distinct transfer cases, delayed reference feedback
 PASS adaptive UI: JSON readback, dossier byte identity, navigation, reset, mobile width and no JS errors
 
-=== transfer_browser.py · RC=0 · PASS=6 ===
+=== python tests/transfer_browser.py · RC=0 · PASS=6 ===
 PASS: copia no satisface E4; dos raíces declaradas distintas y aviso no demuestra independencia
 PASS: contradicción material bloquea sólo rama afectada
 PASS: cierre contra hipótesis preserva refutación
@@ -938,5 +940,5 @@ PASS: invalidación y restauración de B
 PASS: ruta mixta en cuatro etapas
 PASS: exportación y lectura JSON; acciones 53
 
-=== PENDIENTES ===
-
+SHA-256 index.html: b37400a952d453b79a6cdce524a5995270b55ca7fc112dfbbd29792db1f2a529
+TOTAL R042: 746 controles; 32 scripts deterministas y 48 de navegador; 0 fallos

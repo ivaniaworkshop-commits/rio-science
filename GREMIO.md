@@ -172,3 +172,7 @@ ledger.relevance(text,targets,track,page,pageSize): orden lexicográfico por cat
 ## R041 — Historial de ocurrencias de conocimiento
 
 ledger.history(track,taskId,page,pageSize) reconstruye cinco tipos de ocurrencias desde los sufijos de trazas revalidados: FIRST_ACQUISITION, FIRST_ON_TRACK, REACCEPTED_ON_TRACK, INVALIDATED e IDEMPOTENT_CONFIRMATION. Conserva unidad, etiqueta, checkpoint, eventIndex y revisiones cuando aplican. Una confirmación no incrementa conocimiento único. Filtro histórico incluye apariciones invalidadas. Páginas de 1–100, 20 por defecto; estabilidad con consulta y ledger inalterados. Se conserva formato rio-knowledge-ledger/1 y semántica anterior de relevancia. Orden de registro, no cronología externa autenticada. No prueba autoría, independencia, recuperación causal o novedad científica.
+
+## R042 — Guardado local en origen real
+
+Procedimiento adquirido: una función que depende del navegador se prueba en un origen real, no sólo con un sustituto en memoria. El Storage simulado conservaba 740 controles aprobados mientras existían cinco fallos entre pestañas. Releer el estado compartido antes de sustituirlo o recuperarlo, y tratar lo ilegible como desconocido, no como ausente. Límite: roles emulados, sin evaluación independiente.
