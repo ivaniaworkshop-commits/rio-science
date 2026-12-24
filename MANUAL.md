@@ -562,3 +562,7 @@ En Aprender → Misión colaborativa por contratos → Ledger acumulativo de con
 ## R041 — Historial de ocurrencias de conocimiento
 
 En Aprender → Misión colaborativa por contratos → Ledger acumulativo de conocimiento, consulta el historial de ocurrencias, con filtros de etiqueta y contrato y páginas de resultados. La inspección no autoriza copia ni entrega. No introducir datos personales.
+
+## R042 — Guardado local en origen real
+
+Con varias pestañas abiertas sólo una debe guardar. Si aparece «Guardado suspendido»: exporta JSON si necesitas conservar el expediente abierto; después usa Recuperar copia local para cargar la copia vigente, o Reactivar guardado local para sustituirla por el expediente abierto, previa confirmación. Recuperar no reactiva el guardado y puede deshacerse. Si se anuncia una copia ilegible, no se modifica hasta que confirmes su sustitución o su borrado. El guardado local no es una copia de seguridad: exporta JSON.
